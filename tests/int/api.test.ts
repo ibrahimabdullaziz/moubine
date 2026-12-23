@@ -3,6 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
 
+import { userData } from '../helpers/userData'
+
 let payload: Payload
 
 describe('Payload on PostgreSQL', () => {
@@ -18,12 +20,12 @@ describe('Payload on PostgreSQL', () => {
     const email = `int-${Date.now()}@example.com`
     const user = await payload.create({
       collection: 'users',
-      data: { email, password: 'int-test-password-123' },
+      data: userData({ email, name: 'Int Test', password: 'int-test-password-123' }),
     })
     try {
       expect(user.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
     } finally {
-      await payload.delete({ collection: 'users', id: user.id })
+      await payload.db.deleteOne({ collection: 'users', where: { id: { equals: user.id } } })
     }
   })
 })
