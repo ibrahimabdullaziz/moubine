@@ -15,5 +15,5 @@ export async function login({ page, user }: LoginOptions): Promise<void> {
   await page.getByLabel('Password').fill(user.password)
   await page.getByRole('button', { name: 'Login' }).click()
   await page.waitForURL('**/admin')
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Account' })).toBeVisible()
 }
