@@ -21,3 +21,12 @@ next-env.d.ts
 .DS_Store
 *.pem
 npm-debug.log*
+
+# private: kept on this machine only, never pushed
+/CLAUDE.md
+/START-HERE.md
+/.claude/
+/docs/plans/
+/docs/PROGRESS.md
+/docs/PROJECT-SCOPE.md
+/docs/design/image.png
