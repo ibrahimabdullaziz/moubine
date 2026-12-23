@@ -25,6 +25,11 @@ describe('Payload on PostgreSQL', () => {
     try {
       expect(user.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
     } finally {
+      // On an empty database this user is the first one, so it became owner and was audited.
+      await payload.db.deleteMany({
+        collection: 'audit-log',
+        where: { entityId: { equals: user.id } },
+      })
       await payload.db.deleteOne({ collection: 'users', where: { id: { equals: user.id } } })
     }
   })

@@ -35,6 +35,16 @@ export async function seedTestUsers(): Promise<void> {
 /** Deletes straight in the database: the "keep an owner" hook would refuse the last owner. */
 export async function cleanupTestUsers(): Promise<void> {
   const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'users',
+    where: { email: { in: emails } },
+    depth: 0,
+    limit: emails.length,
+  })
+  const ids = docs.map((doc) => doc.id)
+  if (ids.length) {
+    await payload.db.deleteMany({ collection: 'audit-log', where: { entityId: { in: ids } } })
+  }
   await payload.db.deleteMany({ collection: 'users', where: { email: { in: emails } } })
 }
 

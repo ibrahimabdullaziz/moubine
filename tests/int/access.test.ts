@@ -60,6 +60,8 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
+  const ids = Object.values(users).map((user) => user.id)
+  await payload.db.deleteMany({ collection: 'audit-log', where: { entityId: { in: ids } } })
   await payload.db.deleteMany({
     collection: 'users',
     where: { email: { like: `-${run}@example.com` } },
@@ -70,14 +72,21 @@ afterAll(async () => {
 describe('public sign-up', () => {
   it('turns a sign-up asking for role "owner" into a customer', async () => {
     const response = await rest('POST', 'users', {
-      body: { email: emailFor('signup'), password, name: 'Signup', role: 'owner' },
+      body: {
+        email: emailFor('signup'),
+        password,
+        name: 'Signup',
+        role: 'owner',
+        status: 'active',
+        _verified: true,
+      },
     })
     expect(response.status).toBe(201)
     const { doc } = await response.json()
     expect(doc.role).toBe('customer')
   })
 
-  it('asks a new account to verify its email before logging in', async () => {
+  it('asks a new account to verify its email, even if the sign-up claimed it was', async () => {
     await expect(
       payload.login({ collection: 'users', data: { email: emailFor('signup'), password } }),
     ).rejects.toThrow()
