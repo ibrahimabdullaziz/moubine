@@ -1,0 +1,40 @@
+/* Moubine Institut design tokens, Tailwind CSS 4 */
+@theme {
+  --color-green: #1F4D45;
+  --color-green-light: #2C5E55;
+  --color-green-deep: #163B34;
+  --color-paper: #F7F4EC;
+  --color-white: #FFFEFB;
+  --color-gold: #EDCB98;
+  --color-gold-hover: #F4DAB2;
+  --color-gold-dark: #7F5A2C;
+  --color-gold-pale: #F6EADA;
+  --color-mint: #E3EBE6;
+  --color-muted: #50655E;
+  --color-muted-on-dark: #C4D4CD;
+  --color-line: #DEDBCF;
+  --color-line-on-dark: #3C6D63;
+  --color-outline-on-dark: #73998F;
+  --color-field: #7C948C;
+  --color-letter-off: #7FA59B;
+  --color-success: #2A7353;
+  --color-danger: #B3372F;
+
+  --font-display: "El Messiri", sans-serif;
+  --font-body: "Readex Pro", system-ui, sans-serif;
+  --font-lesson: "Scheherazade New", serif;
+
+  --radius-field: 12px;
+  --radius-card: 32px;
+  --radius-pill: 999px;
+
+  --ease-soft: cubic-bezier(.22, .8, .28, 1);
+  --glow-letters: 0 0 110px rgba(237, 203, 152, .16);
+}
+
+:root {
+  --section-y: clamp(56px, 9vw, 136px);
+  --page-x: clamp(20px, 5vw, 64px);
+  --h1: clamp(40px, 5.3vw, 78px);
+  --h2: clamp(32px, 3.5vw, 50px);
+}
