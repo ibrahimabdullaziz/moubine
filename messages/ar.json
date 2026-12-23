@@ -3,5 +3,151 @@
     "name": "مُبِين",
     "description": "معهد القرآن واللغة العربية",
     "comingSoon": "الموقع قيد الإنشاء."
+  },
+  "Admin": {
+    "locales": {
+      "fr": "Français",
+      "ar": "العربية",
+      "en": "English"
+    },
+    "groups": {
+      "content": "المحتوى",
+      "bookings": "الحجوزات",
+      "sales": "المبيعات",
+      "people": "الأشخاص",
+      "settings": "الإعدادات"
+    },
+    "users": {
+      "singular": "مستخدم",
+      "plural": "المستخدمون",
+      "fields": {
+        "name": "الاسم",
+        "role": "الدور",
+        "preferredLanguage": "اللغة المفضلة",
+        "timezone": "المنطقة الزمنية",
+        "whatsapp": "واتساب",
+        "status": "حالة الحساب"
+      },
+      "descriptions": {
+        "role": "المالك وحده يغيّر الدور. أي حساب يُنشأ من الموقع يكون «طالب أو ولي أمر».",
+        "timezone": "مثال: Europe/Paris. تظهر المواعيد بهذا التوقيت.",
+        "whatsapp": "بالصيغة الدولية مع رمز الدولة: +33612345678",
+        "status": "الحساب الموقوف لا يستطيع تسجيل الدخول."
+      },
+      "roles": {
+        "owner": "المالك",
+        "staff": "فريق العمل",
+        "teacher": "المعلم",
+        "customer": "طالب أو ولي أمر"
+      },
+      "statuses": {
+        "active": "نشط",
+        "suspended": "موقوف"
+      }
+    },
+    "media": {
+      "singular": "صورة",
+      "plural": "الصور",
+      "fields": {
+        "alt": "النص البديل"
+      },
+      "descriptions": {
+        "alt": "جملة تصف الصورة، يسمعها ضعاف البصر ويقرؤها جوجل."
+      }
+    },
+    "privateFiles": {
+      "singular": "ملف خاص",
+      "plural": "الملفات الخاصة",
+      "fields": {
+        "kind": "النوع",
+        "owner": "الطالب المعني",
+        "note": "ملاحظة"
+      },
+      "descriptions": {
+        "collection": "لا يراها الزوار أبدًا. كل فتح يتم برابط مؤقت.",
+        "owner": "لا يفتح الملف إلا هذا الطالب وفريق العمل."
+      },
+      "kinds": {
+        "receipt": "إيصال تحويل",
+        "paidFile": "ملف مدفوع"
+      }
+    },
+    "auditLog": {
+      "singular": "عملية",
+      "plural": "سجل العمليات",
+      "fields": {
+        "action": "العملية",
+        "entity": "القسم",
+        "entityId": "المعرّف",
+        "actor": "المنفّذ",
+        "actorRole": "دوره وقت التنفيذ",
+        "changes": "التغييرات"
+      },
+      "descriptions": {
+        "collection": "للقراءة فقط. يُسجَّل تلقائيًا ولا يمكن تعديله أو حذفه."
+      },
+      "actions": {
+        "userRoleChanged": "تغيير الدور"
+      }
+    },
+    "settings": {
+      "label": "إعدادات الموقع",
+      "fields": {
+        "instituteName": "اسم المعهد",
+        "logo": "الشعار",
+        "whatsappNumber": "رقم واتساب",
+        "whatsappHours": "ساعات الرد",
+        "social": "حسابات التواصل الاجتماعي",
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "booking": "الحجز",
+        "bookingMode": "طريقة الحجز",
+        "sessionMinutes": "مدة الحصة (بالدقائق)",
+        "rescheduleNoticeHours": "مهلة التأجيل أو الإلغاء (بالساعات)",
+        "trialEnabled": "إتاحة حصة تجريبية",
+        "trialMinutes": "مدة الحصة التجريبية (بالدقائق)",
+        "bankTransfer": "التحويل البنكي",
+        "accountHolder": "صاحب الحساب",
+        "bankName": "البنك",
+        "iban": "IBAN",
+        "bic": "BIC",
+        "transferNote": "تعليمات التحويل"
+      },
+      "descriptions": {
+        "whatsappNumber": "رقم المعهد بالصيغة الدولية: +33612345678. كل أزرار واتساب في الموقع تستخدمه.",
+        "whatsappHours": "مثال: من الاثنين إلى السبت، من 9 صباحًا إلى 7 مساءً بتوقيت باريس.",
+        "bookingMode": "واتساب: يطلب الطالب موعدًا على واتساب. عبر الموقع: يحجز الطالب بنفسه من الموقع.",
+        "rescheduleNoticeHours": "حتى كم ساعة قبل الحصة يستطيع الطالب تأجيلها أو إلغاءها.",
+        "bankTransfer": "تظهر فقط للطالب المسجَّل في صفحة طلبه، ولا تُرسل أبدًا على واتساب."
+      },
+      "bookingModes": {
+        "whatsapp": "واتساب",
+        "online": "عبر الموقع"
+      }
+    },
+    "whatsappTemplates": {
+      "label": "رسائل واتساب",
+      "description": "نص جاهز لكل موقف بكل لغة. المتغيرات المتاحة: {prenom} و{date} و{heure} و{ville}.",
+      "templates": {
+        "trialBooking": "تأكيد الحصة التجريبية",
+        "paymentConfirmed": "تأكيد الدفع",
+        "reminder": "تذكير قبل الحصة بيوم",
+        "callingNow": "اتصال بلا رد",
+        "rescheduled": "تأجيل حصة",
+        "cancelled": "إلغاء حصة",
+        "sessionNotes": "ملاحظات الحصة والواجب",
+        "lowCredit": "الرصيد قارب على الانتهاء",
+        "groupSeat": "مكان متاح في مجموعة"
+      }
+    },
+    "errors": {
+      "invalidPhone": "اكتب الرقم بالصيغة الدولية: +33612345678",
+      "invalidTimeZone": "منطقة زمنية غير معروفة. مثال: Europe/Paris",
+      "invalidUrl": "اكتب الرابط كاملًا، ويبدأ بـ https://",
+      "accountSuspended": "هذا الحساب موقوف. تواصل مع المعهد.",
+      "lastOwner": "يجب أن يبقى مالك واحد على الأقل."
+    }
   }
 }
