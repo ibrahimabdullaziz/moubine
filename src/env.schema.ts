@@ -1,0 +1,69 @@
+import { z } from 'zod'
+
+const blankToUndefined = (value: unknown) =>
+  typeof value === 'string' && value.trim() === '' ? undefined : value
+
+const required = <T extends z.ZodType>(schema: T) => z.preprocess(blankToUndefined, schema)
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess(blankToUndefined, schema.optional())
+
+// Vars marked optional are not used yet. Make each one required in the plan that starts using it.
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+
+  DATABASE_URL: required(
+    z
+      .string({ error: 'is missing' })
+      .regex(/^postgres(ql)?:\/\//, 'must start with postgres:// or postgresql://'),
+  ),
+  PAYLOAD_SECRET: required(
+    z.string({ error: 'is missing' }).min(32, 'must be at least 32 characters'),
+  ),
+  NEXT_PUBLIC_SITE_URL: required(
+    z.url({ error: 'is missing or not a full URL like http://localhost:3000' }),
+  ),
+
+  EMAIL_FROM: required(z.email({ error: 'is missing or not an email address' })),
+  RESEND_API_KEY: optional(z.string()),
+  SMTP_HOST: optional(z.string()),
+  SMTP_PORT: optional(z.coerce.number().int().positive()),
+
+  R2_ACCOUNT_ID: optional(z.string()),
+  R2_ACCESS_KEY_ID: optional(z.string()),
+  R2_SECRET_ACCESS_KEY: optional(z.string()),
+  R2_PUBLIC_BUCKET: optional(z.string()),
+  R2_PRIVATE_BUCKET: optional(z.string()),
+  NEXT_PUBLIC_MEDIA_URL: optional(z.url()),
+
+  TURNSTILE_SECRET_KEY: optional(z.string()),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional(z.string()),
+
+  WHATSAPP_PHONE_NUMBER_ID: optional(z.string()),
+  WHATSAPP_ACCESS_TOKEN: optional(z.string()),
+  WHATSAPP_WEBHOOK_SECRET: optional(z.string()),
+})
+
+export type Env = z.infer<typeof schema>
+
+export class EnvError extends Error {
+  constructor(readonly problems: string[]) {
+    super(
+      [
+        'Invalid environment variables:',
+        ...problems.map((problem) => `  - ${problem}`),
+        'Copy .env.example to .env and fill in the values above.',
+      ].join('\n'),
+    )
+    this.name = 'EnvError'
+  }
+}
+
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const result = schema.safeParse(source)
+  if (result.success) return result.data
+
+  const problems = result.error.issues.map(
+    (issue) => `${issue.path.join('.') || 'env'} ${issue.message}`,
+  )
+  throw new EnvError(problems)
+}

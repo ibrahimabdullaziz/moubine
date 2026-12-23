@@ -8,3 +8,25 @@ test-results
 playwright-report
 .claude/settings.local.json
 CLAUDE.local.md
+
+# merged from the Payload template
+/coverage
+/out/
+/build
+/media
+/blob-report/
+/playwright/.cache/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+*.pem
+npm-debug.log*
+
+# private: kept on this machine only, never pushed
+/CLAUDE.md
+/START-HERE.md
+/.claude/
+/docs/plans/
+/docs/PROGRESS.md
+/docs/PROJECT-SCOPE.md
+/docs/design/image.png

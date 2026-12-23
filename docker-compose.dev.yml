@@ -1,0 +1,36 @@
+# Local development services. Start with:
+#   docker compose -f docker-compose.dev.yml up -d
+# Matching .env values:
+#   DATABASE_URL=postgres://moubine:moubine@localhost:5433/moubine
+#   SMTP_HOST=localhost  SMTP_PORT=1025   (Mailpit inbox: http://localhost:8025)
+name: moubine-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: moubine
+      POSTGRES_PASSWORD: moubine
+      POSTGRES_DB: moubine
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U moubine -d moubine']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+volumes:
+  pgdata:
