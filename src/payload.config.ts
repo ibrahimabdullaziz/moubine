@@ -37,6 +37,7 @@ export default buildConfig({
   collections: [Users, Media],
   editor: lexicalEditor(),
   email: emailAdapter(),
+  graphQL: { disable: true },
   secret: env.PAYLOAD_SECRET,
   serverURL: env.NEXT_PUBLIC_SITE_URL,
   typescript: {
