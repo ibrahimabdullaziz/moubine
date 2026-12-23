@@ -200,6 +200,24 @@ describe('suspended accounts', () => {
   })
 })
 
+describe('login protection', () => {
+  it('locks an account after 5 wrong passwords, even with the right one after', async () => {
+    const email = emailFor('lockout')
+    await payload.create({
+      collection: 'users',
+      data: userData({ email, password, name: 'Lockout' }),
+    })
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await expect(
+        payload.login({ collection: 'users', data: { email, password: 'wrong-password' } }),
+      ).rejects.toThrow()
+    }
+    await expect(
+      payload.login({ collection: 'users', data: { email, password } }),
+    ).rejects.toHaveProperty('name', 'LockedAuth')
+  })
+})
+
 describe('settings', () => {
   it('hides bank details from anonymous visitors', async () => {
     const settings = await payloadAs(payload, null).findGlobal({ slug: 'settings' })
