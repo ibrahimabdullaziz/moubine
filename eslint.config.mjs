@@ -29,6 +29,7 @@ const eslintConfig = [
       'test-results/',
       'next-env.d.ts',
       'src/payload-types.ts',
+      'src/migrations/',
       'src/payload-generated-schema.ts',
       'src/app/(payload)/admin/importMap.js',
     ],
