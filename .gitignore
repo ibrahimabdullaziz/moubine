@@ -8,3 +8,16 @@ test-results
 playwright-report
 .claude/settings.local.json
 CLAUDE.local.md
+
+# merged from the Payload template
+/coverage
+/out/
+/build
+/media
+/blob-report/
+/playwright/.cache/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+*.pem
+npm-debug.log*
