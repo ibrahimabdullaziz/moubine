@@ -18,6 +18,7 @@ import { env } from './env'
 import { Settings } from './globals/Settings'
 import { WhatsAppTemplates } from './globals/WhatsAppTemplates'
 import { t } from './i18n/admin'
+import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { storagePlugins } from './storage'
 
 const filename = fileURLToPath(import.meta.url)
@@ -48,14 +49,11 @@ export default buildConfig({
     supportedLanguages: { fr, ar, en },
     fallbackLanguage: 'fr',
   },
-  // Content languages. Plan 03 reads the public site with `fallback: false`.
+  // Content languages, the same as the site's. The panel falls back to French so editors see
+  // something while translating; the public site reads with `siteRead()` and never falls back.
   localization: {
-    locales: [
-      { code: 'fr', label: t('locales.fr') },
-      { code: 'ar', label: t('locales.ar'), rtl: true },
-      { code: 'en', label: t('locales.en') },
-    ],
-    defaultLocale: 'fr',
+    locales: LOCALES.map((code) => ({ code, label: t(`locales.${code}`), rtl: code === 'ar' })),
+    defaultLocale: DEFAULT_LOCALE,
     fallback: true,
   },
   // Order sets the sidebar: content, sales, people, then settings.

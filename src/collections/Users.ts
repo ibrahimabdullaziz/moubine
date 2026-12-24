@@ -23,6 +23,7 @@ import { writeAudit } from '@/audit/writeAudit'
 import { normalizePhone } from '@/domain/people/contact'
 import { validatePhone, validateTimeZone } from '@/fields/validators'
 import { t, tIn } from '@/i18n/admin'
+import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
 
 const DAY_IN_SECONDS = 60 * 60 * 24
 
@@ -179,9 +180,9 @@ export const Users: CollectionConfig = {
       name: 'preferredLanguage',
       type: 'select',
       required: true,
-      defaultValue: 'fr',
+      defaultValue: DEFAULT_LOCALE,
       label: t('users.fields.preferredLanguage'),
-      options: (['fr', 'ar', 'en'] as const).map((value) => ({
+      options: LOCALES.map((value) => ({
         value,
         label: t(`locales.${value}`),
       })),
