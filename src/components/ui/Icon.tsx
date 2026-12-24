@@ -60,11 +60,17 @@ export function Icon({
   name,
   size = 22,
   strokeWidth = 1.8,
+  mirror = MIRRORED.has(name),
   className,
 }: {
   name: IconName
   size?: number
   strokeWidth?: number
+  /**
+   * Flip in right-to-left pages. On by default for direction icons; turn it off inside a box that
+   * is left to right in every language (the letters ring), where left always means left.
+   */
+  mirror?: boolean
   className?: string
 }) {
   return (
@@ -78,7 +84,7 @@ export function Icon({
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn('block flex-none', MIRRORED.has(name) && 'rtl:-scale-x-100', className)}
+      className={cn('block flex-none', mirror && 'rtl:-scale-x-100', className)}
     >
       {PATHS[name]}
     </svg>

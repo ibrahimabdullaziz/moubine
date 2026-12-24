@@ -8,6 +8,15 @@
   "Brand": {
     "tagline": "du Coran et de la langue arabe"
   },
+  "LettersRing": {
+    "label": "Les 28 lettres de l’alphabet arabe",
+    "next": "Lettre suivante",
+    "previous": "Lettre précédente"
+  },
+  "Home": {
+    "title": "Vingt-huit lettres pour ouvrir le Coran",
+    "lead": "Cours de Coran et d’arabe en ligne, en direct avec un enseignant. Pour les adultes et les enfants, dès la première lettre."
+  },
   "Admin": {
     "locales": {
       "fr": "Français",
@@ -344,6 +353,7 @@
         "headingStacked": "Par quoi commencer\u00a0?",
         "headingSplit": "Une vraie leçon, pas une vidéo",
         "headingSplitText": "En appel vidéo sur WhatsApp, l’enseignant vous écoute lire, vous arrête au bon endroit et vous montre comment placer la voix.",
+        "archLift": "Survolez la carte",
         "archPanelTitle": "Votre cours d’essai",
         "archPanelLine": "30 minutes, appel vidéo WhatsApp",
         "continue": "Continuer",

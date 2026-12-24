@@ -6,8 +6,8 @@ import { LETTER_COUNT, LETTERS } from '@/data/letters'
 /**
  * The student's progress: the 28 letters on a half circle, the first `lit` ones lit. Alif sits at
  * the bottom right and the arc reads right to left like the alphabet, in every language, so the
- * box is always laid out left to right. Server-rendered and still; plan 06 adds the pulse of a
- * newly learnt letter.
+ * box is always laid out left to right. Server-rendered and still, apart from the single pulse of
+ * a newly learnt letter (`pulse`).
  *
  * Screen readers hear `label` only ("12 lettres sur 28 acquises"), not 28 letters one by one.
  * `children` sits at the bottom centre, inside the arc (the count and the next letter).
@@ -47,6 +47,7 @@ const POSITIONS: readonly (readonly [number, number])[] = [
 
 export function LettersArc({
   lit,
+  pulse = false,
   label,
   tone = 'dark',
   className,
@@ -54,6 +55,11 @@ export function LettersArc({
 }: {
   /** Letters learnt, 0 to 28. Out-of-range values are clamped. */
   lit: number
+  /**
+   * The last lit letter was just learnt: it pulses once when the page opens, in CSS only. The
+   * caller decides what "just" means (plan 25: learnt since the student's last visit).
+   */
+  pulse?: boolean
   /** Translated summary for screen readers, e.g. "12 lettres sur 28 acquises". */
   label: string
   tone?: 'dark' | 'light'
@@ -87,6 +93,7 @@ export function LettersArc({
                   : on
                     ? 'text-gold-dark'
                     : 'text-letter-off-on-light',
+                pulse && index === count - 1 && 'animate-letter-pulse',
               )}
               style={{ left: `${left}%`, top: `${top}%` }}
             >

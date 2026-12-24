@@ -8,6 +8,15 @@
   "Brand": {
     "tagline": "du Coran et de la langue arabe"
   },
+  "LettersRing": {
+    "label": "The 28 letters of the Arabic alphabet",
+    "next": "Next letter",
+    "previous": "Previous letter"
+  },
+  "Home": {
+    "title": "Twenty-eight letters to open the Quran",
+    "lead": "Online Quran and Arabic lessons, live with a teacher. For adults and children, from the very first letter."
+  },
   "Admin": {
     "locales": {
       "fr": "Français",
@@ -344,6 +353,7 @@
         "headingStacked": "Where to start?",
         "headingSplit": "A real lesson, not a video",
         "headingSplitText": "On a WhatsApp video call, the teacher listens to you read, stops you at the right place and shows you how to use your voice.",
+        "archLift": "Hover over the card",
         "archPanelTitle": "Your trial lesson",
         "archPanelLine": "30 minutes, WhatsApp video call",
         "continue": "Continue",

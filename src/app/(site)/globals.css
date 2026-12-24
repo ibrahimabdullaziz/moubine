@@ -52,12 +52,19 @@
 
   /* Short enter and exit movements for dialogs, sheets, menus and toasts (opacity and transform). */
   --animate-fade-in: fade-in 200ms var(--ease-soft);
-  --animate-fade-out: fade-out 140ms ease-in;
+  --animate-fade-out: fade-out var(--dur-1) ease-in;
   --animate-pop-in: pop-in 200ms var(--ease-soft);
-  --animate-pop-out: pop-out 140ms ease-in;
-  --animate-sheet-in: sheet-in 260ms var(--ease-soft);
+  --animate-pop-out: pop-out var(--dur-1) ease-in;
+  --animate-sheet-in: sheet-in var(--dur-2) var(--ease-soft);
   --animate-sheet-out: sheet-out 200ms ease-in;
   --animate-spin: spin 900ms linear infinite;
+
+  /* The disc of the letters ring rising once when the home page opens (plan 06). */
+  --animate-disc-rise: disc-rise var(--dur-4) var(--ease-soft) both;
+  /* A letter the student has just learnt, lit once on the progress arc. */
+  --animate-letter-pulse: letter-pulse var(--dur-3) var(--ease-soft) 400ms both;
+  /* Something that appears after an action (the time inside the confirmation arch, plan 19). */
+  --animate-rise-in: rise-in var(--dur-3) var(--ease-soft) both;
 
   @keyframes fade-in {
     from {
@@ -97,6 +104,33 @@
       transform: rotate(360deg);
     }
   }
+  /*
+   * `translate` and `rotate` are separate properties from `transform`: the disc is centred with
+   * Tailwind's `-translate-x-1/2` (the `translate` property) and turned by its inner layer's
+   * `transform`, so the rise must keep the -50% and leave `transform` alone. No opacity: the
+   * letters are visible from the first frame.
+   */
+  @keyframes disc-rise {
+    from {
+      translate: -50% 56px;
+      rotate: 6deg;
+    }
+    to {
+      translate: -50% 0;
+      rotate: 0deg;
+    }
+  }
+  @keyframes letter-pulse {
+    50% {
+      transform: scale(1.35);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
 }
 
 /*
@@ -131,7 +165,13 @@
   --spacing-page: var(--page-x);
 }
 
+/* Motion: press and hover, menus and questions, a turn of the ring, the rise of its disc. */
 :root {
+  --dur-1: 140ms;
+  --dur-2: 260ms;
+  --dur-3: 700ms;
+  --dur-4: 1800ms;
+
   --section-y: clamp(56px, 9vw, 136px);
   --page-x: clamp(20px, 5vw, 64px);
   --h1: clamp(40px, 5.3vw, 78px);

@@ -121,7 +121,7 @@ export function SlotPicker({
                 key={group.date}
                 className={cn(
                   'relative flex min-h-[92px] min-w-[88px] flex-none snap-start flex-col items-center justify-center gap-0.5 rounded-[22px] p-2 text-center',
-                  'transition-transform duration-140 ease-soft',
+                  'transition-transform duration-(--dur-1) ease-soft',
                   'has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-green',
                   full
                     ? 'cursor-not-allowed bg-day-off text-day-off-text'
@@ -178,7 +178,7 @@ export function SlotPicker({
                       key={slot}
                       className={cn(
                         'relative flex min-h-[54px] min-w-26 cursor-pointer items-center justify-center rounded-pill border-[1.5px] px-[22px] text-[19px] font-medium',
-                        'transition-transform duration-140 ease-soft active:scale-[0.98]',
+                        'transition-transform duration-(--dur-1) ease-soft active:scale-[0.98]',
                         'has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-green',
                         'border-field bg-white hover:border-green has-checked:border-green has-checked:bg-gold',
                       )}

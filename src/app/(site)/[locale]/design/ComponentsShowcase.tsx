@@ -5,7 +5,7 @@ import { BalanceMeter } from '@/components/account/BalanceMeter'
 import { SessionCard } from '@/components/account/SessionCard'
 import { SlotPicker } from '@/components/booking/SlotPicker'
 import { Stepper } from '@/components/booking/Stepper'
-import { Arch, ArchPanel, ArchPhoto } from '@/components/brand/Arch'
+import { Arch, archLift, ArchPanel, ArchPhoto } from '@/components/brand/Arch'
 import { LettersArc } from '@/components/brand/LettersArc'
 import { LettersRing } from '@/components/brand/LettersRing'
 import { OpenBook } from '@/components/brand/OpenBook'
@@ -40,6 +40,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu'
+import { cn } from '@/components/ui/cn'
 import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/Field'
 import { Icon } from '@/components/ui/Icon'
 import { Link } from '@/components/ui/Link'
@@ -447,8 +448,27 @@ export async function ComponentsShowcase() {
             <OpenBook className="w-[46%]" />
           </div>
         </div>
+        <div className="grid gap-8 sm:grid-cols-2">
+          {[undefined, 'hover'].map((demo) => (
+            <div
+              key={demo ?? 'rest'}
+              tabIndex={0}
+              data-demo={demo}
+              className="group relative h-72 overflow-hidden rounded-card bg-green-light p-8 text-paper"
+            >
+              <p className="font-display text-[28px] leading-[1.3] font-medium">
+                {t('s.archLift')}
+              </p>
+              <Arch
+                ratio={1.25}
+                className={cn('absolute -bottom-48 left-1/2 -ml-30 w-60 text-green', archLift)}
+              />
+            </div>
+          ))}
+        </div>
         <div className="max-w-sm">
           <ArchPanel
+            rise
             arch={
               <>
                 <span className="text-muted-on-dark">
@@ -478,7 +498,7 @@ export async function ComponentsShowcase() {
         <div className="grid gap-10 md:grid-cols-2">
           {[0, 12, 28].map((lit) => (
             <div key={lit} className="rounded-card bg-green px-6 pt-6 pb-4 text-paper">
-              <LettersArc lit={lit} label={t('s.arcLabel', { lit })}>
+              <LettersArc lit={lit} pulse={lit === 12} label={t('s.arcLabel', { lit })}>
                 <span className="font-display text-[clamp(20px,2vw,28px)] leading-[1.4] font-medium">
                   {t('s.arcCaption', { lit })}
                 </span>
@@ -495,7 +515,7 @@ export async function ComponentsShowcase() {
           </div>
         </div>
         <div className="-mx-page overflow-hidden bg-green pt-15">
-          <LettersRing letters={letters} active={0} />
+          <LettersRing letters={letters} rise />
         </div>
       </Group>
 

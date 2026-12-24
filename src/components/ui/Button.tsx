@@ -56,7 +56,7 @@ export function buttonClasses({
   const shape = variant === 'text' ? 'text' : variant === 'secondary' ? 'outlined' : 'filled'
   return cn(
     'relative inline-flex min-h-11 items-center justify-center gap-3 text-center leading-[1.4] font-medium',
-    'cursor-pointer transition-transform duration-140 ease-soft active:scale-[0.98]',
+    'cursor-pointer transition-transform duration-(--dur-1) ease-soft active:scale-[0.98]',
     // Loading also disables the button, but must not look disabled: it is working.
     '[&:disabled:not([aria-busy])]:cursor-not-allowed [&:disabled:not([aria-busy])]:opacity-50',
     'disabled:active:scale-100 aria-busy:cursor-wait',
