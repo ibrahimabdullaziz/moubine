@@ -1,1 +1,6 @@
 @import 'tailwindcss';
+
+/* Arabic letters are joined: any letter-spacing pulls them apart. Unlayered, so it beats utilities. */
+:lang(ar) {
+  letter-spacing: normal;
+}
