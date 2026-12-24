@@ -142,6 +142,10 @@
         "groupSeat": "Place libre dans un groupe"
       }
     },
+    "publishedLocales": {
+      "label": "Langues publiées",
+      "description": "La page n’apparaît que dans ces langues. Cochez une langue quand sa traduction est prête."
+    },
     "errors": {
       "invalidPhone": "Numéro au format international attendu\u00a0: +33612345678.",
       "invalidTimeZone": "Fuseau horaire inconnu. Exemple\u00a0: Europe/Paris.",
@@ -149,5 +153,23 @@
       "accountSuspended": "Ce compte est suspendu. Contactez l’institut.",
       "lastOwner": "Il doit toujours rester au moins un propriétaire."
     }
+  },
+  "Locale": {
+    "names": {
+      "fr": "Français",
+      "ar": "العربية",
+      "en": "English"
+    },
+    "switcherLabel": "Langue du site",
+    "suggestion": {
+      "message": "Cette page existe en français.",
+      "action": "Lire en français",
+      "dismiss": "Fermer"
+    }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas, ou elle n’est pas encore traduite.",
+    "home": "Retour à l’accueil"
   }
 }

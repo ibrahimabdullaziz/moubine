@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+  # next-intl's optional message extractor; not used, so their install scripts stay off.
+  '@parcel/watcher': false
+  '@swc/core': false
