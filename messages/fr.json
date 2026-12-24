@@ -179,6 +179,11 @@
   "Design": {
     "metaTitle": "Identité visuelle (page interne)",
     "title": "Identité visuelle de Moubine Institut",
+    "palette": {
+      "group": "Palette de verts",
+      "current": "Vert actuel",
+      "calm": "Vert plus doux"
+    },
     "sections": {
       "logo": "Le logo",
       "colors": "Les couleurs",

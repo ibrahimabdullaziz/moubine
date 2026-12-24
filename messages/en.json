@@ -179,6 +179,11 @@
   "Design": {
     "metaTitle": "Visual identity (internal page)",
     "title": "Moubine Institut visual identity",
+    "palette": {
+      "group": "Green palette",
+      "current": "Current green",
+      "calm": "Softer green"
+    },
     "sections": {
       "logo": "The logo",
       "colors": "Colours",
