@@ -397,7 +397,11 @@
         "errorTitle": "Les horaires ne se sont pas chargés",
         "errorText": "La connexion a peut-être coupé. Vos choix sont gardés, vous pouvez réessayer.",
         "retry": "Réessayer",
-        "attendanceError": "Choisissez Présent ou Absent pour clore la séance."
+        "attendanceError": "Choisissez Présent ou Absent pour clore la séance.",
+        "sampleName": "Marie Dupont",
+        "sampleNameAr": "محمد علي",
+        "sampleWord": "كِتَاب",
+        "sampleLetters": "ا ب ت"
       }
     }
   },

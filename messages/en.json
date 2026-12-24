@@ -397,7 +397,11 @@
         "errorTitle": "The times did not load",
         "errorText": "The connection may have dropped. Your choices are kept; you can try again.",
         "retry": "Try again",
-        "attendanceError": "Choose Present or Absent to close the session."
+        "attendanceError": "Choose Present or Absent to close the session.",
+        "sampleName": "Sarah Smith",
+        "sampleNameAr": "محمد علي",
+        "sampleWord": "كِتَاب",
+        "sampleLetters": "ا ب ت"
       }
     }
   },

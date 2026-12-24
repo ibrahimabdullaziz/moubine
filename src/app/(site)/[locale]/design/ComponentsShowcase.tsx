@@ -191,16 +191,16 @@ export async function ComponentsShowcase() {
             <Input autoComplete="name" />
           </Field>
           <Field id="demo-name-hover" label={`${t('s.name')} (${t('states.hover')})`}>
-            <Input data-demo="hover" defaultValue="Marie Dupont" />
+            <Input data-demo="hover" defaultValue={t('s.sampleName')} />
           </Field>
           <Field id="demo-name-focus" label={`${t('s.name')} (${t('states.focus')})`}>
-            <Input data-demo="focus" defaultValue="Marie Dupont" />
+            <Input data-demo="focus" defaultValue={t('s.sampleName')} />
           </Field>
           <Field id="demo-name-error" label={t('s.name')} error={t('s.nameError')}>
             <Input defaultValue="M" />
           </Field>
           <Field id="demo-name-disabled" label={`${t('s.name')} (${t('states.disabled')})`}>
-            <Input disabled defaultValue="Marie Dupont" />
+            <Input disabled defaultValue={t('s.sampleName')} />
           </Field>
           <Field id="demo-note" label={t('s.note')} hint={t('s.noteHint')}>
             <Textarea rows={2} />
@@ -291,8 +291,8 @@ export async function ComponentsShowcase() {
           <Badge tone="danger">{t('s.cancelled')}</Badge>
         </Specimen>
         <Specimen caption="Avatar">
-          <Avatar name="Marie Dupont" />
-          <Avatar name="محمد علي" size={64} />
+          <Avatar name={t('s.sampleName')} />
+          <Avatar name={t('s.sampleNameAr')} size={64} />
           <Avatar name={t('s.teacher')} size={40} />
         </Specimen>
       </Group>
@@ -441,11 +441,8 @@ export async function ComponentsShowcase() {
           <ArchPhoto alt={t('s.photoAlt')} placeholder={t('s.photoPlaceholder')} />
           <ArchPhoto alt={t('s.photoAlt')} placeholder={t('s.photoPlaceholder')} tone="light" />
           <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-t-full bg-green-light pt-[12%]">
-            <ArabicWord
-              font="display"
-              className="text-[64px] leading-[1.5] text-gold"
-            >
-              ا ب ت
+            <ArabicWord font="display" className="text-[64px] leading-[1.5] text-gold">
+              {t('s.sampleLetters')}
             </ArabicWord>
             <OpenBook className="w-[46%]" />
           </div>
@@ -454,7 +451,9 @@ export async function ComponentsShowcase() {
           <ArchPanel
             arch={
               <>
-                <span className="text-muted-on-dark">{formatDate(sessionStart, locale, 'Europe/Paris')}</span>
+                <span className="text-muted-on-dark">
+                  {formatDate(sessionStart, locale, 'Europe/Paris')}
+                </span>
                 <span className="font-display text-[60px] leading-[1.2] text-gold">
                   <bdi>17:30</bdi>
                 </span>
@@ -527,7 +526,7 @@ export async function ComponentsShowcase() {
         <p>
           {t('s.arabicBefore')}{' '}
           <ArabicWord font="lesson" className="text-[1.5em]">
-            كِتَاب
+            {t('s.sampleWord')}
           </ArabicWord>{' '}
           {t('s.arabicAfter')}
         </p>
