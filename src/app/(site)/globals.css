@@ -31,14 +31,90 @@
   /* Logo only, from docs/design/logo: the damma on the paper arch, and the vowels on gold. */
   --color-logo-damma-on-paper: #bc925a;
   --color-logo-vowel-on-gold: #6b4c24;
+  /* From docs/design/screens, missing in tokens.css. Each one has a single job. */
+  --color-letter-ring: #bdd0c9; /* letters around the home ring, not selected */
+  --color-letter-off-on-light: #7e9889; /* letters not learnt yet, progress arc on a light card */
+  --color-line-on-mint: #cad6cf; /* separators inside a mint section */
+  --color-photo-slot: #eaddca; /* empty photo frame */
+  --color-arch-on-gold-pale: #e8d6bd; /* teacher photo arch on gold-pale */
+  --color-meter-off: #dec8a6; /* used part of the balance meter, on gold-pale */
+  --color-day-off: #eceadd; /* booking day with no free slot */
+  --color-day-off-text: #5c6b62;
 
   --radius-field: 12px;
+  --radius-bubble: 20px;
+  --radius-panel: 24px;
   --radius-card: 32px;
   --radius-pill: 999px;
 
   --ease-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
   --shadow-glow-letters: 0 0 110px rgba(237, 203, 152, 0.16);
+
+  /* Short enter and exit movements for dialogs, sheets, menus and toasts (opacity and transform). */
+  --animate-fade-in: fade-in 200ms var(--ease-soft);
+  --animate-fade-out: fade-out 140ms ease-in;
+  --animate-pop-in: pop-in 200ms var(--ease-soft);
+  --animate-pop-out: pop-out 140ms ease-in;
+  --animate-sheet-in: sheet-in 260ms var(--ease-soft);
+  --animate-sheet-out: sheet-out 200ms ease-in;
+  --animate-spin: spin 900ms linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  /* --sheet-from is set per direction below: the sheet always comes from the inline end. */
+  @keyframes sheet-in {
+    from {
+      transform: translateX(var(--sheet-from));
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      transform: translateX(var(--sheet-from));
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
+
+/*
+ * The interactive variants also match `data-demo`, so /design can show each state side by side
+ * (`<Button data-demo="hover">`). Nothing else sets that attribute.
+ */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-demo~='hover'] {
+    @slot;
+  }
+}
+@custom-variant active (&:active, &[data-demo~='active']);
+@custom-variant focus-visible (&:focus-visible, &[data-demo~='focus']);
 
 /* Fonts come from next/font (src/design/fonts.ts), which sets these variables on <html>. */
 @theme inline {
@@ -94,9 +170,17 @@
   }
 
   /* Visible on light and dark backgrounds alike: it takes the text colour. */
-  :focus-visible {
+  :focus-visible,
+  [data-demo~='focus'] {
     outline: 2px solid currentColor;
     outline-offset: 3px;
+  }
+
+  :root {
+    --sheet-from: 100%;
+  }
+  [dir='rtl'] {
+    --sheet-from: -100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
