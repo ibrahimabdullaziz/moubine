@@ -9,10 +9,12 @@ import { LocaleSwitcher } from '@/components/site/LocaleSwitcher'
 import { LessonText } from '@/components/ui/LessonText'
 import { COLORS, type ColorName } from '@/design/colors'
 
+import { ComponentsShowcase } from './ComponentsShowcase'
+
 /**
  * Internal page that shows the design system next to docs/design/screens/Identity.html.
  * Only in development: a production build serves a 404, and it is never indexed.
- * The components section arrives with plan 05.
+ * The components section (plan 05) shows every component in each of its states.
  */
 const isProduction = process.env.NODE_ENV === 'production'
 
@@ -156,7 +158,7 @@ export default async function DesignPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1248px] px-page py-28">
+      <section className="mx-auto max-w-[1248px] px-page pt-28">
         <h2 className="mb-8 text-h2">{t('sections.fonts')}</h2>
         {fontRows.map(({ key, sample }, index) => (
           <div
@@ -167,7 +169,14 @@ export default async function DesignPage() {
             <span className="text-base text-muted">{t(`fonts.${key}`)}</span>
           </div>
         ))}
-        <LocaleSwitcher page={{ pathname: '/design' }} className="mt-16" />
+      </section>
+
+      <section className="mx-auto max-w-[1248px] px-page py-28">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="text-h2">{t('sections.components')}</h2>
+          <LocaleSwitcher page={{ pathname: '/design' }} />
+        </div>
+        <ComponentsShowcase />
       </section>
     </main>
   )

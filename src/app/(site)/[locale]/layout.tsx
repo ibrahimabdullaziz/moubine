@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import * as rootParams from 'next/root-params'
+import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 
 import { COLORS } from '@/design/colors'
@@ -50,7 +51,11 @@ export default async function SiteLayout({ children }: LayoutProps<'/[locale]'>)
 
   return (
     <html lang={locale} dir={directionOf(locale)} className={siteFontVariables}>
-      <body>{children}</body>
+      <body>
+        {/* Locale only, for next-intl's Link in client components. No messages: client components
+            that need text get it as props, or from a provider scoped to their namespace. */}
+        <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
+      </body>
     </html>
   )
 }

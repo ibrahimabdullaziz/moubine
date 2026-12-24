@@ -182,7 +182,8 @@
     "sections": {
       "logo": "Le logo",
       "colors": "Les couleurs",
-      "fonts": "Les polices"
+      "fonts": "Les polices",
+      "components": "Les composants"
     },
     "shapes": {
       "arch": {
@@ -205,13 +206,34 @@
       "icon": "Icône de l’application et du navigateur"
     },
     "colors": {
-      "green": { "name": "Vert", "use": "La base" },
-      "greenLight": { "name": "Vert clair", "use": "L’arche et le disque sur le foncé" },
-      "paper": { "name": "Papier", "use": "Le fond de page" },
-      "mint": { "name": "Menthe", "use": "Les sections calmes" },
-      "goldPale": { "name": "Or pâle", "use": "Les cartes chaleureuses" },
-      "gold": { "name": "Or", "use": "Le bouton de réservation et la lettre allumée" },
-      "goldDark": { "name": "Or foncé", "use": "La vocalisation sur le clair" }
+      "green": {
+        "name": "Vert",
+        "use": "La base"
+      },
+      "greenLight": {
+        "name": "Vert clair",
+        "use": "L’arche et le disque sur le foncé"
+      },
+      "paper": {
+        "name": "Papier",
+        "use": "Le fond de page"
+      },
+      "mint": {
+        "name": "Menthe",
+        "use": "Les sections calmes"
+      },
+      "goldPale": {
+        "name": "Or pâle",
+        "use": "Les cartes chaleureuses"
+      },
+      "gold": {
+        "name": "Or",
+        "use": "Le bouton de réservation et la lettre allumée"
+      },
+      "goldDark": {
+        "name": "Or foncé",
+        "use": "La vocalisation sur le clair"
+      }
     },
     "fonts": {
       "display": "Titre principal\u00a0: El Messiri 400",
@@ -227,6 +249,206 @@
       "small": "Le tajwid pas à pas",
       "body": "L’enseignant écoute votre lecture et vous arrête au bon endroit.",
       "lesson": "كِتَابٌ مُبِينٌ"
+    },
+    "components": {
+      "intro": "Chaque composant dans tous ses états. Changez de langue pour voir l’autre sens de lecture.",
+      "states": {
+        "normal": "Normal",
+        "hover": "Survol",
+        "focus": "Focus clavier",
+        "active": "Appui",
+        "disabled": "Désactivé",
+        "loading": "Chargement",
+        "error": "Erreur",
+        "empty": "Vide"
+      },
+      "groups": {
+        "buttons": "Boutons sur le clair",
+        "buttonsDark": "Boutons sur le foncé",
+        "links": "Liens",
+        "fields": "Champs",
+        "choices": "Choix",
+        "status": "Statuts et personnes",
+        "cards": "Cartes",
+        "overlays": "Fenêtres et menus",
+        "accordion": "Questions",
+        "headings": "Titres de section",
+        "arch": "L’arche et le livre",
+        "letters": "Les lettres",
+        "whatsapp": "WhatsApp",
+        "lists": "Cours, enseignant, articles",
+        "pricing": "Forfaits et prix",
+        "booking": "Réservation",
+        "account": "Espaces élève et enseignant",
+        "empty": "Liste vide et erreur"
+      },
+      "s": {
+        "book": "Réserver un cours d’essai",
+        "whatsapp": "Écrire sur WhatsApp",
+        "text": "Voir les cours de Coran",
+        "danger": "Annuler la séance",
+        "small": "Placer une séance",
+        "legal": "Mentions légales",
+        "inlineBefore": "Les détails sont dans les",
+        "inlineAfter": "du site.",
+        "name": "Votre nom",
+        "nameError": "Écrivez votre prénom et votre nom, par exemple Marie Dupont.",
+        "phone": "Votre numéro WhatsApp",
+        "phoneHint": "Avec l’indicatif du pays, par exemple +33.",
+        "phoneError": "Ce numéro semble incomplet. Vérifiez les chiffres après l’indicatif.",
+        "note": "Ce que vous avez vu",
+        "noteHint": "L’élève reçoit cette note sur WhatsApp.",
+        "level": "Votre niveau",
+        "levelZero": "Je ne connais aucune lettre",
+        "levelReading": "Je lis lentement",
+        "levelFluent": "Je lis couramment",
+        "consent": "J’accepte d’être contacté sur WhatsApp au sujet de mes cours.",
+        "consentError": "Cochez cette case pour que l’enseignant puisse vous appeler.",
+        "forWhom": "Pour qui est le cours\u00a0?",
+        "me": "Moi",
+        "child": "Mon enfant",
+        "attendance": "Présence",
+        "present": "Présent",
+        "absent": "Absent",
+        "packageChoice": "Votre forfait",
+        "confirmed": "Confirmée",
+        "pending": "En attente du virement",
+        "done": "Terminée",
+        "cancelled": "Annulée",
+        "teacher": "[Nom de l’enseignant]",
+        "cardWhite": "Dernière note",
+        "cardWarm": "Forfait",
+        "cardMint": "À savoir",
+        "cardDark": "Prochaine séance",
+        "cardText": "[Texte de la carte]",
+        "dialogTitle": "Annuler la séance du mardi 12 janvier\u00a0?",
+        "dialogText": "Elle revient dans votre forfait, car vous prévenez plus de 24 heures avant.",
+        "dialogConfirm": "Oui, annuler",
+        "dialogKeep": "Garder la séance",
+        "sheetOpen": "Menu",
+        "tooltip": "Copier l’IBAN",
+        "copied": "IBAN copié",
+        "menuOpen": "Élève\u00a0: [Prénom], moi",
+        "menuLabel": "Voir l’espace de",
+        "menuMe": "[Prénom], moi",
+        "menuChild": "[Prénom de l’enfant]",
+        "menuLogout": "Se déconnecter",
+        "tabUpcoming": "À venir",
+        "tabPast": "Passées",
+        "tabDocuments": "Documents",
+        "toast": "Afficher une confirmation",
+        "faq1q": "Je ne connais aucune lettre. Est-ce un problème\u00a0?",
+        "faq1a": "Non. Le premier cours part de l’alphabet, et l’enseignant avance à votre vitesse.",
+        "faq2q": "De quoi ai-je besoin\u00a0?",
+        "faq2a": "D’un téléphone avec WhatsApp et d’un endroit calme. L’enseignant vous appelle à l’heure prévue, vous n’avez qu’à décrocher.",
+        "headingStacked": "Par quoi commencer\u00a0?",
+        "headingSplit": "Une vraie leçon, pas une vidéo",
+        "headingSplitText": "En appel vidéo sur WhatsApp, l’enseignant vous écoute lire, vous arrête au bon endroit et vous montre comment placer la voix.",
+        "archPanelTitle": "Votre cours d’essai",
+        "archPanelLine": "30 minutes, appel vidéo WhatsApp",
+        "continue": "Continuer",
+        "photoPlaceholder": "[Photo de l’enseignant]",
+        "photoAlt": "[Nom de l’enseignant]",
+        "arcLabel": "{lit} lettres sur 28 acquises",
+        "arcCaption": "{lit} sur 28 acquises",
+        "arcNext": "Prochaine\u00a0: {letter}",
+        "chatIn": "Bonjour [Prénom], votre cours d’essai est réservé\u00a0: mardi 12 janvier à 17:30, heure de Paris.",
+        "chatOut": "Merci, c’est noté\u00a0!",
+        "previewLabel": "Le message que vous enverrez",
+        "previewMessage": "Bonjour, je confirme mon cours d’essai du mardi 12 janvier à 17:30. Référence MB-2027-000123.",
+        "confirmWhatsApp": "Confirmer sur WhatsApp",
+        "previewNote": "Votre créneau est enregistré dès que vous appuyez. WhatsApp s’ouvre avec le message prêt, il ne reste qu’à l’envoyer.",
+        "call": "Appeler sur WhatsApp",
+        "open": "Ouvrir WhatsApp",
+        "arabicBefore": "Le mot",
+        "arabicAfter": "veut dire « livre ».",
+        "course1": "Lire le Coran depuis zéro",
+        "course1For": "Adultes, grands débutants",
+        "course2": "Le tajwid pas à pas",
+        "course2For": "Vous lisez déjà l’arabe",
+        "teacherTitle": "Toujours la même personne en face de vous",
+        "teacherBio": "[Nom de l’enseignant] suit votre progression d’un cours à l’autre. Il connaît vos lettres difficiles, et il sait quand passer à la suite.",
+        "teacherCredentials": "[Diplôme ou ijaza, établissement, année]",
+        "ask": "Lui poser une question",
+        "postTopic": "Lire le Coran",
+        "postTitle": "Combien de temps faut-il pour apprendre à lire le Coran\u00a0?",
+        "postExcerpt": "Cela dépend surtout de votre point de départ, du nombre de séances par semaine et de la lecture entre deux séances.",
+        "postDate": "Relu le [date]",
+        "price": "[PRIX] €",
+        "perSession": "la séance, en forfait",
+        "p4": "4 séances",
+        "p4Note": "Une par semaine",
+        "p8": "8 séances",
+        "p8Note": "Deux par semaine, le rythme conseillé",
+        "p12": "12 séances",
+        "p12Note": "Trois par semaine",
+        "choose": "Choisir {name}",
+        "next": "Prochaine séance",
+        "sessionTitle": "Lire le Coran depuis zéro, avec [Nom de l’enseignant]",
+        "move": "Déplacer",
+        "sessionFoot": "L’enseignant vous appelle à l’heure prévue. Gardez votre téléphone à portée de main.",
+        "student": "[Nom de l’élève]",
+        "studentCourse": "Lire le Coran depuis zéro, séance 6",
+        "teacherNote": "Dernière note\u00a0: confond ḥāʼ et hāʼ",
+        "validUntil": "Valable jusqu’au 30 mars",
+        "emptyTitle": "Aucune séance prévue",
+        "emptyText": "Votre forfait vous attend. Choisissez un horaire, l’enseignant vous appelle à l’heure dite.",
+        "emptyAction": "Choisir un horaire",
+        "errorTitle": "Les horaires ne se sont pas chargés",
+        "errorText": "La connexion a peut-être coupé. Vos choix sont gardés, vous pouvez réessayer.",
+        "retry": "Réessayer",
+        "attendanceError": "Choisissez Présent ou Absent pour clore la séance.",
+        "sampleName": "Marie Dupont",
+        "sampleNameAr": "محمد علي",
+        "sampleWord": "كِتَاب",
+        "sampleLetters": "ا ب ت"
+      }
     }
+  },
+  "Components": {
+    "close": "Fermer",
+    "notifications": "Notifications",
+    "countryCode": "Indicatif du pays",
+    "comma": ", "
+  },
+  "Booking": {
+    "stepsLabel": "Étapes de la réservation",
+    "steps": {
+      "course": "Cours",
+      "time": "Horaire",
+      "details": "Coordonnées"
+    },
+    "progress": "Étape {current} sur {total}",
+    "timeZone": "Heures affichées pour",
+    "day": "Jour",
+    "morning": "Matin",
+    "afternoon": "Après-midi et soir",
+    "noSlots": "Aucun horaire libre ce jour-là. Choisissez un autre jour.",
+    "full": "complet"
+  },
+  "TimeZones": {
+    "paris": "Paris",
+    "brussels": "Bruxelles",
+    "zurich": "Genève",
+    "montreal": "Montréal",
+    "casablanca": "Casablanca",
+    "algiers": "Alger",
+    "tunis": "Tunis",
+    "dakar": "Dakar",
+    "london": "Londres",
+    "cairo": "Le Caire",
+    "at": "heure de {city}"
+  },
+  "BalanceMeter": {
+    "title": "Forfait",
+    "remaining": "{count, plural, one {séance restante} other {séances restantes}} sur {total}",
+    "extraMinutes": "et {minutes} minutes"
+  },
+  "Countdown": {
+    "minute": "Dans {count, plural, one {# minute} other {# minutes}}",
+    "hour": "Dans {count, plural, one {# heure} other {# heures}}",
+    "day": "Dans {count, plural, one {# jour} other {# jours}}",
+    "live": "En cours",
+    "past": "Terminée"
   }
 }
