@@ -53,7 +53,7 @@ export function RadioCards({
             key={option.value}
             className={cn(
               'relative flex flex-1 cursor-pointer border-[1.5px] font-medium',
-              'transition-transform duration-140 ease-soft active:scale-[0.98]',
+              'transition-transform duration-(--dur-1) ease-soft active:scale-[0.98]',
               'has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-current',
               'has-disabled:cursor-not-allowed has-disabled:opacity-50 has-disabled:active:scale-100',
               cards

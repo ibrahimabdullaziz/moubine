@@ -19,17 +19,29 @@ export function Arch({ ratio = 1.25, className }: { ratio?: number; className?: 
 }
 
 /**
+ * The arch at the bottom of a card lifts 22px while the card is hovered or focused (the Quran and
+ * Arabic cards of the home page, plan 11). Put it on the arch, inside a link with `group`.
+ */
+export const archLift =
+  'transition-transform duration-(--dur-2) ease-soft group-hover:-translate-y-[22px] group-focus-visible:-translate-y-[22px]'
+
+/**
  * A card with an arch rising from its bottom edge, and the key value inside the arch: the chosen
  * time on the booking screen. `children` is the top of the card; `arch` goes inside the arch.
+ *
+ * `rise`: the arch rises and then its content appears, once, when the panel mounts. To play it
+ * again when the time changes, give the panel a new `key` (plan 19).
  */
 export function ArchPanel({
   tone = 'dark',
   arch,
+  rise = false,
   className,
   children,
 }: {
   tone?: 'dark' | 'warm'
   arch: ReactNode
+  rise?: boolean
   className?: string
   children: ReactNode
 }) {
@@ -42,7 +54,13 @@ export function ArchPanel({
       )}
     >
       {children}
-      <div className="relative isolate -mx-8 mt-auto -mb-8 flex flex-col gap-1.5 px-8 pt-[116px] pb-8 text-center">
+      <div
+        className={cn(
+          'relative isolate -mx-8 mt-auto -mb-8 flex flex-col gap-1.5 px-8 pt-[116px] pb-8 text-center',
+          rise &&
+            '*:animate-rise-in [&>:not(svg)]:[animation-delay:var(--dur-2)] [&>:not(svg)]:[animation-duration:var(--dur-2)]',
+        )}
+      >
         {/* Centred by its physical left edge on purpose: the shape is symmetric in both directions. */}
         <Arch
           ratio={560 / 440}

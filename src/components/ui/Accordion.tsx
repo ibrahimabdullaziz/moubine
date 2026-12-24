@@ -41,7 +41,7 @@ export function Accordion({
               name="chevron-down"
               strokeWidth={2}
               className={cn(
-                'transition-transform duration-260 ease-soft group-open:rotate-180',
+                'transition-transform duration-(--dur-2) ease-soft group-open:rotate-180',
                 tone === 'light' ? 'text-gold-dark' : 'text-gold',
               )}
             />

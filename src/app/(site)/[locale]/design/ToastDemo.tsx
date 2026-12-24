@@ -21,7 +21,7 @@ export function CopyDemo({ label, copied }: { label: string; copied: string }) {
         type="button"
         aria-label={label}
         onClick={() => toast(copied)}
-        className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-mint text-green transition-transform duration-140 ease-soft active:scale-95"
+        className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-mint text-green transition-transform duration-(--dur-1) ease-soft active:scale-95"
       >
         <Icon name="copy" />
       </button>
