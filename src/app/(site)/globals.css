@@ -1,5 +1,116 @@
 @import 'tailwindcss';
 
+/*
+ * Moubine Institut design tokens, from docs/design/tokens.css. The only place a colour is written:
+ * everything else uses these names (`bg-green`, `text-gold-dark`, `var(--color-paper)`).
+ * src/design/colors.ts mirrors them for places without CSS, and a test keeps the two equal.
+ */
+@theme {
+  /* No Tailwind default palette: a colour outside the brand cannot slip in. */
+  --color-*: initial;
+
+  --color-green: #1f4d45;
+  --color-green-light: #2c5e55;
+  --color-green-deep: #163b34;
+  --color-paper: #f7f4ec;
+  --color-white: #fffefb;
+  --color-gold: #edcb98;
+  --color-gold-hover: #f4dab2;
+  --color-gold-dark: #7f5a2c;
+  --color-gold-pale: #f6eada;
+  --color-mint: #e3ebe6;
+  --color-muted: #50655e;
+  --color-muted-on-dark: #c4d4cd;
+  --color-line: #dedbcf;
+  --color-line-on-dark: #3c6d63;
+  --color-outline-on-dark: #73998f;
+  --color-field: #7c948c;
+  --color-letter-off: #7fa59b;
+  --color-success: #2a7353;
+  --color-danger: #b3372f;
+  /* Logo only, from docs/design/logo: the damma on the paper arch, and the vowels on gold. */
+  --color-logo-damma-on-paper: #bc925a;
+  --color-logo-vowel-on-gold: #6b4c24;
+
+  --radius-field: 12px;
+  --radius-card: 32px;
+  --radius-pill: 999px;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --shadow-glow-letters: 0 0 110px rgba(237, 203, 152, 0.16);
+}
+
+/* Fonts come from next/font (src/design/fonts.ts), which sets these variables on <html>. */
+@theme inline {
+  --font-display: var(--font-el-messiri), sans-serif;
+  --font-body: var(--font-readex-pro), system-ui, sans-serif;
+  --font-lesson: var(--font-scheherazade-new), serif;
+
+  --text-h1: var(--h1);
+  --text-h1--line-height: 1.25;
+  --text-h2: var(--h2);
+  --text-h2--line-height: 1.4;
+
+  --spacing-section: var(--section-y);
+  --spacing-page: var(--page-x);
+}
+
+:root {
+  --section-y: clamp(56px, 9vw, 136px);
+  --page-x: clamp(20px, 5vw, 64px);
+  --h1: clamp(40px, 5.3vw, 78px);
+  --h2: clamp(32px, 3.5vw, 50px);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-green);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* 18px body text on every screen size, as in the design. rem stays 16px for spacing. */
+  body {
+    font-size: 1.125rem;
+  }
+
+  /* Arabic needs room for the vowel marks above and below the letters. */
+  :lang(ar) {
+    line-height: 1.85;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-weight: 500;
+  }
+
+  /* Visible on light and dark backgrounds alike: it takes the text colour. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 /* Arabic letters are joined: any letter-spacing pulls them apart. Unlayered, so it beats utilities. */
 :lang(ar) {
   letter-spacing: normal;

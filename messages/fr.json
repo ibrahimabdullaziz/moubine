@@ -2,7 +2,11 @@
   "Site": {
     "name": "Moubine Institut",
     "description": "Institut du Coran et de la langue arabe",
-    "comingSoon": "Site en construction."
+    "comingSoon": "Site en construction.",
+    "ogImageAlt": "Le logo de Moubine Institut dans une arche verte"
+  },
+  "Brand": {
+    "tagline": "du Coran et de la langue arabe"
   },
   "Admin": {
     "locales": {
@@ -171,5 +175,58 @@
     "title": "Page introuvable",
     "text": "Cette page n’existe pas, ou elle n’est pas encore traduite.",
     "home": "Retour à l’accueil"
+  },
+  "Design": {
+    "metaTitle": "Identité visuelle (page interne)",
+    "title": "Identité visuelle de Moubine Institut",
+    "sections": {
+      "logo": "Le logo",
+      "colors": "Les couleurs",
+      "fonts": "Les polices"
+    },
+    "shapes": {
+      "arch": {
+        "name": "L’arche",
+        "text": "La forme du mihrab. Elle revient dans les cartes, la photo de l’enseignant et le bas de page."
+      },
+      "book": {
+        "name": "Le livre",
+        "text": "Un mushaf ouvert, le même que sous la lettre en haut du site."
+      },
+      "damma": {
+        "name": "La damma",
+        "text": "La damma de «\u00a0مُبِين\u00a0» à la place de la flamme\u00a0: la vocalisation est la lumière qui éclaire la lecture."
+      }
+    },
+    "logos": {
+      "latin": "Principal, français et anglais",
+      "arabic": "Principal, arabe",
+      "full": "Complet",
+      "icon": "Icône de l’application et du navigateur"
+    },
+    "colors": {
+      "green": { "name": "Vert", "use": "La base" },
+      "greenLight": { "name": "Vert clair", "use": "L’arche et le disque sur le foncé" },
+      "paper": { "name": "Papier", "use": "Le fond de page" },
+      "mint": { "name": "Menthe", "use": "Les sections calmes" },
+      "goldPale": { "name": "Or pâle", "use": "Les cartes chaleureuses" },
+      "gold": { "name": "Or", "use": "Le bouton de réservation et la lettre allumée" },
+      "goldDark": { "name": "Or foncé", "use": "La vocalisation sur le clair" }
+    },
+    "fonts": {
+      "display": "Titre principal\u00a0: El Messiri 400",
+      "section": "Titre de section\u00a0: El Messiri 400",
+      "small": "Petit titre\u00a0: El Messiri 500",
+      "body": "Texte\u00a0: Readex Pro 400",
+      "lesson": "Leçon vocalisée\u00a0: Scheherazade New"
+    },
+    "samples": {
+      "arabicHeading": "ثمانية وعشرون حرفًا",
+      "latinHeading": "Vingt-huit lettres",
+      "section": "Chaque lettre maîtrisée s’illumine",
+      "small": "Le tajwid pas à pas",
+      "body": "L’enseignant écoute votre lecture et vous arrête au bon endroit.",
+      "lesson": "كِتَابٌ مُبِينٌ"
+    }
   }
 }

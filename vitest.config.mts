@@ -8,7 +8,9 @@ export default defineConfig({
     environment: 'node',
     // Integration tests share one database; running files one at a time keeps them independent.
     fileParallelism: false,
-    hookTimeout: 30_000,
+    // The development database is on a remote server: each query is a network round trip.
+    testTimeout: 30_000,
+    hookTimeout: 60_000,
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
   },

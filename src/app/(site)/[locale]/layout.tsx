@@ -1,8 +1,10 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import * as rootParams from 'next/root-params'
 import { getTranslations } from 'next-intl/server'
 
+import { COLORS } from '@/design/colors'
+import { siteFontVariables } from '@/design/fonts'
 import { env } from '@/env'
 import { directionOf, isLocale, LOCALES } from '@/i18n/locales'
 
@@ -13,12 +15,31 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }))
 }
 
+export const viewport: Viewport = {
+  themeColor: COLORS.green,
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Site')
   return {
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     title: t('name'),
     description: t('description'),
+    // Files in public/, built from docs/design/logo by `pnpm brand:assets`.
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
+    manifest: '/manifest.webmanifest',
+    // Default share image. A page that sets its own `openGraph` must list the image again:
+    // Next replaces the whole `openGraph` object instead of merging it.
+    openGraph: {
+      siteName: t('name'),
+      images: [{ url: '/og.png', width: 1200, height: 630, alt: t('ogImageAlt') }],
+    },
   }
 }
 
@@ -28,7 +49,7 @@ export default async function SiteLayout({ children }: LayoutProps<'/[locale]'>)
   if (!isLocale(locale)) notFound()
 
   return (
-    <html lang={locale} dir={directionOf(locale)}>
+    <html lang={locale} dir={directionOf(locale)} className={siteFontVariables}>
       <body>{children}</body>
     </html>
   )

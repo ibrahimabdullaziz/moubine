@@ -2,7 +2,11 @@
   "Site": {
     "name": "Moubine Institut",
     "description": "Institute of the Quran and the Arabic language",
-    "comingSoon": "Site under construction."
+    "comingSoon": "Site under construction.",
+    "ogImageAlt": "The Moubine Institut logo inside a green arch"
+  },
+  "Brand": {
+    "tagline": "du Coran et de la langue arabe"
   },
   "Admin": {
     "locales": {
@@ -171,5 +175,58 @@
     "title": "Page not found",
     "text": "This page does not exist, or it is not translated yet.",
     "home": "Back to the home page"
+  },
+  "Design": {
+    "metaTitle": "Visual identity (internal page)",
+    "title": "Moubine Institut visual identity",
+    "sections": {
+      "logo": "The logo",
+      "colors": "Colours",
+      "fonts": "Fonts"
+    },
+    "shapes": {
+      "arch": {
+        "name": "The arch",
+        "text": "The shape of the mihrab. It comes back in the cards, the teacher’s photo and the page footer."
+      },
+      "book": {
+        "name": "The book",
+        "text": "An open mushaf, the same one under the letter at the top of the site."
+      },
+      "damma": {
+        "name": "The damma",
+        "text": "The damma of “مُبِين” in place of the flame: the vowel marks are the light that makes reading clear."
+      }
+    },
+    "logos": {
+      "latin": "Main, French and English",
+      "arabic": "Main, Arabic",
+      "full": "Full",
+      "icon": "App and browser icon"
+    },
+    "colors": {
+      "green": { "name": "Green", "use": "The base" },
+      "greenLight": { "name": "Light green", "use": "Arch and disc on dark" },
+      "paper": { "name": "Paper", "use": "Page background" },
+      "mint": { "name": "Mint", "use": "Quiet sections" },
+      "goldPale": { "name": "Pale gold", "use": "Warm cards" },
+      "gold": { "name": "Gold", "use": "Booking button and the lit letter" },
+      "goldDark": { "name": "Dark gold", "use": "Vowel marks on light" }
+    },
+    "fonts": {
+      "display": "Main heading: El Messiri 400",
+      "section": "Section heading: El Messiri 400",
+      "small": "Small heading: El Messiri 500",
+      "body": "Text: Readex Pro 400",
+      "lesson": "Vowelled lesson text: Scheherazade New"
+    },
+    "samples": {
+      "arabicHeading": "ثمانية وعشرون حرفًا",
+      "latinHeading": "Twenty-eight letters",
+      "section": "Every letter you master lights up",
+      "small": "Tajwid step by step",
+      "body": "The teacher listens to your reading and stops you at the right place.",
+      "lesson": "كِتَابٌ مُبِينٌ"
+    }
   }
 }
