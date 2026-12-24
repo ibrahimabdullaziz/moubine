@@ -67,9 +67,21 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    courses: Course;
+    subjects: Subject;
+    teachers: Teacher;
+    posts: Post;
+    pages: Page;
+    faqs: Faq;
+    resources: Resource;
+    testimonials: Testimonial;
+    letters: Letter;
     media: Media;
+    documents: Document;
+    packages: Package;
     'private-files': PrivateFile;
     users: User;
+    redirects: Redirect;
     'audit-log': AuditLog;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -78,9 +90,21 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    courses: CoursesSelect<false> | CoursesSelect<true>;
+    subjects: SubjectsSelect<false> | SubjectsSelect<true>;
+    teachers: TeachersSelect<false> | TeachersSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    resources: ResourcesSelect<false> | ResourcesSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    letters: LettersSelect<false> | LettersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    packages: PackagesSelect<false> | PackagesSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -126,6 +150,149 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses".
+ */
+export interface Course {
+  id: string;
+  title: string;
+  subject: string | Subject;
+  audience: 'kids' | 'teens' | 'adults' | 'women';
+  level: 'beginner' | 'intermediate' | 'advanced';
+  format: 'individual' | 'pair' | 'group';
+  /**
+   * Leave empty to use the length from the settings.
+   */
+  durationMinutes?: number | null;
+  /**
+   * Two sentences: who it is for, which level, what one learns. Shown in the course list and in Google.
+   */
+  summary: string;
+  cover?: (string | null) | Media;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Three to five concrete results.
+   */
+  outcomes?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  syllabus?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  prerequisites?: string | null;
+  /**
+   * Resources used during the course.
+   */
+  materials?: (string | Resource)[] | null;
+  faqs?: (string | Faq)[] | null;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * An archived course leaves the site but keeps its history. A course with bookings cannot be deleted, only archived.
+   */
+  archived?: boolean | null;
+  /**
+   * Smaller numbers come first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subjects".
+ */
+export interface Subject {
+  id: string;
+  name: string;
+  description?: string | null;
+  icon?: ('book' | 'chat' | 'person' | 'globe') | null;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * Smaller numbers come first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -178,19 +345,65 @@ export interface Media {
   };
 }
 /**
- * Never visible to the public. Every download goes through a temporary link.
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources".
+ */
+export interface Resource {
+  id: string;
+  title: string;
+  description: string;
+  type: 'pdf' | 'cards' | 'tracker';
+  /**
+   * For now, only “Public” is offered on the site.
+   */
+  access: 'public' | 'registered' | 'subscribers';
+  /**
+   * The file to download, from “Documents”.
+   */
+  file: string | Document;
+  subject?: (string | null) | Subject;
+  level?: ('beginner' | 'intermediate' | 'advanced') | null;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Public files to download (PDFs, cards). Paid files go in “Private files”.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "private-files".
+ * via the `definition` "documents".
  */
-export interface PrivateFile {
+export interface Document {
   id: string;
-  kind: 'receipt' | 'paidFile';
-  /**
-   * Only this student and the staff can open the file.
-   */
-  owner?: (string | null) | User;
-  note?: string | null;
+  title?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -204,6 +417,115 @@ export interface PrivateFile {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: string;
+  question: string;
+  /**
+   * Start with the direct answer in one or two sentences, then the details.
+   */
+  answer: string;
+  topic: 'general' | 'booking' | 'payment' | 'lessons' | 'kids';
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * Smaller numbers come first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers".
+ */
+export interface Teacher {
+  id: string;
+  name: string;
+  /**
+   * Some families prefer a male or female teacher.
+   */
+  gender: 'male' | 'female';
+  /**
+   * One line under the name, such as the speciality.
+   */
+  headline: string;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Only real, verifiable qualifications and ijazas.
+   */
+  credentials?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  languages?: ('fr' | 'ar' | 'en')[] | null;
+  subjects?: (string | Subject)[] | null;
+  photo?: (string | null) | Media;
+  /**
+   * Example: Europe/Paris. Availability is entered in this time zone.
+   */
+  timezone: string;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * An inactive teacher no longer shows on the site or takes bookings.
+   */
+  active?: boolean | null;
+  /**
+   * The account with the “Teacher” role that signs in to the teacher area. Never shown on the site.
+   */
+  user?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -250,6 +572,350 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: string;
+  title: string;
+  /**
+   * The direct answer to the article’s question in two or three sentences. Shown at the top.
+   */
+  excerpt: string;
+  cover?: (string | null) | Media;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * At least one course.
+   */
+  relatedCourses?: (string | Course)[] | null;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  category: 'quran' | 'arabic' | 'kids' | 'method';
+  author: string | Teacher;
+  /**
+   * The teacher who checked the content.
+   */
+  reviewer?: (string | null) | Teacher;
+  publishedAt?: string | null;
+  /**
+   * Change it only when the content really changes, not for a typo.
+   */
+  contentUpdatedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: string;
+  title: string;
+  layout?:
+    | (
+        | {
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            image: string | Media;
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            imageSide: 'start' | 'end';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageText';
+          }
+        | {
+            title?: string | null;
+            items: (string | Faq)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqs';
+          }
+        | {
+            title: string;
+            text?: string | null;
+            /**
+             * When empty, the usual text is used.
+             */
+            buttonLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'bookingCta';
+          }
+        | {
+            title?: string | null;
+            /**
+             * When empty, the list shows published courses of the chosen subject or audience.
+             */
+            courses?: (string | Course)[] | null;
+            subject?: (string | null) | Subject;
+            audience?: ('kids' | 'teens' | 'adults' | 'women') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'courseList';
+          }
+      )[]
+    | null;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: string;
+  /**
+   * First name and initial, as the person agreed. Example: Sarah B.
+   */
+  name: string;
+  relation: 'student' | 'parent';
+  /**
+   * The person’s exact words, unchanged.
+   */
+  quote: string;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales?: ('fr' | 'ar' | 'en')[] | null;
+  /**
+   * Tick only if the person agreed in writing to publication. Without it, it cannot be published.
+   */
+  consentConfirmed?: boolean | null;
+  /**
+   * Where the written consent is. Visible to the team only.
+   */
+  source: 'whatsapp' | 'email' | 'form' | 'other';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The 28 letters, in order. You can correct names and articulation after the teacher’s review, but not add or remove a letter.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "letters".
+ */
+export interface Letter {
+  id: string;
+  order: number;
+  glyph: string;
+  name: string;
+  /**
+   * Where and how the letter is pronounced. To be checked by the teacher.
+   */
+  articulation?: string | null;
+  /**
+   * The letter at the start, middle and end of a word.
+   */
+  forms?: {
+    isolated?: string | null;
+    initial?: string | null;
+    medial?: string | null;
+    final?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages".
+ */
+export interface Package {
+  id: string;
+  name: string;
+  /**
+   * Example: 8 lessons of 60 minutes = 480.
+   */
+  minutes: number;
+  /**
+   * Used to show the number of lessons and the price per lesson.
+   */
+  lessonMinutes: number;
+  /**
+   * Days to use the package after payment.
+   */
+  validityDays: number;
+  /**
+   * In cents, no decimal point: €120.00 is written 12000.
+   */
+  priceCents: number;
+  currency: 'EUR';
+  kind: 'individual' | 'pair' | 'group';
+  /**
+   * Leave empty if the package covers every subject.
+   */
+  subjects?: (string | Subject)[] | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * One highlighted package on the pricing page.
+   */
+  highlighted?: boolean | null;
+  /**
+   * An inactive package can no longer be bought. Past purchases stay the same.
+   */
+  active?: boolean | null;
+  /**
+   * Smaller numbers come first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Never visible to the public. Every download goes through a temporary link.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files".
+ */
+export interface PrivateFile {
+  id: string;
+  kind: 'receipt' | 'paidFile';
+  /**
+   * Only this student and the staff can open the file.
+   */
+  owner?: (string | null) | User;
+  note?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * When a published page’s address changes, the old one leads to the new one. Created automatically, editable by hand.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: string;
+  /**
+   * The path only, starting with /. Example: /en/courses/quran/old-name
+   */
+  from: string;
+  /**
+   * Where to send the visitor, starting with /.
+   */
+  to: string;
+  type: '301' | '302';
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Read only. Filled in automatically, nothing can be changed or deleted.
@@ -301,8 +967,52 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
+        relationTo: 'courses';
+        value: string | Course;
+      } | null)
+    | ({
+        relationTo: 'subjects';
+        value: string | Subject;
+      } | null)
+    | ({
+        relationTo: 'teachers';
+        value: string | Teacher;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: string | Post;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: string | Page;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: string | Faq;
+      } | null)
+    | ({
+        relationTo: 'resources';
+        value: string | Resource;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'letters';
+        value: string | Letter;
+      } | null)
+    | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: string | Document;
+      } | null)
+    | ({
+        relationTo: 'packages';
+        value: string | Package;
       } | null)
     | ({
         relationTo: 'private-files';
@@ -311,6 +1021,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: string | User;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: string | Redirect;
       } | null)
     | ({
         relationTo: 'audit-log';
@@ -357,6 +1071,276 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses_select".
+ */
+export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  subject?: T;
+  audience?: T;
+  level?: T;
+  format?: T;
+  durationMinutes?: T;
+  summary?: T;
+  cover?: T;
+  body?: T;
+  outcomes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  syllabus?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  prerequisites?: T;
+  materials?: T;
+  faqs?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  slug?: T;
+  publishedLocales?: T;
+  archived?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subjects_select".
+ */
+export interface SubjectsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  icon?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  slug?: T;
+  publishedLocales?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers_select".
+ */
+export interface TeachersSelect<T extends boolean = true> {
+  name?: T;
+  gender?: T;
+  headline?: T;
+  bio?: T;
+  credentials?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  languages?: T;
+  subjects?: T;
+  photo?: T;
+  timezone?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  slug?: T;
+  publishedLocales?: T;
+  active?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  excerpt?: T;
+  cover?: T;
+  body?: T;
+  relatedCourses?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  slug?: T;
+  publishedLocales?: T;
+  category?: T;
+  author?: T;
+  reviewer?: T;
+  publishedAt?: T;
+  contentUpdatedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  layout?:
+    | T
+    | {
+        text?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageText?:
+          | T
+          | {
+              image?: T;
+              body?: T;
+              imageSide?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqs?:
+          | T
+          | {
+              title?: T;
+              items?: T;
+              id?: T;
+              blockName?: T;
+            };
+        bookingCta?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              buttonLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        courseList?:
+          | T
+          | {
+              title?: T;
+              courses?: T;
+              subject?: T;
+              audience?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  slug?: T;
+  publishedLocales?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  topic?: T;
+  publishedLocales?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources_select".
+ */
+export interface ResourcesSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  type?: T;
+  access?: T;
+  file?: T;
+  subject?: T;
+  level?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  slug?: T;
+  publishedLocales?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  name?: T;
+  relation?: T;
+  quote?: T;
+  publishedLocales?: T;
+  consentConfirmed?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "letters_select".
+ */
+export interface LettersSelect<T extends boolean = true> {
+  order?: T;
+  glyph?: T;
+  name?: T;
+  articulation?: T;
+  forms?:
+    | T
+    | {
+        isolated?: T;
+        initial?: T;
+        medial?: T;
+        final?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -414,6 +1398,46 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages_select".
+ */
+export interface PackagesSelect<T extends boolean = true> {
+  name?: T;
+  minutes?: T;
+  lessonMinutes?: T;
+  validityDays?: T;
+  priceCents?: T;
+  currency?: T;
+  kind?: T;
+  subjects?: T;
+  publishedLocales?: T;
+  highlighted?: T;
+  active?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "private-files_select".
  */
 export interface PrivateFilesSelect<T extends boolean = true> {
@@ -464,6 +1488,17 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  type?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

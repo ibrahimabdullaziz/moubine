@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { anyone, isStaff } from '@/access'
+import { revalidateCollection } from '@/hooks/revalidate'
 import { t } from '@/i18n/admin'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -21,6 +22,8 @@ export const Media: CollectionConfig = {
     update: isStaff,
     delete: isStaff,
   },
+  // Pages that show an image are tagged `media`: a new alt text refreshes them.
+  hooks: revalidateCollection('media'),
   upload: {
     staticDir: path.resolve(dirname, '../../uploads/media'),
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],

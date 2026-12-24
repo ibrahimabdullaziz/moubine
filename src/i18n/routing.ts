@@ -19,7 +19,28 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/courses': { fr: '/cours', ar: '/courses', en: '/courses' },
-    '/courses/[slug]': { fr: '/cours/[slug]', ar: '/courses/[slug]', en: '/courses/[slug]' },
+    '/courses/[subject]': {
+      fr: '/cours/[subject]',
+      ar: '/courses/[subject]',
+      en: '/courses/[subject]',
+    },
+    '/courses/[subject]/[slug]': {
+      fr: '/cours/[subject]/[slug]',
+      ar: '/courses/[subject]/[slug]',
+      en: '/courses/[subject]/[slug]',
+    },
+    '/teachers': { fr: '/enseignants', ar: '/teachers', en: '/teachers' },
+    '/teachers/[slug]': {
+      fr: '/enseignants/[slug]',
+      ar: '/teachers/[slug]',
+      en: '/teachers/[slug]',
+    },
+    '/resources': { fr: '/ressources', ar: '/resources', en: '/resources' },
+    '/resources/[slug]': {
+      fr: '/ressources/[slug]',
+      ar: '/resources/[slug]',
+      en: '/resources/[slug]',
+    },
     '/pricing': { fr: '/tarifs', ar: '/pricing', en: '/pricing' },
     '/book': { fr: '/reserver', ar: '/book', en: '/book' },
     '/blog': '/blog',
@@ -27,6 +48,8 @@ export const routing = defineRouting({
     '/account': { fr: '/compte', ar: '/account', en: '/account' },
     // Internal page showing the design system; a 404 in production.
     '/design': '/design',
+    // Pages built from blocks in the admin panel (`pages` collection), at the root of each language.
+    '/[slug]': '/[slug]',
   },
 })
 

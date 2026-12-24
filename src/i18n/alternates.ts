@@ -14,15 +14,25 @@ export type LocalizedPage = {
 }
 
 const DYNAMIC_SEGMENT = /\[[^\]]+\]/
+const DYNAMIC_SEGMENTS = /\[([^\]]+)\]/g
 
-/** The public path of an internal pathname in one language: `/courses/[slug]` + ar + quran → `/ar/courses/quran`. */
-export function localizedPath(pathname: AppPathname, locale: Locale, slug?: string): string {
+/**
+ * The public path of an internal pathname in one language: `/courses/[subject]` + ar + quran →
+ * `/ar/courses/quran`. A pathname with several segments takes them by name:
+ * `localizedPath('/courses/[subject]/[slug]', 'fr', { subject: 'coran', slug: 'tajwid' })`.
+ */
+export function localizedPath(
+  pathname: AppPathname,
+  locale: Locale,
+  slug?: string | Record<string, string>,
+): string {
   const entry = routing.pathnames[pathname]
   const template = typeof entry === 'string' ? entry : entry[locale]
-  if (DYNAMIC_SEGMENT.test(template) && !slug) {
-    throw new Error(`localizedPath: "${pathname}" needs a slug`)
-  }
-  const path = slug ? template.replace(DYNAMIC_SEGMENT, encodeURIComponent(slug)) : template
+  const path = template.replace(DYNAMIC_SEGMENTS, (_, name: string) => {
+    const value = typeof slug === 'string' ? slug : slug?.[name]
+    if (!value) throw new Error(`localizedPath: "${pathname}" needs a slug for [${name}]`)
+    return encodeURIComponent(value)
+  })
   if (locale === DEFAULT_LOCALE) return path
   return path === '/' ? `/${locale}` : `/${locale}${path}`
 }

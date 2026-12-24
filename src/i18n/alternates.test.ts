@@ -12,7 +12,7 @@ import {
 const SITE = 'https://moubine.example'
 
 const quran = {
-  pathname: '/courses/[slug]' as const,
+  pathname: '/courses/[subject]' as const,
   slugs: { fr: 'coran', ar: 'quran', en: 'quran' },
   publishedLocales: ['fr', 'ar', 'en'],
 }
@@ -35,18 +35,28 @@ describe('localizedPath', () => {
   })
 
   it('fills the slug of each language', () => {
-    expect(localizedPath('/courses/[slug]', 'fr', 'coran')).toBe('/cours/coran')
-    expect(localizedPath('/courses/[slug]', 'ar', 'quran')).toBe('/ar/courses/quran')
+    expect(localizedPath('/courses/[subject]', 'fr', 'coran')).toBe('/cours/coran')
+    expect(localizedPath('/courses/[subject]', 'ar', 'quran')).toBe('/ar/courses/quran')
+  })
+
+  it('fills several segments by name', () => {
+    const slugs = { subject: 'coran', slug: 'tajwid-debutants' }
+    expect(localizedPath('/courses/[subject]/[slug]', 'fr', slugs)).toBe(
+      '/cours/coran/tajwid-debutants',
+    )
+    expect(() => localizedPath('/courses/[subject]/[slug]', 'fr', { subject: 'coran' })).toThrow(
+      /\[slug\]/,
+    )
   })
 
   it('refuses a dynamic path without a slug', () => {
-    expect(() => localizedPath('/courses/[slug]', 'fr')).toThrow(/needs a slug/)
+    expect(() => localizedPath('/courses/[subject]', 'fr')).toThrow(/needs a slug for \[subject\]/)
   })
 })
 
 describe('parentPathname', () => {
   it('goes up to the closest static page', () => {
-    expect(parentPathname('/courses/[slug]')).toBe('/courses')
+    expect(parentPathname('/courses/[subject]')).toBe('/courses')
     expect(parentPathname('/blog/[slug]')).toBe('/blog')
     expect(parentPathname('/pricing')).toBe('/')
     expect(parentPathname('/')).toBe('/')

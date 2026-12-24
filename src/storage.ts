@@ -9,7 +9,7 @@ export function isR2Enabled(env: Env): boolean {
 }
 
 /**
- * Two Cloudflare R2 buckets through the S3 API: public images, and private files.
+ * Two Cloudflare R2 buckets through the S3 API: public images and documents, and private files.
  * Without R2 keys, Payload keeps files on disk in uploads/ and serves them itself.
  * `alwaysInsertFields` keeps the database schema the same with or without R2.
  */
@@ -34,6 +34,12 @@ export function storagePlugins(env: Env): Plugin[] {
         media: {
           prefix: 'media',
           // Images load straight from the bucket's public domain, without going through Next.
+          disablePayloadAccessControl: true,
+          generateFileURL: ({ filename, prefix }) =>
+            [env.NEXT_PUBLIC_MEDIA_URL, prefix, filename].filter(Boolean).join('/'),
+        },
+        documents: {
+          prefix: 'documents',
           disablePayloadAccessControl: true,
           generateFileURL: ({ filename, prefix }) =>
             [env.NEXT_PUBLIC_MEDIA_URL, prefix, filename].filter(Boolean).join('/'),
