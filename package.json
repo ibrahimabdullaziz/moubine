@@ -27,7 +27,8 @@
     "worker": "cross-env NODE_OPTIONS=--no-deprecation payload jobs:run --cron \"* * * * *\" --all-queues --handle-schedules",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap"
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "brand:assets": "tsx scripts/brand-assets.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",

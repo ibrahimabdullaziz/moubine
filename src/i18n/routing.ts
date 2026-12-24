@@ -25,6 +25,8 @@ export const routing = defineRouting({
     '/blog': '/blog',
     '/blog/[slug]': '/blog/[slug]',
     '/account': { fr: '/compte', ar: '/account', en: '/account' },
+    // Internal page showing the design system; a 404 in production.
+    '/design': '/design',
   },
 })
 
