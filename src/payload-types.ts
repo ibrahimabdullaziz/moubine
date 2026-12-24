@@ -67,8 +67,10 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
     media: Media;
+    'private-files': PrivateFile;
+    users: User;
+    'audit-log': AuditLog;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +78,10 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
+    'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -86,10 +90,16 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
-  locale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'ar' | 'en') | ('fr' | 'ar' | 'en')[];
+  globals: {
+    settings: Setting;
+    'whatsapp-templates': WhatsappTemplate;
+  };
+  globalsSelect: {
+    settings: SettingsSelect<false> | SettingsSelect<true>;
+    'whatsapp-templates': WhatsappTemplatesSelect<false> | WhatsappTemplatesSelect<true>;
+  };
+  locale: 'fr' | 'ar' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -119,10 +129,106 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  /**
+   * One sentence describing the image. It is read to visually impaired people and by Google.
+   */
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    sm?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    md?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    lg?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Never visible to the public. Every download goes through a temporary link.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files".
+ */
+export interface PrivateFile {
+  id: string;
+  kind: 'receipt' | 'paidFile';
+  /**
+   * Only this student and the staff can open the file.
+   */
+  owner?: (string | null) | User;
+  note?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: string;
+  name: string;
+  /**
+   * Only the owner can change a role. An account created on the website is always “Student or parent”.
+   */
+  role: 'owner' | 'staff' | 'teacher' | 'customer';
+  /**
+   * A suspended account can no longer log in.
+   */
+  status: 'active' | 'suspended';
+  /**
+   * In international format, with the country code: +33612345678.
+   */
+  whatsapp?: string | null;
+  preferredLanguage: 'fr' | 'ar' | 'en';
+  /**
+   * Example: Europe/Paris. Times are shown in this time zone.
+   */
+  timezone: string;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -131,6 +237,8 @@ export interface User {
   salt?: string | null;
   hash?: string | null;
   resetPasswordRequestedAt?: string | null;
+  _verified?: boolean | null;
+  _verificationToken?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -144,23 +252,29 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Read only. Filled in automatically, nothing can be changed or deleted.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "audit-log".
  */
-export interface Media {
+export interface AuditLog {
   id: string;
-  alt: string;
+  action: 'user.role_changed';
+  entity: string;
+  entityId: string;
+  actor?: (string | null) | User;
+  actorRole?: string | null;
+  changes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -187,12 +301,20 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
+        relationTo: 'media';
+        value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'private-files';
+        value: string | PrivateFile;
+      } | null)
+    | ({
         relationTo: 'users';
         value: string | User;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'audit-log';
+        value: string | AuditLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -238,9 +360,91 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        sm?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        md?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        lg?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files_select".
+ */
+export interface PrivateFilesSelect<T extends boolean = true> {
+  kind?: T;
+  owner?: T;
+  note?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  status?: T;
+  whatsapp?: T;
+  preferredLanguage?: T;
+  timezone?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -249,6 +453,8 @@ export interface UsersSelect<T extends boolean = true> {
   salt?: T;
   hash?: T;
   resetPasswordRequestedAt?: T;
+  _verified?: T;
+  _verificationToken?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -261,21 +467,17 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
+ * via the `definition` "audit-log_select".
  */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
+export interface AuditLogSelect<T extends boolean = true> {
+  action?: T;
+  entity?: T;
+  entityId?: T;
+  actor?: T;
+  actorRole?: T;
+  changes?: T;
   updatedAt?: T;
   createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +518,131 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: string;
+  instituteName: string;
+  logo?: (string | null) | Media;
+  /**
+   * The institute’s number in international format: +33612345678. Every WhatsApp button on the site uses it.
+   */
+  whatsappNumber?: string | null;
+  /**
+   * Example: Monday to Saturday, 9 am to 7 pm, Paris time.
+   */
+  whatsappHours?: string | null;
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    youtube?: string | null;
+    tiktok?: string | null;
+  };
+  booking: {
+    /**
+     * WhatsApp: students ask for a slot on WhatsApp. Online: they book a slot themselves on the site.
+     */
+    bookingMode: 'whatsapp' | 'online';
+    sessionMinutes: number;
+    /**
+     * Up to how many hours before the lesson the student can reschedule or cancel it.
+     */
+    rescheduleNoticeHours: number;
+    trialEnabled?: boolean | null;
+    trialMinutes?: number | null;
+  };
+  /**
+   * Shown only to the logged-in student, on their order page. Never sent on WhatsApp.
+   */
+  bankTransfer?: {
+    accountHolder?: string | null;
+    bankName?: string | null;
+    iban?: string | null;
+    bic?: string | null;
+    transferNote?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The ready-to-send text for each situation, in each language. Available variables: {prenom}, {date}, {heure}, {ville}.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "whatsapp-templates".
+ */
+export interface WhatsappTemplate {
+  id: string;
+  trialBooking?: string | null;
+  paymentConfirmed?: string | null;
+  reminder?: string | null;
+  callingNow?: string | null;
+  rescheduled?: string | null;
+  cancelled?: string | null;
+  sessionNotes?: string | null;
+  lowCredit?: string | null;
+  groupSeat?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  instituteName?: T;
+  logo?: T;
+  whatsappNumber?: T;
+  whatsappHours?: T;
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+        youtube?: T;
+        tiktok?: T;
+      };
+  booking?:
+    | T
+    | {
+        bookingMode?: T;
+        sessionMinutes?: T;
+        rescheduleNoticeHours?: T;
+        trialEnabled?: T;
+        trialMinutes?: T;
+      };
+  bankTransfer?:
+    | T
+    | {
+        accountHolder?: T;
+        bankName?: T;
+        iban?: T;
+        bic?: T;
+        transferNote?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "whatsapp-templates_select".
+ */
+export interface WhatsappTemplatesSelect<T extends boolean = true> {
+  trialBooking?: T;
+  paymentConfirmed?: T;
+  reminder?: T;
+  callingNow?: T;
+  rescheduled?: T;
+  cancelled?: T;
+  sessionNotes?: T;
+  lowCredit?: T;
+  groupSeat?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

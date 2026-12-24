@@ -14,6 +14,7 @@ CLAUDE.local.md
 /out/
 /build
 /media
+/uploads
 /blob-report/
 /playwright/.cache/
 *.tsbuildinfo

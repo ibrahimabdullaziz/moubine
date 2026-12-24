@@ -3,5 +3,151 @@
     "name": "Moubine Institut",
     "description": "Institute of the Quran and the Arabic language",
     "comingSoon": "Site under construction."
+  },
+  "Admin": {
+    "locales": {
+      "fr": "Français",
+      "ar": "العربية",
+      "en": "English"
+    },
+    "groups": {
+      "content": "Content",
+      "bookings": "Bookings",
+      "sales": "Sales",
+      "people": "People",
+      "settings": "Settings"
+    },
+    "users": {
+      "singular": "User",
+      "plural": "Users",
+      "fields": {
+        "name": "Name",
+        "role": "Role",
+        "preferredLanguage": "Preferred language",
+        "timezone": "Time zone",
+        "whatsapp": "WhatsApp",
+        "status": "Account status"
+      },
+      "descriptions": {
+        "role": "Only the owner can change a role. An account created on the website is always “Student or parent”.",
+        "timezone": "Example: Europe/Paris. Times are shown in this time zone.",
+        "whatsapp": "In international format, with the country code: +33612345678.",
+        "status": "A suspended account can no longer log in."
+      },
+      "roles": {
+        "owner": "Owner",
+        "staff": "Staff",
+        "teacher": "Teacher",
+        "customer": "Student or parent"
+      },
+      "statuses": {
+        "active": "Active",
+        "suspended": "Suspended"
+      }
+    },
+    "media": {
+      "singular": "Image",
+      "plural": "Images",
+      "fields": {
+        "alt": "Alt text"
+      },
+      "descriptions": {
+        "alt": "One sentence describing the image. It is read to visually impaired people and by Google."
+      }
+    },
+    "privateFiles": {
+      "singular": "Private file",
+      "plural": "Private files",
+      "fields": {
+        "kind": "Type",
+        "owner": "Student",
+        "note": "Note"
+      },
+      "descriptions": {
+        "collection": "Never visible to the public. Every download goes through a temporary link.",
+        "owner": "Only this student and the staff can open the file."
+      },
+      "kinds": {
+        "receipt": "Transfer receipt",
+        "paidFile": "Paid file"
+      }
+    },
+    "auditLog": {
+      "singular": "Action",
+      "plural": "Audit log",
+      "fields": {
+        "action": "Action",
+        "entity": "Collection",
+        "entityId": "ID",
+        "actor": "Done by",
+        "actorRole": "Role at the time",
+        "changes": "Changes"
+      },
+      "descriptions": {
+        "collection": "Read only. Filled in automatically, nothing can be changed or deleted."
+      },
+      "actions": {
+        "userRoleChanged": "Role changed"
+      }
+    },
+    "settings": {
+      "label": "Site settings",
+      "fields": {
+        "instituteName": "Institute name",
+        "logo": "Logo",
+        "whatsappNumber": "WhatsApp number",
+        "whatsappHours": "Reply hours",
+        "social": "Social media",
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "booking": "Booking",
+        "bookingMode": "Booking mode",
+        "sessionMinutes": "Lesson length (minutes)",
+        "rescheduleNoticeHours": "Notice to reschedule or cancel (hours)",
+        "trialEnabled": "Offer a trial lesson",
+        "trialMinutes": "Trial lesson length (minutes)",
+        "bankTransfer": "Bank transfer",
+        "accountHolder": "Account holder",
+        "bankName": "Bank",
+        "iban": "IBAN",
+        "bic": "BIC",
+        "transferNote": "Transfer instructions"
+      },
+      "descriptions": {
+        "whatsappNumber": "The institute’s number in international format: +33612345678. Every WhatsApp button on the site uses it.",
+        "whatsappHours": "Example: Monday to Saturday, 9 am to 7 pm, Paris time.",
+        "bookingMode": "WhatsApp: students ask for a slot on WhatsApp. Online: they book a slot themselves on the site.",
+        "rescheduleNoticeHours": "Up to how many hours before the lesson the student can reschedule or cancel it.",
+        "bankTransfer": "Shown only to the logged-in student, on their order page. Never sent on WhatsApp."
+      },
+      "bookingModes": {
+        "whatsapp": "WhatsApp",
+        "online": "Online"
+      }
+    },
+    "whatsappTemplates": {
+      "label": "WhatsApp messages",
+      "description": "The ready-to-send text for each situation, in each language. Available variables: {prenom}, {date}, {heure}, {ville}.",
+      "templates": {
+        "trialBooking": "Trial lesson confirmation",
+        "paymentConfirmed": "Payment confirmed",
+        "reminder": "Reminder the day before",
+        "callingNow": "Call with no answer",
+        "rescheduled": "Lesson rescheduled",
+        "cancelled": "Lesson cancelled",
+        "sessionNotes": "Lesson notes and homework",
+        "lowCredit": "Credit running low",
+        "groupSeat": "Seat free in a group"
+      }
+    },
+    "errors": {
+      "invalidPhone": "International format expected: +33612345678.",
+      "invalidTimeZone": "Unknown time zone. Example: Europe/Paris.",
+      "invalidUrl": "Full address expected, starting with https://",
+      "accountSuspended": "This account is suspended. Please contact the institute.",
+      "lastOwner": "There must always be at least one owner."
+    }
   }
 }

@@ -4,7 +4,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 // Validates env vars before Next starts; a missing value stops dev/build with its name.
-import './src/env'
+import { env } from './src/env'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
         pathname: '/api/media/file/**',
       },
     ],
+    // With R2 on, images come from the public bucket's domain.
+    remotePatterns: env.NEXT_PUBLIC_MEDIA_URL ? [new URL(`${env.NEXT_PUBLIC_MEDIA_URL}/**`)] : [],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
