@@ -182,7 +182,8 @@
     "sections": {
       "logo": "The logo",
       "colors": "Colours",
-      "fonts": "Fonts"
+      "fonts": "Fonts",
+      "components": "Components"
     },
     "shapes": {
       "arch": {
@@ -205,13 +206,34 @@
       "icon": "App and browser icon"
     },
     "colors": {
-      "green": { "name": "Green", "use": "The base" },
-      "greenLight": { "name": "Light green", "use": "Arch and disc on dark" },
-      "paper": { "name": "Paper", "use": "Page background" },
-      "mint": { "name": "Mint", "use": "Quiet sections" },
-      "goldPale": { "name": "Pale gold", "use": "Warm cards" },
-      "gold": { "name": "Gold", "use": "Booking button and the lit letter" },
-      "goldDark": { "name": "Dark gold", "use": "Vowel marks on light" }
+      "green": {
+        "name": "Green",
+        "use": "The base"
+      },
+      "greenLight": {
+        "name": "Light green",
+        "use": "Arch and disc on dark"
+      },
+      "paper": {
+        "name": "Paper",
+        "use": "Page background"
+      },
+      "mint": {
+        "name": "Mint",
+        "use": "Quiet sections"
+      },
+      "goldPale": {
+        "name": "Pale gold",
+        "use": "Warm cards"
+      },
+      "gold": {
+        "name": "Gold",
+        "use": "Booking button and the lit letter"
+      },
+      "goldDark": {
+        "name": "Dark gold",
+        "use": "Vowel marks on light"
+      }
     },
     "fonts": {
       "display": "Main heading: El Messiri 400",
@@ -227,6 +249,202 @@
       "small": "Tajwid step by step",
       "body": "The teacher listens to your reading and stops you at the right place.",
       "lesson": "كِتَابٌ مُبِينٌ"
+    },
+    "components": {
+      "intro": "Every component in every state. Switch language to see the other reading direction.",
+      "states": {
+        "normal": "Default",
+        "hover": "Hover",
+        "focus": "Keyboard focus",
+        "active": "Pressed",
+        "disabled": "Disabled",
+        "loading": "Loading",
+        "error": "Error",
+        "empty": "Empty"
+      },
+      "groups": {
+        "buttons": "Buttons on light",
+        "buttonsDark": "Buttons on dark",
+        "links": "Links",
+        "fields": "Fields",
+        "choices": "Choices",
+        "status": "Statuses and people",
+        "cards": "Cards",
+        "overlays": "Dialogs and menus",
+        "accordion": "Questions",
+        "headings": "Section headings",
+        "arch": "The arch and the book",
+        "letters": "The letters",
+        "whatsapp": "WhatsApp",
+        "lists": "Courses, teacher, articles",
+        "pricing": "Packages and prices",
+        "booking": "Booking",
+        "account": "Student and teacher areas",
+        "empty": "Empty list and error"
+      },
+      "s": {
+        "book": "Book a trial lesson",
+        "whatsapp": "Message us on WhatsApp",
+        "text": "See the Quran courses",
+        "danger": "Cancel the session",
+        "small": "Book a session",
+        "legal": "legal notice",
+        "inlineBefore": "The details are in the",
+        "inlineAfter": "of the site.",
+        "name": "Your name",
+        "nameError": "Write your first and last name, for example Sarah Smith.",
+        "phone": "Your WhatsApp number",
+        "phoneHint": "With the country code, for example +44.",
+        "phoneError": "This number looks incomplete. Check the digits after the country code.",
+        "note": "What you covered",
+        "noteHint": "The student receives this note on WhatsApp.",
+        "level": "Your level",
+        "levelZero": "I do not know any letter",
+        "levelReading": "I read slowly",
+        "levelFluent": "I read fluently",
+        "consent": "I agree to be contacted on WhatsApp about my lessons.",
+        "consentError": "Tick this box so the teacher can call you.",
+        "forWhom": "Who is the lesson for?",
+        "me": "Me",
+        "child": "My child",
+        "attendance": "Attendance",
+        "present": "Present",
+        "absent": "Absent",
+        "packageChoice": "Your package",
+        "confirmed": "Confirmed",
+        "pending": "Waiting for the transfer",
+        "done": "Finished",
+        "cancelled": "Cancelled",
+        "teacher": "[Teacher’s name]",
+        "cardWhite": "Last note",
+        "cardWarm": "Package",
+        "cardMint": "Good to know",
+        "cardDark": "Next session",
+        "cardText": "[Card text]",
+        "dialogTitle": "Cancel the session on Tuesday 12 January?",
+        "dialogText": "It goes back into your package, as you are cancelling more than 24 hours ahead.",
+        "dialogConfirm": "Yes, cancel",
+        "dialogKeep": "Keep the session",
+        "sheetOpen": "Menu",
+        "tooltip": "Copy the IBAN",
+        "copied": "IBAN copied",
+        "menuOpen": "Student: [First name], me",
+        "menuLabel": "View the area of",
+        "menuMe": "[First name], me",
+        "menuChild": "[Child’s first name]",
+        "menuLogout": "Log out",
+        "tabUpcoming": "Upcoming",
+        "tabPast": "Past",
+        "tabDocuments": "Documents",
+        "toast": "Show a confirmation",
+        "faq1q": "I do not know a single letter. Is that a problem?",
+        "faq1a": "No. The first lesson starts from the alphabet, and the teacher goes at your pace.",
+        "faq2q": "What do I need?",
+        "faq2a": "A phone with WhatsApp and a quiet place. The teacher calls you at the set time; you just answer.",
+        "headingStacked": "Where to start?",
+        "headingSplit": "A real lesson, not a video",
+        "headingSplitText": "On a WhatsApp video call, the teacher listens to you read, stops you at the right place and shows you how to use your voice.",
+        "archPanelTitle": "Your trial lesson",
+        "archPanelLine": "30 minutes, WhatsApp video call",
+        "continue": "Continue",
+        "photoPlaceholder": "[Teacher’s photo]",
+        "photoAlt": "[Teacher’s name]",
+        "arcLabel": "{lit} of 28 letters learnt",
+        "arcCaption": "{lit} of 28 learnt",
+        "arcNext": "Next: {letter}",
+        "chatIn": "Hello [First name], your trial lesson is booked: Tuesday 12 January at 17:30, Paris time.",
+        "chatOut": "Thank you, noted!",
+        "previewLabel": "The message you will send",
+        "previewMessage": "Hello, I confirm my trial lesson on Tuesday 12 January at 17:30. Reference MB-2027-000123.",
+        "confirmWhatsApp": "Confirm on WhatsApp",
+        "previewNote": "Your time is saved as soon as you tap. WhatsApp opens with the message ready; you only need to send it.",
+        "call": "Call on WhatsApp",
+        "open": "Open WhatsApp",
+        "arabicBefore": "The word",
+        "arabicAfter": "means “book”.",
+        "course1": "Read the Quran from scratch",
+        "course1For": "Adults, complete beginners",
+        "course2": "Tajwid step by step",
+        "course2For": "You already read Arabic",
+        "teacherTitle": "Always the same person in front of you",
+        "teacherBio": "[Teacher’s name] follows your progress from one lesson to the next. He knows your difficult letters, and when to move on.",
+        "teacherCredentials": "[Degree or ijaza, institution, year]",
+        "ask": "Ask him a question",
+        "postTopic": "Reading the Quran",
+        "postTitle": "How long does it take to learn to read the Quran?",
+        "postExcerpt": "It mostly depends on where you start, how many sessions you take each week and how much you read in between.",
+        "postDate": "Reviewed on [date]",
+        "price": "€[PRICE]",
+        "perSession": "per session, in a package",
+        "p4": "4 sessions",
+        "p4Note": "One a week",
+        "p8": "8 sessions",
+        "p8Note": "Two a week, the pace we recommend",
+        "p12": "12 sessions",
+        "p12Note": "Three a week",
+        "choose": "Choose {name}",
+        "next": "Next session",
+        "sessionTitle": "Read the Quran from scratch, with [Teacher’s name]",
+        "move": "Reschedule",
+        "sessionFoot": "The teacher calls you at the set time. Keep your phone close.",
+        "student": "[Student’s name]",
+        "studentCourse": "Read the Quran from scratch, session 6",
+        "teacherNote": "Last note: mixes up ḥāʼ and hāʼ",
+        "validUntil": "Valid until 30 March",
+        "emptyTitle": "No session planned",
+        "emptyText": "Your package is waiting. Choose a time and the teacher will call you then.",
+        "emptyAction": "Choose a time",
+        "errorTitle": "The times did not load",
+        "errorText": "The connection may have dropped. Your choices are kept; you can try again.",
+        "retry": "Try again",
+        "attendanceError": "Choose Present or Absent to close the session."
+      }
     }
+  },
+  "Components": {
+    "close": "Close",
+    "notifications": "Notifications",
+    "countryCode": "Country code",
+    "comma": ", "
+  },
+  "Booking": {
+    "stepsLabel": "Booking steps",
+    "steps": {
+      "course": "Course",
+      "time": "Time",
+      "details": "Your details"
+    },
+    "progress": "Step {current} of {total}",
+    "timeZone": "Times shown for",
+    "day": "Day",
+    "morning": "Morning",
+    "afternoon": "Afternoon and evening",
+    "noSlots": "No free time on this day. Choose another day.",
+    "full": "full"
+  },
+  "TimeZones": {
+    "paris": "Paris",
+    "brussels": "Brussels",
+    "zurich": "Geneva",
+    "montreal": "Montreal",
+    "casablanca": "Casablanca",
+    "algiers": "Algiers",
+    "tunis": "Tunis",
+    "dakar": "Dakar",
+    "london": "London",
+    "cairo": "Cairo",
+    "at": "{city} time"
+  },
+  "BalanceMeter": {
+    "title": "Package",
+    "remaining": "{count, plural, one {session left} other {sessions left}} out of {total}",
+    "extraMinutes": "and {minutes} minutes"
+  },
+  "Countdown": {
+    "minute": "In {count, plural, one {# minute} other {# minutes}}",
+    "hour": "In {count, plural, one {# hour} other {# hours}}",
+    "day": "In {count, plural, one {# day} other {# days}}",
+    "live": "In progress",
+    "past": "Finished"
   }
 }

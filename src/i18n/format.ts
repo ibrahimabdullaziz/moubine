@@ -73,3 +73,8 @@ export function formatPrice(cents: number, locale: Locale, currency = 'EUR'): st
     cents / 100,
   )
 }
+
+/** First letter in capitals, for a date that opens a line: "mardi 12 janvier" → "Mardi 12 janvier". */
+export function capitalize(text: string, locale: Locale): string {
+  return text.charAt(0).toLocaleUpperCase(INTL_TAGS[locale]) + text.slice(1)
+}

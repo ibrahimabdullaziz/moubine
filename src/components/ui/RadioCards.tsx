@@ -59,10 +59,14 @@ export function RadioCards({
               cards
                 ? 'flex-col gap-1 rounded-panel px-5 py-4 text-start'
                 : 'min-h-[52px] items-center justify-center rounded-pill px-4 text-center',
+              error
+                ? 'border-danger'
+                : tone === 'light'
+                  ? 'border-green'
+                  : 'border-outline-on-dark has-checked:border-gold',
               tone === 'light'
-                ? 'border-green text-green hover:bg-mint has-checked:bg-green has-checked:text-paper'
-                : 'border-outline-on-dark text-paper hover:bg-green-light has-checked:border-gold has-checked:bg-gold has-checked:text-green-deep',
-              Boolean(error) && 'border-danger',
+                ? 'text-green hover:bg-mint has-checked:bg-green has-checked:text-paper'
+                : 'text-paper hover:bg-green-light has-checked:bg-gold has-checked:text-green-deep',
             )}
           >
             <input

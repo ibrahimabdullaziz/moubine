@@ -57,8 +57,16 @@ export function buttonClasses({
   return cn(
     'relative inline-flex min-h-11 items-center justify-center gap-3 text-center leading-[1.4] font-medium',
     'cursor-pointer transition-transform duration-140 ease-soft active:scale-[0.98]',
-    'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
+    // Loading also disables the button, but must not look disabled: it is working.
+    '[&:disabled:not([aria-busy])]:cursor-not-allowed [&:disabled:not([aria-busy])]:opacity-50',
+    'disabled:active:scale-100 aria-busy:cursor-wait',
     'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+    // The focus ring takes the text colour by default, invisible on a filled button: set it apart.
+    tone === 'light'
+      ? variant === 'danger'
+        ? 'focus-visible:outline-danger'
+        : 'focus-visible:outline-green'
+      : 'focus-visible:outline-paper',
     shape !== 'text' && 'rounded-pill',
     VARIANTS[variant][tone],
     SIZES[size][shape],
