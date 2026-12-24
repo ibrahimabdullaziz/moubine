@@ -9,12 +9,7 @@ const SRC = path.resolve(__dirname, '..')
 const GLOBALS = path.join(SRC, 'app', '(site)', 'globals.css')
 
 /** The files allowed to write a colour value: the tokens and their mirror for non-CSS places. */
-const ALLOWED = new Set([
-  GLOBALS,
-  path.join(SRC, 'design', 'colors.ts'),
-  // Temporary, until the client picks a green: see the file's comment.
-  path.join(SRC, 'design', 'calmProposal.ts'),
-])
+const ALLOWED = new Set([GLOBALS, path.join(SRC, 'design', 'colors.ts')])
 
 // #abc, #aabbcc, #aabbccdd, rgb(), rgba(), hsl(), hsla().
 const COLOR_VALUE = /#[0-9a-f]{3}(?:[0-9a-f]{3}(?:[0-9a-f]{2})?)?\b|\b(?:rgba?|hsla?)\(/i
