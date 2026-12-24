@@ -58,10 +58,7 @@ export function Toaster({
             'data-[swipe=end]:animate-fade-out data-[swipe=move]:translate-y-(--radix-toast-swipe-move-y)',
           )}
         >
-          <Icon
-            name={item.tone === 'danger' ? 'alert' : 'check'}
-            className="text-gold"
-          />
+          <Icon name={item.tone === 'danger' ? 'alert' : 'check'} className="text-gold" />
           <Primitive.Description className="flex-1">{item.message}</Primitive.Description>
           <Primitive.Close
             aria-label={closeLabel}

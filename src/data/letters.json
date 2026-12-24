@@ -1,338 +1,338 @@
 [
- {
-  "order": 1,
-  "letter": "ا",
-  "name": {
-   "fr": "alif",
-   "ar": "ألف"
+  {
+    "order": 1,
+    "letter": "ا",
+    "name": {
+      "fr": "alif",
+      "ar": "ألف"
+    },
+    "articulation": {
+      "fr": "Elle naît dans le creux de la bouche et de la gorge",
+      "ar": "يخرج من جوف الفم والحلق"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît dans le creux de la bouche et de la gorge",
-   "ar": "يخرج من جوف الفم والحلق"
-  }
- },
- {
-  "order": 2,
-  "letter": "ب",
-  "name": {
-   "fr": "bāʼ",
-   "ar": "باء"
+  {
+    "order": 2,
+    "letter": "ب",
+    "name": {
+      "fr": "bāʼ",
+      "ar": "باء"
+    },
+    "articulation": {
+      "fr": "Elle naît entre les lèvres",
+      "ar": "يخرج من الشفتين"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît entre les lèvres",
-   "ar": "يخرج من الشفتين"
-  }
- },
- {
-  "order": 3,
-  "letter": "ت",
-  "name": {
-   "fr": "tāʼ",
-   "ar": "تاء"
+  {
+    "order": 3,
+    "letter": "ت",
+    "name": {
+      "fr": "tāʼ",
+      "ar": "تاء"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 4,
-  "letter": "ث",
-  "name": {
-   "fr": "thāʼ",
-   "ar": "ثاء"
+  {
+    "order": 4,
+    "letter": "ث",
+    "name": {
+      "fr": "thāʼ",
+      "ar": "ثاء"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 5,
-  "letter": "ج",
-  "name": {
-   "fr": "jīm",
-   "ar": "جيم"
+  {
+    "order": 5,
+    "letter": "ج",
+    "name": {
+      "fr": "jīm",
+      "ar": "جيم"
+    },
+    "articulation": {
+      "fr": "Elle naît au milieu de la langue",
+      "ar": "يخرج من وسط اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au milieu de la langue",
-   "ar": "يخرج من وسط اللسان"
-  }
- },
- {
-  "order": 6,
-  "letter": "ح",
-  "name": {
-   "fr": "ḥāʼ",
-   "ar": "حاء"
+  {
+    "order": 6,
+    "letter": "ح",
+    "name": {
+      "fr": "ḥāʼ",
+      "ar": "حاء"
+    },
+    "articulation": {
+      "fr": "Elle naît au milieu de la gorge",
+      "ar": "يخرج من وسط الحلق"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au milieu de la gorge",
-   "ar": "يخرج من وسط الحلق"
-  }
- },
- {
-  "order": 7,
-  "letter": "خ",
-  "name": {
-   "fr": "khāʼ",
-   "ar": "خاء"
+  {
+    "order": 7,
+    "letter": "خ",
+    "name": {
+      "fr": "khāʼ",
+      "ar": "خاء"
+    },
+    "articulation": {
+      "fr": "Elle naît en haut de la gorge",
+      "ar": "يخرج من أدنى الحلق"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît en haut de la gorge",
-   "ar": "يخرج من أدنى الحلق"
-  }
- },
- {
-  "order": 8,
-  "letter": "د",
-  "name": {
-   "fr": "dāl",
-   "ar": "دال"
+  {
+    "order": 8,
+    "letter": "د",
+    "name": {
+      "fr": "dāl",
+      "ar": "دال"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 9,
-  "letter": "ذ",
-  "name": {
-   "fr": "dhāl",
-   "ar": "ذال"
+  {
+    "order": 9,
+    "letter": "ذ",
+    "name": {
+      "fr": "dhāl",
+      "ar": "ذال"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 10,
-  "letter": "ر",
-  "name": {
-   "fr": "rāʼ",
-   "ar": "راء"
+  {
+    "order": 10,
+    "letter": "ر",
+    "name": {
+      "fr": "rāʼ",
+      "ar": "راء"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 11,
-  "letter": "ز",
-  "name": {
-   "fr": "zāy",
-   "ar": "زاي"
+  {
+    "order": 11,
+    "letter": "ز",
+    "name": {
+      "fr": "zāy",
+      "ar": "زاي"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 12,
-  "letter": "س",
-  "name": {
-   "fr": "sīn",
-   "ar": "سين"
+  {
+    "order": 12,
+    "letter": "س",
+    "name": {
+      "fr": "sīn",
+      "ar": "سين"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 13,
-  "letter": "ش",
-  "name": {
-   "fr": "shīn",
-   "ar": "شين"
+  {
+    "order": 13,
+    "letter": "ش",
+    "name": {
+      "fr": "shīn",
+      "ar": "شين"
+    },
+    "articulation": {
+      "fr": "Elle naît au milieu de la langue",
+      "ar": "يخرج من وسط اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au milieu de la langue",
-   "ar": "يخرج من وسط اللسان"
-  }
- },
- {
-  "order": 14,
-  "letter": "ص",
-  "name": {
-   "fr": "ṣād",
-   "ar": "صاد"
+  {
+    "order": 14,
+    "letter": "ص",
+    "name": {
+      "fr": "ṣād",
+      "ar": "صاد"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 15,
-  "letter": "ض",
-  "name": {
-   "fr": "ḍād",
-   "ar": "ضاد"
+  {
+    "order": 15,
+    "letter": "ض",
+    "name": {
+      "fr": "ḍād",
+      "ar": "ضاد"
+    },
+    "articulation": {
+      "fr": "Elle naît sur le bord de la langue",
+      "ar": "يخرج من حافة اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît sur le bord de la langue",
-   "ar": "يخرج من حافة اللسان"
-  }
- },
- {
-  "order": 16,
-  "letter": "ط",
-  "name": {
-   "fr": "ṭāʼ",
-   "ar": "طاء"
+  {
+    "order": 16,
+    "letter": "ط",
+    "name": {
+      "fr": "ṭāʼ",
+      "ar": "طاء"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 17,
-  "letter": "ظ",
-  "name": {
-   "fr": "ẓāʼ",
-   "ar": "ظاء"
+  {
+    "order": 17,
+    "letter": "ظ",
+    "name": {
+      "fr": "ẓāʼ",
+      "ar": "ظاء"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 18,
-  "letter": "ع",
-  "name": {
-   "fr": "ʿayn",
-   "ar": "عين"
+  {
+    "order": 18,
+    "letter": "ع",
+    "name": {
+      "fr": "ʿayn",
+      "ar": "عين"
+    },
+    "articulation": {
+      "fr": "Elle naît au milieu de la gorge",
+      "ar": "يخرج من وسط الحلق"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au milieu de la gorge",
-   "ar": "يخرج من وسط الحلق"
-  }
- },
- {
-  "order": 19,
-  "letter": "غ",
-  "name": {
-   "fr": "ghayn",
-   "ar": "غين"
+  {
+    "order": 19,
+    "letter": "غ",
+    "name": {
+      "fr": "ghayn",
+      "ar": "غين"
+    },
+    "articulation": {
+      "fr": "Elle naît en haut de la gorge",
+      "ar": "يخرج من أدنى الحلق"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît en haut de la gorge",
-   "ar": "يخرج من أدنى الحلق"
-  }
- },
- {
-  "order": 20,
-  "letter": "ف",
-  "name": {
-   "fr": "fāʼ",
-   "ar": "فاء"
+  {
+    "order": 20,
+    "letter": "ف",
+    "name": {
+      "fr": "fāʼ",
+      "ar": "فاء"
+    },
+    "articulation": {
+      "fr": "Elle naît entre la lèvre et les dents",
+      "ar": "يخرج من الشفة السفلى والأسنان العليا"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît entre la lèvre et les dents",
-   "ar": "يخرج من الشفة السفلى والأسنان العليا"
-  }
- },
- {
-  "order": 21,
-  "letter": "ق",
-  "name": {
-   "fr": "qāf",
-   "ar": "قاف"
+  {
+    "order": 21,
+    "letter": "ق",
+    "name": {
+      "fr": "qāf",
+      "ar": "قاف"
+    },
+    "articulation": {
+      "fr": "Elle naît au fond de la langue",
+      "ar": "يخرج من أقصى اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au fond de la langue",
-   "ar": "يخرج من أقصى اللسان"
-  }
- },
- {
-  "order": 22,
-  "letter": "ك",
-  "name": {
-   "fr": "kāf",
-   "ar": "كاف"
+  {
+    "order": 22,
+    "letter": "ك",
+    "name": {
+      "fr": "kāf",
+      "ar": "كاف"
+    },
+    "articulation": {
+      "fr": "Elle naît au fond de la langue",
+      "ar": "يخرج من أقصى اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au fond de la langue",
-   "ar": "يخرج من أقصى اللسان"
-  }
- },
- {
-  "order": 23,
-  "letter": "ل",
-  "name": {
-   "fr": "lām",
-   "ar": "لام"
+  {
+    "order": 23,
+    "letter": "ل",
+    "name": {
+      "fr": "lām",
+      "ar": "لام"
+    },
+    "articulation": {
+      "fr": "Elle naît sur le bord de la langue",
+      "ar": "يخرج من حافة اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît sur le bord de la langue",
-   "ar": "يخرج من حافة اللسان"
-  }
- },
- {
-  "order": 24,
-  "letter": "م",
-  "name": {
-   "fr": "mīm",
-   "ar": "ميم"
+  {
+    "order": 24,
+    "letter": "م",
+    "name": {
+      "fr": "mīm",
+      "ar": "ميم"
+    },
+    "articulation": {
+      "fr": "Elle naît entre les lèvres",
+      "ar": "يخرج من الشفتين"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît entre les lèvres",
-   "ar": "يخرج من الشفتين"
-  }
- },
- {
-  "order": 25,
-  "letter": "ن",
-  "name": {
-   "fr": "nūn",
-   "ar": "نون"
+  {
+    "order": 25,
+    "letter": "ن",
+    "name": {
+      "fr": "nūn",
+      "ar": "نون"
+    },
+    "articulation": {
+      "fr": "Elle naît au bout de la langue",
+      "ar": "يخرج من طرف اللسان"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au bout de la langue",
-   "ar": "يخرج من طرف اللسان"
-  }
- },
- {
-  "order": 26,
-  "letter": "ه",
-  "name": {
-   "fr": "hāʼ",
-   "ar": "هاء"
+  {
+    "order": 26,
+    "letter": "ه",
+    "name": {
+      "fr": "hāʼ",
+      "ar": "هاء"
+    },
+    "articulation": {
+      "fr": "Elle naît au fond de la gorge",
+      "ar": "يخرج من أقصى الحلق"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît au fond de la gorge",
-   "ar": "يخرج من أقصى الحلق"
-  }
- },
- {
-  "order": 27,
-  "letter": "و",
-  "name": {
-   "fr": "wāw",
-   "ar": "واو"
+  {
+    "order": 27,
+    "letter": "و",
+    "name": {
+      "fr": "wāw",
+      "ar": "واو"
+    },
+    "articulation": {
+      "fr": "Elle naît entre les lèvres",
+      "ar": "يخرج من الشفتين"
+    }
   },
-  "articulation": {
-   "fr": "Elle naît entre les lèvres",
-   "ar": "يخرج من الشفتين"
+  {
+    "order": 28,
+    "letter": "ي",
+    "name": {
+      "fr": "yāʼ",
+      "ar": "ياء"
+    },
+    "articulation": {
+      "fr": "Elle naît au milieu de la langue",
+      "ar": "يخرج من وسط اللسان"
+    }
   }
- },
- {
-  "order": 28,
-  "letter": "ي",
-  "name": {
-   "fr": "yāʼ",
-   "ar": "ياء"
-  },
-  "articulation": {
-   "fr": "Elle naît au milieu de la langue",
-   "ar": "يخرج من وسط اللسان"
-  }
- }
 ]

@@ -137,7 +137,9 @@ export function SlotPicker({
                   onChange={() => setDayChoice(group.date)}
                   className="sr-only"
                 />
-                <span className="text-base">{capitalize(dayFormat.weekday.format(noon), locale)}</span>
+                <span className="text-base">
+                  {capitalize(dayFormat.weekday.format(noon), locale)}
+                </span>
                 <span className="font-display text-[21px] leading-[1.4] font-medium">
                   {dayFormat.date.format(noon)}
                 </span>
