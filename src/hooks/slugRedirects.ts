@@ -27,8 +27,8 @@ export function isLive(doc: Doc | undefined, locale: Locale): boolean {
 export async function addRedirect(req: PayloadRequest, from: string, to: string): Promise<void> {
   if (from === to) return
   const { payload } = req
-  const base = { collection: 'redirects' as const, overrideAccess: true, req }
-  await keepRequestLocale(req, async () => {
+  await keepRequestLocale(req, async (own) => {
+    const base = { collection: 'redirects' as const, overrideAccess: true, req: own }
     await payload.delete({ ...base, where: { from: { equals: to } } })
     await payload.update({ ...base, where: { to: { equals: from } }, data: { to } })
     const existing = await payload.find({ ...base, where: { from: { equals: from } }, limit: 1 })
@@ -51,7 +51,7 @@ export function rememberLiveDoc(collection: RoutedCollection): CollectionBeforeC
   return async ({ context, data, operation, originalDoc, req, collection: config }) => {
     if (operation !== 'update' || !config.versions?.drafts || !originalDoc?.id) return data
     if (data._status !== 'published') return data
-    context[liveKey(collection, originalDoc.id)] = await keepRequestLocale(req, () =>
+    context[liveKey(collection, originalDoc.id)] = await keepRequestLocale(req, (own) =>
       req.payload.findByID({
         collection,
         id: originalDoc.id,
@@ -60,7 +60,7 @@ export function rememberLiveDoc(collection: RoutedCollection): CollectionBeforeC
         depth: 0,
         overrideAccess: true,
         disableErrors: true,
-        req,
+        req: own,
       }),
     )
     return data
@@ -106,7 +106,7 @@ export const redirectCoursesOnSubjectChange: CollectionAfterChangeHook = async (
   const before = previousDoc?.slug
   const after = doc.slug
   if (!before || !after || before === after || !isLive(previousDoc, locale)) return doc
-  const courses = await keepRequestLocale(req, () =>
+  const courses = await keepRequestLocale(req, (own) =>
     req.payload.find({
       collection: 'courses',
       where: { subject: { equals: doc.id } },
@@ -115,7 +115,7 @@ export const redirectCoursesOnSubjectChange: CollectionAfterChangeHook = async (
       depth: 0,
       pagination: false,
       overrideAccess: true,
-      req,
+      req: own,
     }),
   )
   for (const course of courses.docs) {

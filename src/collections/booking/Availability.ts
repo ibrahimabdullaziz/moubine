@@ -1,6 +1,7 @@
 import type { CollectionConfig, TextFieldSingleValidation } from 'payload'
 
 import { isStaff } from '@/access'
+import { placeholderField } from '@/fields/placeholder'
 import { validateClockTime, validateEndTime, validateLocalDate } from '@/fields/validators'
 import { t, tIn } from '@/i18n/admin'
 
@@ -81,6 +82,7 @@ export const AvailabilityRules: CollectionConfig = {
         },
       ],
     },
+    placeholderField(),
   ],
 }
 

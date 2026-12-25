@@ -62,6 +62,10 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      // Starter content left from `pnpm seed` (plan 09).
+      beforeDashboard: ['/components/admin/PlaceholderBanner#PlaceholderBanner'],
+    },
   },
   // Panel language: the client picks French or Arabic from their account menu.
   i18n: {

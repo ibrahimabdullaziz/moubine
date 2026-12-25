@@ -66,7 +66,7 @@ export function requireFilledLocales(
 
     const stored =
       operation === 'update' && originalDoc?.id
-        ? ((await keepRequestLocale(req, () =>
+        ? ((await keepRequestLocale(req, (own) =>
             req.payload.findByID({
               collection: collection.slug as CollectionSlug,
               id: originalDoc.id,
@@ -74,7 +74,7 @@ export function requireFilledLocales(
               depth: 0,
               draft: Boolean(collection.versions?.drafts),
               overrideAccess: true,
-              req,
+              req: own,
             }),
           )) as unknown as LocalizedValues)
         : {}

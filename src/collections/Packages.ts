@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, isStaff } from '@/access'
 import { integerField } from '@/fields/number'
+import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { t } from '@/i18n/admin'
 
@@ -91,6 +92,7 @@ export const Packages: CollectionConfig = {
       admin: { description: t('descriptions.packageSubjects') },
     },
     publishedLocalesField(),
+    placeholderField(),
     {
       name: 'highlighted',
       type: 'checkbox',
