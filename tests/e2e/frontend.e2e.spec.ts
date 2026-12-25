@@ -117,6 +117,13 @@ test.describe('site frame', () => {
     const book = header.getByRole('link', { name: fr.Shell.bookShort, exact: true })
     await expect(book).toBeHidden()
 
+    // A scroll before hydration finds no listener yet, so keep nudging until the header reacts.
+    await expect
+      .poll(async () => {
+        await page.mouse.wheel(0, 200)
+        return page.evaluate(() => document.documentElement.hasAttribute('data-header-hidden'))
+      })
+      .toBe(true)
     await page.mouse.wheel(0, 1200)
     await expect
       .poll(() => header.evaluate((el) => el.getBoundingClientRect().bottom))
