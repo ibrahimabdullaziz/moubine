@@ -304,6 +304,10 @@ export interface Teacher {
    */
   publishedLocales: ('fr' | 'ar' | 'en')[];
   /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
+  /**
    * An inactive teacher no longer shows on the site or takes bookings.
    */
   active?: boolean | null;
@@ -352,6 +356,10 @@ export interface Subject {
    * The page only appears in these languages. Tick a language once its translation is ready.
    */
   publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
   /**
    * Smaller numbers come first.
    */
@@ -542,6 +550,10 @@ export interface Course {
    */
   publishedLocales: ('fr' | 'ar' | 'en')[];
   /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
+  /**
    * An archived course leaves the site but keeps its history. A course with bookings cannot be deleted, only archived.
    */
   archived?: boolean | null;
@@ -643,6 +655,10 @@ export interface Faq {
    * The page only appears in these languages. Tick a language once its translation is ready.
    */
   publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
   /**
    * Smaller numbers come first.
    */
@@ -789,6 +805,10 @@ export interface Package {
    */
   publishedLocales: ('fr' | 'ar' | 'en')[];
   /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
+  /**
    * One highlighted package on the pricing page.
    */
   highlighted?: boolean | null;
@@ -851,6 +871,10 @@ export interface AvailabilityRule {
    * As YYYY-MM-DD, in the teacher’s time zone.
    */
   validTo?: string | null;
+  /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -955,6 +979,10 @@ export interface Post {
    * The page only appears in these languages. Tick a language once its translation is ready.
    */
   publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.
+   */
+  isPlaceholder?: boolean | null;
   category: 'quran' | 'arabic' | 'kids' | 'method';
   author: string | Teacher;
   /**
@@ -1465,6 +1493,7 @@ export interface AvailabilityRulesSelect<T extends boolean = true> {
   endTime?: T;
   validFrom?: T;
   validTo?: T;
+  isPlaceholder?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1561,6 +1590,7 @@ export interface CoursesSelect<T extends boolean = true> {
       };
   slug?: T;
   publishedLocales?: T;
+  isPlaceholder?: T;
   archived?: T;
   order?: T;
   updatedAt?: T;
@@ -1585,6 +1615,7 @@ export interface SubjectsSelect<T extends boolean = true> {
       };
   slug?: T;
   publishedLocales?: T;
+  isPlaceholder?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1618,6 +1649,7 @@ export interface TeachersSelect<T extends boolean = true> {
       };
   slug?: T;
   publishedLocales?: T;
+  isPlaceholder?: T;
   active?: T;
   user?: T;
   updatedAt?: T;
@@ -1643,6 +1675,7 @@ export interface PostsSelect<T extends boolean = true> {
       };
   slug?: T;
   publishedLocales?: T;
+  isPlaceholder?: T;
   category?: T;
   author?: T;
   reviewer?: T;
@@ -1728,6 +1761,7 @@ export interface FaqsSelect<T extends boolean = true> {
   answer?: T;
   topic?: T;
   publishedLocales?: T;
+  isPlaceholder?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1927,6 +1961,7 @@ export interface PackagesSelect<T extends boolean = true> {
   kind?: T;
   subjects?: T;
   publishedLocales?: T;
+  isPlaceholder?: T;
   highlighted?: T;
   active?: T;
   order?: T;

@@ -379,7 +379,8 @@
       "validFrom": "Valable à partir du",
       "validTo": "Valable jusqu’au",
       "weekday": "Jour",
-      "whatsapp": "Numéro WhatsApp"
+      "whatsapp": "Numéro WhatsApp",
+      "isPlaceholder": "Contenu d’exemple"
     },
     "descriptions": {
       "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
@@ -431,7 +432,8 @@
       "schedule": "Les jours et heures du groupe, dans le fuseau horaire de l’enseignant.",
       "studentAccount": "Le compte qui réserve et paie\u00a0: l’élève adulte, ou le parent d’un enfant.",
       "studentNotes": "Visible par l’équipe uniquement.",
-      "writtenByBooking": "Rempli par les réservations et les paiements du site. Lecture seule ici, pour que les minutes et les créneaux restent justes."
+      "writtenByBooking": "Rempli par les réservations et les paiements du site. Lecture seule ici, pour que les minutes et les créneaux restent justes.",
+      "isPlaceholder": "Ajouté pour montrer le site en construction. Décochez quand le vrai contenu est en place. Tant qu’un contenu d’exemple est publié, le site demande aux moteurs de recherche de ne pas l’indexer."
     },
     "seo": {
       "label": "Référencement",
@@ -727,6 +729,10 @@
     "messageLog": {
       "singular": "Message",
       "plural": "Journal des messages"
+    },
+    "placeholders": {
+      "banner": "{count} contenus d’exemple restent à remplacer.",
+      "noindex": "Tant que l’un d’eux est publié, Google n’indexe pas le site. Remplacez le texte puis décochez «\u00a0Contenu d’exemple\u00a0», ou supprimez-les."
     }
   },
   "Locale": {

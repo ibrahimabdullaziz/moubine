@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, isStaff } from '@/access'
 import { integerField } from '@/fields/number'
+import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
@@ -43,6 +44,7 @@ export const Subjects: CollectionConfig = {
     seoField(),
     slugField({ from: 'name' }),
     publishedLocalesField(),
+    placeholderField(),
     integerField({
       name: 'order',
       defaultValue: 0,

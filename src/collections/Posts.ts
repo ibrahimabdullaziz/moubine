@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isStaff, publicPublished } from '@/access'
 import { richTextField } from '@/blocks/richText'
+import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
@@ -60,6 +61,7 @@ export const Posts: CollectionConfig = {
     },
     slugField({ from: 'title' }),
     publishedLocalesField(),
+    placeholderField(),
     {
       name: 'category',
       type: 'select',

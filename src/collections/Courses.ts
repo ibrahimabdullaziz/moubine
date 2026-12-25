@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { isStaff, publicPublished } from '@/access'
 import { richTextField } from '@/blocks/richText'
 import { integerField } from '@/fields/number'
+import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
@@ -157,6 +158,7 @@ export const Courses: CollectionConfig = {
     },
     slugField({ from: 'title' }),
     publishedLocalesField(),
+    placeholderField(),
     {
       name: 'archived',
       type: 'checkbox',

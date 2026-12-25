@@ -379,7 +379,8 @@
       "validFrom": "Valid from",
       "validTo": "Valid until",
       "weekday": "Day",
-      "whatsapp": "WhatsApp number"
+      "whatsapp": "WhatsApp number",
+      "isPlaceholder": "Sample content"
     },
     "descriptions": {
       "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
@@ -431,7 +432,8 @@
       "schedule": "The group’s days and times, in the teacher’s time zone.",
       "studentAccount": "The account that books and pays: the adult student, or a child’s parent.",
       "studentNotes": "Seen by the team only.",
-      "writtenByBooking": "Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right."
+      "writtenByBooking": "Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.",
+      "isPlaceholder": "Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it."
     },
     "seo": {
       "label": "Search engines",
@@ -727,6 +729,10 @@
     "messageLog": {
       "singular": "Message",
       "plural": "Message log"
+    },
+    "placeholders": {
+      "banner": "{count} sample records are left to replace.",
+      "noindex": "While one of them is published, Google does not index the site. Replace the text, then untick “Sample content”, or delete them."
     }
   },
   "Locale": {

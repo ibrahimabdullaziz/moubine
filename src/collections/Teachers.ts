@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, isStaff, isStaffField } from '@/access'
 import { richTextField } from '@/blocks/richText'
+import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
@@ -106,6 +107,7 @@ export const Teachers: CollectionConfig = {
     // One address for every language: a person's name does not change with the language.
     slugField({ from: 'name', localized: false }),
     publishedLocalesField(),
+    placeholderField(),
     {
       name: 'active',
       type: 'checkbox',
