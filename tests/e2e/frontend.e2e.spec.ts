@@ -1,17 +1,21 @@
 import { expect, test } from '@playwright/test'
 
-test('home page renders the institute name', async ({ page }) => {
+import ar from '../../messages/ar.json'
+import en from '../../messages/en.json'
+import fr from '../../messages/fr.json'
+
+test('home page renders its title', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle(/Moubine Institut/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Moubine Institut')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Home.title)
 })
 
 test.describe('languages', () => {
   test('each language has its own URL, lang and direction', async ({ page }) => {
     for (const [path, lang, dir, title] of [
-      ['/', 'fr', 'ltr', 'Moubine Institut'],
-      ['/ar', 'ar', 'rtl', 'مُبِين'],
-      ['/en', 'en', 'ltr', 'Moubine Institut'],
+      ['/', 'fr', 'ltr', fr.Home.title],
+      ['/ar', 'ar', 'rtl', ar.Home.title],
+      ['/en', 'en', 'ltr', en.Home.title],
     ] as const) {
       const response = await page.goto(path)
       expect(response?.status()).toBe(200)
@@ -21,23 +25,22 @@ test.describe('languages', () => {
     }
   })
 
-  test('the switcher moves between the three versions of the page', async ({ page }) => {
+  test('the header and footer move between the three versions of the page', async ({ page }) => {
     await page.goto('/')
-    await page
-      .getByRole('navigation', { name: 'Langue du site' })
-      .getByRole('link', { name: 'العربية' })
-      .click()
+    await page.getByRole('banner').getByRole('link', { name: 'العربية' }).click()
     await expect(page).toHaveURL(/\/ar$/)
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
 
     await page
-      .getByRole('navigation', { name: 'لغة الموقع' })
+      .getByRole('contentinfo')
+      .getByRole('navigation', { name: ar.Shell.footer.linksLabel })
       .getByRole('link', { name: 'English' })
       .click()
     await expect(page).toHaveURL(/\/en$/)
 
     await page
-      .getByRole('navigation', { name: 'Site language' })
+      .getByRole('contentinfo')
+      .getByRole('navigation', { name: en.Shell.footer.linksLabel })
       .getByRole('link', { name: 'Français' })
       .click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
@@ -93,5 +96,71 @@ test.describe('an Arabic-speaking visitor on the French site', () => {
     await page.goto('/ar')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByRole('complementary')).toHaveCount(0)
+  })
+})
+
+test.describe('site frame', () => {
+  test('the first Tab is the skip link, and it leads to the content', async ({ page }) => {
+    await page.goto('/')
+    await page.keyboard.press('Tab')
+    const skip = page.getByRole('link', { name: fr.Shell.skip })
+    await expect(skip).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main#main')).toBeFocused()
+  })
+
+  test('the header slides away going down, and comes back with a booking button', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const header = page.getByRole('banner')
+    const book = header.getByRole('link', { name: fr.Shell.bookShort, exact: true })
+    await expect(book).toBeHidden()
+
+    await page.mouse.wheel(0, 1200)
+    await expect
+      .poll(() => header.evaluate((el) => el.getBoundingClientRect().bottom))
+      .toBeLessThanOrEqual(0)
+    await page.mouse.wheel(0, -300)
+    await expect.poll(() => header.evaluate((el) => el.getBoundingClientRect().top)).toBe(0)
+    await expect(book).toBeVisible()
+  })
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 800 } })
+
+    test('the menu opens, keeps the focus, and closes with Escape', async ({ page }) => {
+      await page.goto('/ar')
+      const open = page.getByRole('button', { name: ar.Shell.menu.open })
+      await open.click()
+      const menu = page.getByRole('dialog', { name: ar.Shell.menu.title })
+      await expect(menu.getByRole('link', { name: ar.Shell.nav.courses })).toBeVisible()
+      await expect(menu.getByRole('link', { name: ar.Shell.book })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(menu).toBeHidden()
+      await expect(open).toBeFocused()
+    })
+
+    test('the page never scrolls sideways', async ({ page }) => {
+      for (const path of ['/', '/ar', '/en']) {
+        await page.goto(path)
+        const extra = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(extra, path).toBeLessThanOrEqual(0)
+      }
+    })
+  })
+
+  test('the 404 page offers the courses and WhatsApp', async ({ page }) => {
+    const response = await page.goto('/ar/page-inexistante')
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar.NotFound.title)
+    await expect(
+      page.getByRole('main').getByRole('link', { name: ar.NotFound.courses }),
+    ).toHaveAttribute('href', '/ar/courses')
+    await expect(
+      page.getByRole('main').getByRole('link', { name: ar.Shell.whatsapp }),
+    ).toBeVisible()
   })
 })
