@@ -11,6 +11,8 @@ import { Icon } from '@/components/ui/Icon'
 import { getPublicSettings } from '@/data/settings'
 import { buildWhatsAppUrl } from '@/domain/messages/whatsapp'
 
+import type { TrackProps } from './track'
+
 /**
  * The only component that links to WhatsApp. It opens a chat with the message typed in; the
  * visitor still presses send, so its label never promises more ("Écrire sur WhatsApp", not
@@ -34,6 +36,7 @@ export async function WhatsAppLink({
   icon = 'chat',
   iconOnly = false,
   label,
+  tracking,
   className,
   children,
 }: {
@@ -48,6 +51,8 @@ export async function WhatsAppLink({
   iconOnly?: boolean
   /** Accessible name when `iconOnly`, e.g. "Écrire sur WhatsApp". */
   label?: string
+  /** Click event for the statistics: `track('whatsapp', { location: 'hero' })`. */
+  tracking?: TrackProps
   className?: string
   children?: ReactNode
 }) {
@@ -60,6 +65,7 @@ export async function WhatsAppLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        {...tracking}
         aria-label={label}
         className={cn(
           'flex size-12 items-center justify-center rounded-full',
@@ -77,6 +83,7 @@ export async function WhatsAppLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      {...tracking}
       className={cn(buttonClasses({ variant, tone, size, block }), className)}
     >
       {icon && <Icon name={icon} />}
