@@ -25,7 +25,7 @@ const fillSlug =
     const made = typeof source === 'string' ? slugify(source) : ''
     if (made) return made
     if (!collection || !originalDoc?.id || req.locale === DEFAULT_LOCALE) return value
-    const french = await keepRequestLocale(req, () =>
+    const french = await keepRequestLocale(req, (own) =>
       req.payload.findByID({
         collection: collection.slug as CollectionSlug,
         id: originalDoc.id,
@@ -34,7 +34,7 @@ const fillSlug =
         depth: 0,
         draft: true,
         overrideAccess: true,
-        req,
+        req: own,
       }),
     )
     const frenchSlug = (french as { slug?: unknown }).slug

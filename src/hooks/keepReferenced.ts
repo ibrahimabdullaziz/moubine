@@ -2,6 +2,8 @@ import { APIError, type CollectionBeforeDeleteHook, type CollectionSlug } from '
 
 import { tIn, type AdminKey } from '@/i18n/admin'
 
+import { keepRequestLocale } from './sameLocale'
+
 export type Reference = { collection: string; field: string }
 
 /**
@@ -16,12 +18,14 @@ export function keepWhenReferenced(
   return async ({ id, req }) => {
     for (const { collection, field } of references) {
       if (!(collection in req.payload.collections)) continue
-      const { totalDocs } = await req.payload.count({
-        collection: collection as CollectionSlug,
-        where: { [field]: { equals: id } },
-        overrideAccess: true,
-        req,
-      })
+      const { totalDocs } = await keepRequestLocale(req, (own) =>
+        req.payload.count({
+          collection: collection as CollectionSlug,
+          where: { [field]: { equals: id } },
+          overrideAccess: true,
+          req: own,
+        }),
+      )
       if (totalDocs > 0) throw new APIError(tIn(req.i18n?.language, message), 400, undefined, true)
     }
   }

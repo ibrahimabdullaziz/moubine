@@ -41,7 +41,7 @@ async function subjectSlug(
   }
   const id = typeof subject === 'object' && 'id' in subject ? subject.id : subject
   if (typeof id !== 'string') return undefined
-  const read = () =>
+  const read = (own?: PayloadRequest) =>
     payload.findByID({
       collection: 'subjects',
       id,
@@ -50,7 +50,7 @@ async function subjectSlug(
       depth: 0,
       overrideAccess: true,
       disableErrors: true,
-      req,
+      req: own,
     })
   const found = req ? await keepRequestLocale(req, read) : await read()
   return slugOf(found?.slug)
