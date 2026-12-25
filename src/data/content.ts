@@ -5,6 +5,7 @@ import { getPayload, type Payload } from 'payload'
 import { cache } from 'react'
 
 import { LOCALES, type Locale } from '@/i18n/locales'
+import { siteRead } from '@/i18n/payload'
 
 import type { Letter } from './letters'
 import { countPlaceholders, PUBLIC_PLACEHOLDER_COLLECTIONS } from './placeholders'
@@ -106,6 +107,14 @@ export const getPage = reader('pages', (p, l, [slug]: [string], o) => q.findPage
 export const getLetters = reader('letters', (p, l) => q.listLetters(p, l))
 
 /** The letters as the ring shows them. */
+/** The home page texts in one language (plan 11). Empty fields stay empty: no French fallback. */
+export async function getHome(locale: Locale) {
+  const payload = await payloadClient()
+  const read = () => payload.findGlobal({ slug: 'home', ...siteRead(locale), depth: 0 })
+  if (await isDraft()) return read()
+  return unstable_cache(read, ['home', locale], { tags: [contentTag('home', locale)] })()
+}
+
 export async function getRingLetters(locale: Locale): Promise<Letter[]> {
   const letters = await getLetters(locale)
   return letters.map((letter) => ({

@@ -15,7 +15,100 @@
   },
   "Home": {
     "title": "Twenty-eight letters to open the Quran",
-    "lead": "Online Quran and Arabic lessons, live with a teacher. For adults and children, from the very first letter."
+    "lead": "Online Quran and Arabic lessons, live with a teacher. For adults and children, from the very first letter.",
+    "metaTitle": "Online Quran and Arabic lessons | Moubine Institut",
+    "metaDescription": "Online Quran and Arabic lessons, live with a teacher on a WhatsApp call. For adults and children, from the very first letter.",
+    "teacherPhoto": "Teacher’s photo",
+    "start": {
+      "title": "Where would you like to start?",
+      "link": "See the courses"
+    },
+    "lesson": {
+      "title": "A real lesson, not a video",
+      "text": "On a WhatsApp video call, the teacher listens to you read, stops you at the right place and shows you how to place your voice.",
+      "gloss": "“kitāb”, a book",
+      "word": "كِتَاب",
+      "mark": "ا",
+      "note": "The “ā” is long: hold it for two counts.",
+      "you": "You",
+      "steps": [
+        {
+          "title": "Review",
+          "text": "We go back over last time’s letters."
+        },
+        {
+          "title": "Reading",
+          "text": "You read, the teacher corrects you live."
+        },
+        {
+          "title": "Note and homework",
+          "text": "You get them on WhatsApp after the lesson."
+        }
+      ]
+    },
+    "whatsapp": {
+      "title": "Everything happens on WhatsApp",
+      "text": "No app to install, no link to look for. You book here, and the rest is on your phone.",
+      "contact": "Moubine Institut",
+      "steps": [
+        {
+          "title": "You book",
+          "text": "A time, your name and your number. One minute is enough."
+        },
+        {
+          "title": "We confirm on WhatsApp",
+          "text": "The time, the reminder and your questions stay in the same chat."
+        },
+        {
+          "title": "The teacher calls you",
+          "text": "At the planned time, the teacher starts the video call. You pick up."
+        }
+      ],
+      "chat": [
+        {
+          "from": "institute",
+          "text": "Hello [First name], your trial lesson is booked: Tuesday 12 January at 17:30, Paris time."
+        },
+        {
+          "from": "visitor",
+          "text": "Thanks, noted!"
+        },
+        {
+          "from": "institute",
+          "text": "See you tomorrow. [Teacher’s name] will call you here at 17:30."
+        }
+      ],
+      "call": "Video call",
+      "callTime": "17:30"
+    },
+    "courses": {
+      "title": "The courses",
+      "text": "Not sure? The teacher finds your level during the trial lesson."
+    },
+    "teacher": {
+      "title": "Always the same person in front of you",
+      "text": "{name} follows your progress from one lesson to the next, knows your difficult letters, and knows when to move on.",
+      "credentials": "[Degree or ijaza, institution, year]",
+      "ask": "Ask a question",
+      "askMessage": "Hello, I have a question for the teacher."
+    },
+    "progress": {
+      "title": "Every letter you learn lights up",
+      "text": "Your space keeps the letters you have learnt, the teacher’s notes, your next lessons and the hours you have left.",
+      "arc": "{lit} letters out of 28"
+    },
+    "pricing": {
+      "title": "One package, your own times",
+      "text": "You buy a number of lessons and place them whenever you like.",
+      "price": "[PRICE] €",
+      "choose": "Choose {name}"
+    },
+    "testimonials": {
+      "title": "What students say"
+    },
+    "faq": {
+      "title": "Frequently asked questions"
+    }
   },
   "Admin": {
     "locales": {
@@ -380,7 +473,11 @@
       "validTo": "Valid until",
       "weekday": "Day",
       "whatsapp": "WhatsApp number",
-      "isPlaceholder": "Sample content"
+      "isPlaceholder": "Sample content",
+      "archWord": "Word in the arch",
+      "cardLink": "Card link",
+      "forWhom": "Who it is for",
+      "tagline": "Line under the price"
     },
     "descriptions": {
       "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
@@ -433,7 +530,11 @@
       "studentAccount": "The account that books and pays: the adult student, or a child’s parent.",
       "studentNotes": "Seen by the team only.",
       "writtenByBooking": "Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.",
-      "isPlaceholder": "Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it."
+      "isPlaceholder": "Added to show the site while it is built. Untick it once the real content is in. While sample content is published, the site asks search engines not to index it.",
+      "archWord": "The Arabic word in the card’s arch on the home page. For example قرآن.",
+      "cardLink": "The link under the description on the home page. For example “See the Quran courses”.",
+      "forWhom": "One line under the course name in lists. For example “Adults, complete beginners”.",
+      "tagline": "Under the price, for example “One a week”."
     },
     "seo": {
       "label": "Search engines",
@@ -733,6 +834,58 @@
     "placeholders": {
       "banner": "{count} sample records are left to replace.",
       "noindex": "While one of them is published, Google does not index the site. Replace the text, then untick “Sample content”, or delete them."
+    },
+    "home": {
+      "label": "Home page",
+      "description": "The home page texts, in the language chosen at the top. An empty field shows the original text.",
+      "tabs": {
+        "hero": "Top of page",
+        "start": "Where to start",
+        "lesson": "The lesson",
+        "whatsapp": "WhatsApp",
+        "courses": "Courses",
+        "teacher": "Teacher",
+        "progress": "Student space",
+        "pricing": "Packages",
+        "testimonials": "Reviews",
+        "faq": "Questions",
+        "seo": "Search engines"
+      },
+      "fields": {
+        "title": "Title",
+        "lead": "Subtitle",
+        "text": "Text",
+        "gloss": "Word caption",
+        "word": "Arabic word",
+        "mark": "Coloured letters",
+        "note": "Teacher’s correction",
+        "you": "Student tile",
+        "steps": "Steps",
+        "step": "Step",
+        "chat": "Conversation",
+        "message": "Message",
+        "from": "Sent by",
+        "call": "Call button",
+        "callTime": "Call time",
+        "courses": "Featured courses",
+        "teacher": "Teacher",
+        "ask": "WhatsApp button text",
+        "askMessage": "Pre-written message",
+        "faqs": "Questions shown"
+      },
+      "descriptions": {
+        "mark": "The letters of the word to colour, for example ا.",
+        "teacherText": "{name} is replaced by the teacher’s name.",
+        "courses": "Up to 6 courses, in this order. Empty: the first 6 courses.",
+        "teacher": "Empty: the first active teacher.",
+        "faqs": "Up to 5 questions, in this order. Empty: the first 5.",
+        "testimonials": "The section only shows once there are 3 reviews with written consent.",
+        "askMessage": "The message already typed when WhatsApp opens. The visitor sends it."
+      },
+      "from": {
+        "institute": "The institute",
+        "visitor": "The student"
+      }
     }
   },
   "Locale": {
@@ -1073,5 +1226,23 @@
     "courses": "See the courses",
     "contact": "Contact us",
     "home": "Back to the home page"
+  },
+  "CourseLabels": {
+    "audience": {
+      "kids": "Children",
+      "teens": "Teenagers",
+      "adults": "Adults",
+      "women": "Women"
+    },
+    "level": {
+      "beginner": "beginners",
+      "intermediate": "intermediate level",
+      "advanced": "advanced level"
+    },
+    "forWhom": "{audience}, {level}",
+    "relation": {
+      "student": "student",
+      "parent": "parent"
+    }
   }
 }

@@ -140,10 +140,12 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'ar' | 'en') | ('fr' | 'ar' | 'en')[];
   globals: {
+    home: Home;
     settings: Setting;
     'whatsapp-templates': WhatsappTemplate;
   };
   globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
     'whatsapp-templates': WhatsappTemplatesSelect<false> | WhatsappTemplatesSelect<true>;
   };
@@ -328,6 +330,14 @@ export interface Subject {
   description?: string | null;
   icon?: ('book' | 'chat' | 'person' | 'globe') | null;
   /**
+   * The Arabic word in the card’s arch on the home page. For example قرآن.
+   */
+  archWord?: string | null;
+  /**
+   * The link under the description on the home page. For example “See the Quran courses”.
+   */
+  cardLink?: string | null;
+  /**
    * Optional. When empty, Google gets the page’s title, summary and image.
    */
   seo?: {
@@ -482,6 +492,10 @@ export interface Course {
    * Two sentences: who it is for, which level, what one learns. Shown in the course list and in Google.
    */
   summary: string;
+  /**
+   * One line under the course name in lists. For example “Adults, complete beginners”.
+   */
+  forWhom?: string | null;
   cover?: (string | null) | Media;
   body?: {
     root: {
@@ -778,6 +792,10 @@ export interface Order {
 export interface Package {
   id: string;
   name: string;
+  /**
+   * Under the price, for example “One a week”.
+   */
+  tagline?: string | null;
   /**
    * Example: 8 lessons of 60 minutes = 480.
    */
@@ -1562,6 +1580,7 @@ export interface CoursesSelect<T extends boolean = true> {
   format?: T;
   durationMinutes?: T;
   summary?: T;
+  forWhom?: T;
   cover?: T;
   body?: T;
   outcomes?:
@@ -1605,6 +1624,8 @@ export interface SubjectsSelect<T extends boolean = true> {
   name?: T;
   description?: T;
   icon?: T;
+  archWord?: T;
+  cardLink?: T;
   seo?:
     | T
     | {
@@ -1953,6 +1974,7 @@ export interface CreditLotsSelect<T extends boolean = true> {
  */
 export interface PackagesSelect<T extends boolean = true> {
   name?: T;
+  tagline?: T;
   minutes?: T;
   lessonMinutes?: T;
   validityDays?: T;
@@ -2129,6 +2151,126 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * The home page texts, in the language chosen at the top. An empty field shows the original text.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: string;
+  hero?: {
+    title?: string | null;
+    lead?: string | null;
+  };
+  start?: {
+    title?: string | null;
+  };
+  lesson?: {
+    title?: string | null;
+    text?: string | null;
+    word?: string | null;
+    /**
+     * The letters of the word to colour, for example ا.
+     */
+    mark?: string | null;
+    gloss?: string | null;
+    note?: string | null;
+    you?: string | null;
+    steps?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  whatsapp?: {
+    title?: string | null;
+    text?: string | null;
+    steps?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    chat?:
+      | {
+          from: 'institute' | 'visitor';
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    call?: string | null;
+    callTime?: string | null;
+  };
+  courses?: {
+    title?: string | null;
+    text?: string | null;
+    /**
+     * Up to 6 courses, in this order. Empty: the first 6 courses.
+     */
+    courses?: (string | Course)[] | null;
+  };
+  teacher?: {
+    title?: string | null;
+    /**
+     * {name} is replaced by the teacher’s name.
+     */
+    text?: string | null;
+    /**
+     * Empty: the first active teacher.
+     */
+    teacher?: (string | null) | Teacher;
+    ask?: string | null;
+    /**
+     * The message already typed when WhatsApp opens. The visitor sends it.
+     */
+    askMessage?: string | null;
+  };
+  progress?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  pricing?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  testimonials?: {
+    title?: string | null;
+  };
+  faq?: {
+    title?: string | null;
+    /**
+     * Up to 5 questions, in this order. Empty: the first 5.
+     */
+    faqs?: (string | Faq)[] | null;
+  };
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
@@ -2195,6 +2337,113 @@ export interface WhatsappTemplate {
   groupSeat?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+      };
+  start?:
+    | T
+    | {
+        title?: T;
+      };
+  lesson?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        word?: T;
+        mark?: T;
+        gloss?: T;
+        note?: T;
+        you?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  whatsapp?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        chat?:
+          | T
+          | {
+              from?: T;
+              text?: T;
+              id?: T;
+            };
+        call?: T;
+        callTime?: T;
+      };
+  courses?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        courses?: T;
+      };
+  teacher?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        teacher?: T;
+        ask?: T;
+        askMessage?: T;
+      };
+  progress?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  pricing?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  testimonials?:
+    | T
+    | {
+        title?: T;
+      };
+  faq?:
+    | T
+    | {
+        title?: T;
+        faqs?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

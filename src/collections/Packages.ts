@@ -28,6 +28,13 @@ export const Packages: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true, localized: true, label: t('fields.name') },
     {
+      name: 'tagline',
+      type: 'text',
+      localized: true,
+      label: t('fields.tagline'),
+      admin: { description: t('descriptions.tagline') },
+    },
+    {
       type: 'row',
       fields: [
         integerField({

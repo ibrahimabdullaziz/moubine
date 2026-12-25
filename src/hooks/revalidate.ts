@@ -4,6 +4,7 @@ import type {
   CollectionAfterDeleteHook,
   CollectionConfig,
   FlattenedField,
+  GlobalAfterChangeHook,
 } from 'payload'
 
 import { contentTag, globalTag } from '@/data/tags'
@@ -40,8 +41,8 @@ export function onlyLocalizedChanged(
     if (field.localized || IGNORED.has(field.name)) return true
     const now = doc[field.name]
     const before = previousDoc[field.name]
-    // A group such as `seo` mixes localized and shared fields: look inside it.
-    if (field.type === 'group' && 'flattenedFields' in field) {
+    // A group such as `seo`, or a named tab, mixes localized and shared fields: look inside it.
+    if ((field.type === 'group' || field.type === 'tab') && 'flattenedFields' in field) {
       return onlyLocalizedChanged(
         field.flattenedFields,
         (now ?? {}) as Record<string, unknown>,
@@ -101,5 +102,28 @@ export function revalidateGlobalTag(
   return {
     afterChange: [(args) => (run(args), args.doc)],
     afterDelete: [(args) => (run(args), args.doc)],
+  }
+}
+
+/**
+ * For a global read per language, like the home page texts: the tags of the language that was
+ * edited, or of every language when a shared field (a chosen course, the teacher) changed.
+ */
+export function revalidateLocalizedGlobal(slug: string): GlobalAfterChangeHook {
+  return ({ context, doc, global, previousDoc, req }) => {
+    if (context.disableRevalidate) return doc
+    const edited = isLocale(req.locale) ? req.locale : undefined
+    const locales: readonly Locale[] =
+      edited && onlyLocalizedChanged(global.flattenedFields, doc, previousDoc) ? [edited] : LOCALES
+    revalidateTags(locales.map((locale) => contentTag(slug, locale)))
+    return doc
+  }
+}
+
+/** For a global read without a language, like the public settings (the WhatsApp number). */
+export function revalidateSharedGlobal(slug: string): GlobalAfterChangeHook {
+  return ({ context, doc }) => {
+    if (!context.disableRevalidate) revalidateTags([globalTag(slug)])
+    return doc
   }
 }
