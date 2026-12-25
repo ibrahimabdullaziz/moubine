@@ -1,4 +1,4 @@
-import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres'
+import { sql, type MigrateDownArgs, type MigrateUpArgs } from '@payloadcms/db-postgres'
 
 /**
  * The 28 letters, from docs/design/letters.json as of 2026-12-24. Copied here so this migration
@@ -36,38 +36,26 @@ const LETTERS = [
   { order: 28, glyph: "ي", name: { fr: "yāʼ", ar: "ياء" }, articulation: { fr: "Elle naît au milieu de la langue", ar: "يخرج من وسط اللسان" } },
 ]
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  const context = { disableRevalidate: true }
+/**
+ * Plain SQL, not the Local API: the Local API follows today's config, so it breaks on a fresh
+ * database as soon as a later migration adds a collection (it queries tables not created yet).
+ * Same rows as the first version of this file, which ran through the Local API.
+ */
+export async function up({ db }: MigrateUpArgs): Promise<void> {
   for (const letter of LETTERS) {
-    const created = await payload.create({
-      collection: 'letters',
-      locale: 'fr',
-      data: { order: letter.order, glyph: letter.glyph, name: letter.name.fr, articulation: letter.articulation.fr },
-      overrideAccess: true,
-      context,
-      req,
-    })
-    await payload.update({
-      collection: 'letters',
-      id: created.id,
-      locale: 'ar',
-      data: { name: letter.name.ar, articulation: letter.articulation.ar },
-      overrideAccess: true,
-      context,
-      req,
-    })
-    await payload.update({
-      collection: 'letters',
-      id: created.id,
-      locale: 'en',
-      data: { name: letter.name.fr },
-      overrideAccess: true,
-      context,
-      req,
-    })
+    const result = await db.execute(
+      sql`INSERT INTO "letters" ("order", "glyph") VALUES (${letter.order}, ${letter.glyph}) RETURNING "id"`,
+    )
+    const id = (result.rows[0] as { id: string }).id
+    await db.execute(sql`
+      INSERT INTO "letters_locales" ("name", "articulation", "_locale", "_parent_id") VALUES
+        (${letter.name.fr}, ${letter.articulation.fr}, 'fr', ${id}),
+        (${letter.name.ar}, ${letter.articulation.ar}, 'ar', ${id}),
+        (${letter.name.fr}, NULL, 'en', ${id})
+    `)
   }
 }
 
-export async function down({ payload, req }: MigrateDownArgs): Promise<void> {
-  await payload.delete({ collection: 'letters', where: { order: { exists: true } }, overrideAccess: true, req })
+export async function down({ db }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`DELETE FROM "letters"`)
 }
