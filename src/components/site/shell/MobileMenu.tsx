@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/components/site/track'
 import { buttonClasses } from '@/components/ui/Button'
 import { cn } from '@/components/ui/cn'
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/Dialog'
@@ -85,7 +86,11 @@ export function MobileMenu({
 
         <div className="flex flex-col gap-3">
           <SheetClose asChild>
-            <Link href="/book" className={buttonClasses({ variant: 'primary', tone, block: true })}>
+            <Link
+              href="/book"
+              className={buttonClasses({ variant: 'primary', tone, block: true })}
+              {...track('book', { location: 'menu' })}
+            >
               {texts.book}
             </Link>
           </SheetClose>
@@ -95,6 +100,7 @@ export function MobileMenu({
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClasses({ variant: 'secondary', tone, block: true })}
+              {...track('whatsapp', { location: 'menu' })}
             >
               <Icon name="chat" />
               <span>{texts.whatsapp}</span>

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Logo } from '@/components/brand/Logo'
+import { track } from '@/components/site/track'
 import { buttonClasses } from '@/components/ui/Button'
 import { cn } from '@/components/ui/cn'
 import { Icon } from '@/components/ui/Icon'
@@ -119,6 +120,7 @@ export async function SiteHeader({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            {...track('whatsapp', { location: 'header' })}
             className={cn(
               'flex items-center gap-2.5 rounded-pill border-[1.5px] px-5 py-[9px] font-medium max-lg:hidden',
               // Below 1280px there is no room for both buttons: booking wins once it shows.
@@ -138,7 +140,11 @@ export async function SiteHeader({
                 : '[html[data-past-booking]_&]:block',
             )}
           >
-            <Link href="/book" className={buttonClasses({ variant: 'primary', tone, size: 'sm' })}>
+            <Link
+              href="/book"
+              className={buttonClasses({ variant: 'primary', tone, size: 'sm' })}
+              {...track('book', { location: 'header' })}
+            >
               {t('bookShort')}
             </Link>
           </div>
@@ -147,6 +153,7 @@ export async function SiteHeader({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('whatsapp')}
+            {...track('whatsapp', { location: 'header' })}
             className={cn(
               'flex size-12 items-center justify-center rounded-full lg:hidden',
               dark ? 'text-gold' : 'text-gold-dark',

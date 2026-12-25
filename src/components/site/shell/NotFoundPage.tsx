@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 
+import { track } from '@/components/site/track'
 import { WhatsAppLink } from '@/components/site/WhatsAppLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { Link } from '@/i18n/navigation'
@@ -23,7 +24,9 @@ export async function NotFoundPage() {
           <ButtonLink href="/courses" data-main-action>
             {t('courses')}
           </ButtonLink>
-          <WhatsAppLink>{shell('whatsapp')}</WhatsAppLink>
+          <WhatsAppLink tracking={track('whatsapp', { location: 'not-found' })}>
+            {shell('whatsapp')}
+          </WhatsAppLink>
         </div>
         <Link href="/" className="underline underline-offset-[6px]">
           {t('home')}
