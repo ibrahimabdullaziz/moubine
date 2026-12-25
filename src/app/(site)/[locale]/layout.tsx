@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import * as rootParams from 'next/root-params'
 import { NextIntlClientProvider } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
 
 import { hasPublishedPlaceholders } from '@/data/content'
 import { COLORS } from '@/design/colors'
@@ -52,13 +52,23 @@ export default async function SiteLayout({ children }: LayoutProps<'/[locale]'>)
   // `[locale]` also catches unknown first segments such as `/robots-old.txt`.
   const locale = await rootParams.locale()
   if (!isLocale(locale)) notFound()
+  const t = await getTranslations('Shell')
+  const { ServerError } = await getMessages()
 
   return (
     <html lang={locale} dir={directionOf(locale)} className={siteFontVariables}>
       <body>
-        {/* Locale only, for next-intl's Link in client components. No messages: client components
-            that need text get it as props, or from a provider scoped to their namespace. */}
-        <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
+        {/* First stop of the keyboard on every page; the target is SiteShell's <main>. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-paper focus:px-5 focus:py-3 focus:text-green"
+        >
+          {t('skip')}
+        </a>
+        {/* The locale, for next-intl's Link in client components, and the error page's text
+            (error.tsx is a client component). Other client components get their text as props,
+            or from a provider scoped to their namespace. */}
+        <NextIntlClientProvider messages={{ ServerError }}>{children}</NextIntlClientProvider>
       </body>
     </html>
   )

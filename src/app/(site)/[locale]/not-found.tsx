@@ -1,21 +1,10 @@
-import { getLocale, getTranslations } from 'next-intl/server'
+import { NotFoundPage } from '@/components/site/shell/NotFoundPage'
 
-import { localizedPath } from '@/i18n/alternates'
-import { isLocale } from '@/i18n/locales'
-
-// Temporary look: plan 10 gives it the site shell.
-export default async function NotFound() {
-  const t = await getTranslations('NotFound')
-  const locale = await getLocale()
-  const home = localizedPath('/', isLocale(locale) ? locale : 'fr')
-
-  return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-3 p-6 text-center">
-      <h1 className="text-2xl font-semibold">{t('title')}</h1>
-      <p>{t('text')}</p>
-      <a href={home} className="underline">
-        {t('home')}
-      </a>
-    </main>
-  )
+/**
+ * Status 404 and `noindex` come with the first HTML. Its body is still empty until JavaScript
+ * runs: with two root layouts (the site and the Payload panel), Next renders a `notFound()` from
+ * a page through an empty error shell. See PROGRESS.md, plan 10.
+ */
+export default function NotFound() {
+  return <NotFoundPage />
 }

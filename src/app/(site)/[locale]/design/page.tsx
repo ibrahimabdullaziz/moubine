@@ -6,6 +6,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Logo } from '@/components/brand/Logo'
 import { ArchShape, BookShape, DammaShape } from '@/components/brand/Shapes'
 import { LocaleSwitcher } from '@/components/site/LocaleSwitcher'
+import { Breadcrumb } from '@/components/site/shell/Breadcrumb'
+import { SiteShell } from '@/components/site/shell/SiteShell'
 import { LessonText } from '@/components/ui/LessonText'
 import { COLORS, type ColorName } from '@/design/colors'
 
@@ -93,9 +95,15 @@ export default async function DesignPage() {
     },
   ] as const
 
+  // In the site frame with the course pages' booking bar, to try both before plan 12.
   return (
-    <main>
+    <SiteShell page={{ pathname: '/design' }} tone="dark" stickyBooking>
       <section className="relative flex h-[clamp(520px,55.6vw,800px)] justify-center overflow-hidden bg-green text-paper">
+        <Breadcrumb
+          tone="dark"
+          items={[{ label: t('metaTitle') }]}
+          className="absolute inset-x-0 top-0 z-10 mx-auto max-w-[1248px] px-page pt-5"
+        />
         <div
           aria-hidden
           className="absolute inset-x-0 top-[70px] bottom-0 mx-auto w-[min(700px,90vw)] rounded-t-full bg-green-light"
@@ -178,7 +186,7 @@ export default async function DesignPage() {
         </div>
         <ComponentsShowcase />
       </section>
-    </main>
+    </SiteShell>
   )
 }
 
