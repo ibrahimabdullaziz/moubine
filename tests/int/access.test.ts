@@ -262,6 +262,25 @@ describe('settings', () => {
   })
 })
 
+describe('home page texts', () => {
+  it('can be read by anonymous visitors in every language', async () => {
+    for (const locale of ['fr', 'ar', 'en'] as const) {
+      const home = await payloadAs(payload, null).findGlobal({ slug: 'home', locale, depth: 0 })
+      expect(home).toBeDefined()
+    }
+  })
+
+  it('cannot be changed by a customer or a teacher', async () => {
+    for (const key of ['customer', 'teacher'] as const) {
+      const response = await rest('POST', 'globals/home', {
+        token: tokens[key],
+        body: { hero: { title: 'Changed' } },
+      })
+      expect(response.status).toBe(403)
+    }
+  })
+})
+
 describe('payloadAs', () => {
   it('cannot be switched back to overrideAccess', async () => {
     const result = await payloadAs(payload, users.customer).find({

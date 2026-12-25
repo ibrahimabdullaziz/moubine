@@ -2,6 +2,7 @@ import { getPayload, type CollectionSlug, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { listCourses, listLetters, listTestimonials } from '@/data/queries'
+import { onlyLocalizedChanged } from '@/hooks/revalidate'
 import config from '@/payload.config'
 import type { Course, Subject, User } from '@/payload-types'
 
@@ -349,5 +350,21 @@ describe('packages', () => {
         },
       }),
     ).rejects.toThrow()
+  })
+})
+
+describe('home page revalidation', () => {
+  it('clears one language for a text edit and every language for a shared choice', () => {
+    const home = payload.globals.config.find((global) => global.slug === 'home')!
+    const before = {
+      hero: { title: 'A', lead: 'L' },
+      courses: { title: 'C', courses: ['c1'] },
+      teacher: { title: 'T', teacher: 't1' },
+    }
+    const edit = (change: Record<string, unknown>) =>
+      onlyLocalizedChanged(home.flattenedFields, { ...before, ...change }, before)
+    expect(edit({ hero: { title: 'B', lead: 'L' } })).toBe(true)
+    expect(edit({ courses: { title: 'C', courses: ['c2'] } })).toBe(false)
+    expect(edit({ teacher: { title: 'T', teacher: 't2' } })).toBe(false)
   })
 })
