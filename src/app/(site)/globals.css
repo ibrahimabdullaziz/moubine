@@ -148,6 +148,8 @@
   }
 }
 @custom-variant active (&:active, &[data-demo~='active']);
+/* Arabic text, page or word: headings get more line height for the vowel marks (HomeAr). */
+@custom-variant ar (&:lang(ar));
 @custom-variant focus-visible (&:focus-visible, &[data-demo~='focus']);
 
 /* Fonts come from next/font (src/design/fonts.ts), which sets these variables on <html>. */
