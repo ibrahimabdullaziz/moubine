@@ -49,7 +49,7 @@ import { RadioCards } from '@/components/ui/RadioCards'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { Toaster } from '@/components/ui/Toast'
-import { lettersFor } from '@/data/letters'
+import { getRingLetters } from '@/data/content'
 import { formatDate } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
 
@@ -93,7 +93,7 @@ export async function ComponentsShowcase() {
   const tb = await getTranslations('Booking')
   const tz = await getTranslations('TimeZones')
   const locale = (await getLocale()) as Locale
-  const letters = lettersFor(locale)
+  const letters = await getRingLetters(locale)
   const now = new Date()
   const { days, slots } = sampleSlots(now)
   const sessionStart = new Date(

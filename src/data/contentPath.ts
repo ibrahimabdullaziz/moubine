@@ -1,5 +1,6 @@
 import type { Payload, PayloadRequest } from 'payload'
 
+import { keepRequestLocale } from '@/hooks/sameLocale'
 import { localizedPath } from '@/i18n/alternates'
 import type { Locale } from '@/i18n/locales'
 import type { AppPathname } from '@/i18n/routing'
@@ -40,16 +41,18 @@ async function subjectSlug(
   }
   const id = typeof subject === 'object' && 'id' in subject ? subject.id : subject
   if (typeof id !== 'string') return undefined
-  const found = await payload.findByID({
-    collection: 'subjects',
-    id,
-    locale,
-    fallbackLocale: false,
-    depth: 0,
-    overrideAccess: true,
-    disableErrors: true,
-    req,
-  })
+  const read = () =>
+    payload.findByID({
+      collection: 'subjects',
+      id,
+      locale,
+      fallbackLocale: false,
+      depth: 0,
+      overrideAccess: true,
+      disableErrors: true,
+      req,
+    })
+  const found = req ? await keepRequestLocale(req, read) : await read()
   return slugOf(found?.slug)
 }
 

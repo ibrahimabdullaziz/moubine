@@ -1,6 +1,7 @@
 import type { CollectionSlug, FieldHook, TextField } from 'payload'
 
 import { isSlug, slugify } from '@/domain/content/slug'
+import { keepRequestLocale } from '@/hooks/sameLocale'
 import { t, tIn } from '@/i18n/admin'
 import { DEFAULT_LOCALE } from '@/i18n/locales'
 
@@ -24,16 +25,18 @@ const fillSlug =
     const made = typeof source === 'string' ? slugify(source) : ''
     if (made) return made
     if (!collection || !originalDoc?.id || req.locale === DEFAULT_LOCALE) return value
-    const french = await req.payload.findByID({
-      collection: collection.slug as CollectionSlug,
-      id: originalDoc.id,
-      locale: DEFAULT_LOCALE,
-      fallbackLocale: false,
-      depth: 0,
-      draft: true,
-      overrideAccess: true,
-      req,
-    })
+    const french = await keepRequestLocale(req, () =>
+      req.payload.findByID({
+        collection: collection.slug as CollectionSlug,
+        id: originalDoc.id,
+        locale: DEFAULT_LOCALE,
+        fallbackLocale: false,
+        depth: 0,
+        draft: true,
+        overrideAccess: true,
+        req,
+      }),
+    )
     const frenchSlug = (french as { slug?: unknown }).slug
     return typeof frenchSlug === 'string' && frenchSlug ? frenchSlug : value
   }

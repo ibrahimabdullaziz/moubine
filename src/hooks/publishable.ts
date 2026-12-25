@@ -3,6 +3,8 @@ import { APIError, type CollectionBeforeChangeHook, type CollectionSlug } from '
 import { t, tIn, type SharedFieldName } from '@/i18n/admin'
 import { isLocale, type Locale } from '@/i18n/locales'
 
+import { keepRequestLocale } from './sameLocale'
+
 type LocalizedValues = Record<string, unknown>
 
 function isFilled(value: unknown): boolean {
@@ -64,15 +66,17 @@ export function requireFilledLocales(
 
     const stored =
       operation === 'update' && originalDoc?.id
-        ? ((await req.payload.findByID({
-            collection: collection.slug as CollectionSlug,
-            id: originalDoc.id,
-            locale: 'all',
-            depth: 0,
-            draft: Boolean(collection.versions?.drafts),
-            overrideAccess: true,
-            req,
-          })) as unknown as LocalizedValues)
+        ? ((await keepRequestLocale(req, () =>
+            req.payload.findByID({
+              collection: collection.slug as CollectionSlug,
+              id: originalDoc.id,
+              locale: 'all',
+              depth: 0,
+              draft: Boolean(collection.versions?.drafts),
+              overrideAccess: true,
+              req,
+            }),
+          )) as unknown as LocalizedValues)
         : {}
 
     const currentLocale = isLocale(req.locale) ? req.locale : undefined

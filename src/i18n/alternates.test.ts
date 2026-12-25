@@ -5,6 +5,7 @@ import {
   availableLocales,
   hreflangLinks,
   localizedPath,
+  publicPathFromSegments,
   parentPathname,
   switcherLinks,
 } from './alternates'
@@ -125,5 +126,26 @@ describe('edge cases', () => {
 
   it('gives static pages every language', () => {
     expect(switcherLinks({ pathname: '/' })).toEqual({ fr: '/', ar: '/ar', en: '/en' })
+  })
+})
+
+describe('publicPathFromSegments', () => {
+  it('turns internal segments back into the address the visitor typed', () => {
+    expect(publicPathFromSegments('fr', ['courses', 'coran', 'tajwid'])).toBe('/cours/coran/tajwid')
+    expect(publicPathFromSegments('ar', ['courses', 'quran', 'tajwid'])).toBe(
+      '/ar/courses/quran/tajwid',
+    )
+    expect(publicPathFromSegments('fr', ['teachers', 'amina'])).toBe('/enseignants/amina')
+    expect(publicPathFromSegments('fr', ['pricing'])).toBe('/tarifs')
+  })
+
+  it('reads one unknown segment as a page slug', () => {
+    expect(publicPathFromSegments('fr', ['mentions-legales'])).toBe('/mentions-legales')
+    expect(publicPathFromSegments('en', ['legal'])).toBe('/en/legal')
+  })
+
+  it('keeps a path matching no route as typed', () => {
+    expect(publicPathFromSegments('fr', ['a', 'b', 'c', 'd'])).toBe('/a/b/c/d')
+    expect(publicPathFromSegments('ar', ['a', 'b', 'c', 'd'])).toBe('/ar/a/b/c/d')
   })
 })

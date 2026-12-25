@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { isRoutedCollection } from '@/data/contentPath'
 import { requireFilledLocales } from '@/hooks/publishable'
 import { revalidateCollection } from '@/hooks/revalidate'
-import { redirectOnSlugChange } from '@/hooks/slugRedirects'
+import { redirectOnSlugChange, rememberLiveDoc } from '@/hooks/slugRedirects'
 import type { SharedFieldName } from '@/i18n/admin'
 import { env } from '@/env'
 
@@ -20,7 +20,11 @@ export function contentHooks(
   const revalidate = revalidateCollection(slug)
   return {
     ...extra,
-    beforeChange: [...(extra.beforeChange ?? []), requireFilledLocales(required)],
+    beforeChange: [
+      ...(extra.beforeChange ?? []),
+      requireFilledLocales(required),
+      ...(isRoutedCollection(slug) ? [rememberLiveDoc(slug)] : []),
+    ],
     afterChange: [
       ...(extra.afterChange ?? []),
       ...(isRoutedCollection(slug) ? [redirectOnSlugChange(slug)] : []),

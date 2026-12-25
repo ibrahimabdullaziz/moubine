@@ -3,8 +3,8 @@ import type { NumberField } from 'payload'
 import { tIn } from '@/i18n/admin'
 
 /**
- * A whole number: cents, minutes, days, order. The column is `integer` too (src/db/integerColumns.ts),
- * so the database refuses a fraction even if this check is skipped.
+ * A whole number: cents, minutes, days, order. Refuses 12.5 with a message: the `integer` column
+ * behind it (src/db/integerColumns.ts) would round it silently.
  */
 export function integerField(
   field: Omit<NumberField, 'type' | 'validate' | 'hasMany'> & { min?: number; max?: number },
