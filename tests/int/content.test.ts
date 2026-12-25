@@ -309,11 +309,13 @@ describe('letters', () => {
   it('are the 28 letters, editable but never added or removed', async () => {
     const letters = await listLetters(payload, 'fr')
     expect(letters).toHaveLength(28)
-    expect(letters[0]).toMatchObject({ order: 1, glyph: 'ا', name: 'alif' })
+    expect(letters.map((letter) => letter.glyph).join('')).toBe('ابتثجحخدذرزسشصضطظعغفقكلمنهوي')
+    // Names are corrected in the panel after the teacher's review: only check they are there.
+    expect(letters.every((letter) => letter.name.trim() !== '')).toBe(true)
 
-    // English falls back to French for the articulation, as the ring always did.
+    // English falls back to French until an English text is written: never an empty ring.
     const en = await listLetters(payload, 'en')
-    expect(en[1]!.articulation).toBe(letters[1]!.articulation)
+    expect(en.every((letter) => Boolean(letter.name && letter.articulation))).toBe(true)
 
     const asStaff = { overrideAccess: false, user: staff } as const
     await expect(

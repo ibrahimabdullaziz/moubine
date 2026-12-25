@@ -173,7 +173,11 @@
       "redirectLoop": "The old and new addresses are the same.",
       "notInteger": "A whole number, without decimals.",
       "outOfRange": "This number is outside the allowed range.",
-      "required": "This field is required."
+      "required": "This field is required.",
+      "previewBadLink": "Incomplete preview link. Open the preview again from the panel.",
+      "previewForbidden": "Sign in to the panel with a team account to see the preview.",
+      "previewNotFound": "This content no longer exists.",
+      "previewNoAddress": "No address in this language yet: fill in the address (slug), then save."
     },
     "subjects": {
       "singular": "Subject",

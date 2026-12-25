@@ -50,6 +50,8 @@ function reader<Args extends unknown[], Result>(
     const payload = await payloadClient()
     if (await isDraft()) return read(payload, locale, args, { draft: true })
     const tags = SHOWS[name].map((collection) => contentTag(collection, locale))
+    // English letters fall back to French (see listLetters): a French edit refreshes them too.
+    if (name === 'letters' && locale === 'en') tags.push(contentTag('letters', 'fr'))
     return unstable_cache(
       () => read(payload, locale, args, {}),
       [name, locale, JSON.stringify(args)],

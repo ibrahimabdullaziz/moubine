@@ -173,7 +173,11 @@
       "redirectLoop": "L’ancienne et la nouvelle adresse sont identiques.",
       "notInteger": "Un nombre entier, sans virgule.",
       "outOfRange": "Ce nombre est en dehors des limites permises.",
-      "required": "Ce champ est obligatoire."
+      "required": "Ce champ est obligatoire.",
+      "previewBadLink": "Lien d’aperçu incomplet. Rouvrez l’aperçu depuis le panneau.",
+      "previewForbidden": "Connectez-vous au panneau avec un compte de l’équipe pour voir l’aperçu.",
+      "previewNotFound": "Ce contenu n’existe plus.",
+      "previewNoAddress": "Pas encore d’adresse dans cette langue\u00a0: remplissez l’adresse (slug) puis enregistrez."
     },
     "subjects": {
       "singular": "Matière",

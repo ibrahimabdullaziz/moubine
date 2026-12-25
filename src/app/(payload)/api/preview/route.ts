@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 
 import { isStaffUser } from '@/access'
 import { contentPath, isRoutedCollection } from '@/data/contentPath'
+import { tIn, type AdminKey } from '@/i18n/admin'
 import { isLocale } from '@/i18n/locales'
 
 /**
@@ -14,17 +15,24 @@ import { isLocale } from '@/i18n/locales'
  * cannot send anyone elsewhere. Leave draft mode at /api/preview/exit.
  */
 export async function GET(request: NextRequest) {
+  // In the panel's language (Payload keeps it in this cookie), plain text for the editor.
+  const language = request.cookies.get('payload-lng')?.value
+  const fail = (key: AdminKey, status: number) =>
+    new Response(tIn(language, key), {
+      status,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    })
   const params = request.nextUrl.searchParams
   const collection = params.get('collection') ?? ''
   const id = params.get('id')
   const locale = params.get('locale')
   if (!isRoutedCollection(collection) || !id || !isLocale(locale)) {
-    return new Response('Bad request', { status: 400 })
+    return fail('errors.previewBadLink', 400)
   }
 
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: request.headers })
-  if (!isStaffUser(user)) return new Response('Forbidden', { status: 403 })
+  if (!isStaffUser(user)) return fail('errors.previewForbidden', 403)
 
   const doc = await payload.findByID({
     collection,
@@ -36,11 +44,10 @@ export async function GET(request: NextRequest) {
     overrideAccess: true,
     disableErrors: true,
   })
-  if (!doc) return new Response('Not found', { status: 404 })
+  if (!doc) return fail('errors.previewNotFound', 404)
 
   const path = await contentPath(payload, collection, doc, locale)
-  // No slug in this language yet: nothing to show.
-  if (!path) return new Response('No address in this language yet', { status: 404 })
+  if (!path) return fail('errors.previewNoAddress', 404)
 
   ;(await draftMode()).enable()
   redirect(path)
