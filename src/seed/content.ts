@@ -18,9 +18,15 @@ export const SUBJECTS = [
     order: 1,
     name: { fr: 'Coran', ar: 'القرآن الكريم', en: 'Quran' },
     description: {
-      fr: 'Apprendre à lire, réciter et mémoriser le Coran avec un enseignant, en appel WhatsApp.',
-      ar: 'تعلّم قراءة القرآن وتلاوته وحفظه مع معلم، في مكالمة واتساب.',
-      en: 'Learn to read, recite and memorise the Quran with a teacher, on a WhatsApp call.',
+      fr: 'Lire, comprendre le tajwid, corriger sa récitation et mémoriser à son rythme.',
+      ar: 'القراءة الصحيحة، وأحكام التجويد، وتصحيح التلاوة، والحفظ على مهل.',
+      en: 'Read, understand tajweed, correct your recitation and memorise at your own pace.',
+    },
+    archWord: 'قرآن',
+    cardLink: {
+      fr: 'Voir les cours de Coran',
+      ar: 'دورات القرآن',
+      en: 'See the Quran courses',
     },
   },
   {
@@ -29,9 +35,15 @@ export const SUBJECTS = [
     order: 2,
     name: { fr: 'Langue arabe', ar: 'اللغة العربية', en: 'Arabic' },
     description: {
-      fr: 'Lire, écrire et parler l’arabe, pas à pas.',
-      ar: 'القراءة والكتابة والمحادثة بالعربية خطوة بخطوة.',
-      en: 'Read, write and speak Arabic, step by step.',
+      fr: 'Déchiffrer, écrire, puis tenir une vraie conversation. La grammaire vient avec la pratique.',
+      ar: 'قراءة الحروف وكتابتها، ثم محادثة حقيقية. والقواعد تأتي مع الممارسة.',
+      en: 'Decode, write, then hold a real conversation. Grammar comes with practice.',
+    },
+    archWord: 'عربي',
+    cardLink: {
+      fr: 'Voir les cours d’arabe',
+      ar: 'دورات العربية',
+      en: 'See the Arabic courses',
     },
   },
 ] as const
@@ -43,6 +55,8 @@ type CourseSeed = {
   audience: 'kids' | 'teens' | 'adults' | 'women'
   level: 'beginner' | 'intermediate' | 'advanced'
   title: Localized
+  /** The line under the title in lists (home "Les cours"). */
+  forWhom: Localized
   summary: Localized
   outcomes: Localized[]
 }
@@ -52,6 +66,11 @@ export const COURSES: CourseSeed[] = [
     subject: 'quran',
     audience: 'adults',
     level: 'beginner',
+    forWhom: {
+      fr: 'Adultes, grands débutants',
+      ar: 'للكبار المبتدئين',
+      en: 'Adults, complete beginners',
+    },
     title: {
       fr: 'Apprendre à lire le Coran depuis zéro',
       ar: 'تعلّم قراءة القرآن من الصفر',
@@ -84,6 +103,11 @@ export const COURSES: CourseSeed[] = [
     subject: 'quran',
     audience: 'adults',
     level: 'intermediate',
+    forWhom: {
+      fr: 'Vous lisez déjà l’arabe',
+      ar: 'لمن يقرأ العربية',
+      en: 'You already read Arabic',
+    },
     title: { fr: 'Le tajwid pas à pas', ar: 'التجويد خطوة بخطوة', en: 'Tajweed step by step' },
     summary: {
       fr: `Pour ceux qui lisent déjà le Coran${NB}: les règles du tajwid une par une, appliquées tout de suite à la récitation.`,
@@ -112,6 +136,7 @@ export const COURSES: CourseSeed[] = [
     subject: 'quran',
     audience: 'adults',
     level: 'intermediate',
+    forWhom: { fr: 'Tous niveaux de lecture', ar: 'لكل من يقرأ', en: 'Any reading level' },
     title: { fr: 'Corriger sa récitation', ar: 'تصحيح التلاوة', en: 'Correct your recitation' },
     summary: {
       fr: `Vous récitez déjà${NB}: l’enseignant écoute, repère les erreurs qui reviennent et vous aide à les corriger, sourate après sourate.`,
@@ -140,6 +165,7 @@ export const COURSES: CourseSeed[] = [
     subject: 'quran',
     audience: 'adults',
     level: 'intermediate',
+    forWhom: { fr: 'Vous lisez couramment', ar: 'لمن يقرأ بطلاقة', en: 'You read fluently' },
     title: {
       fr: 'Mémoriser et réviser le Coran',
       ar: 'حفظ القرآن ومراجعته',
@@ -172,6 +198,7 @@ export const COURSES: CourseSeed[] = [
     subject: 'arabic',
     audience: 'adults',
     level: 'beginner',
+    forWhom: { fr: 'Tous âges, débutants', ar: 'لكل الأعمار', en: 'All ages, beginners' },
     title: {
       fr: 'Lettres, lecture et écriture',
       ar: 'الحروف والقراءة والكتابة',
@@ -200,6 +227,7 @@ export const COURSES: CourseSeed[] = [
     subject: 'arabic',
     audience: 'adults',
     level: 'beginner',
+    forWhom: { fr: 'Vous savez déjà lire', ar: 'لمن يعرف القراءة', en: 'You can already read' },
     title: {
       fr: 'La conversation arabe au quotidien',
       ar: 'المحادثة اليومية بالعربية',
@@ -228,6 +256,11 @@ export const COURSES: CourseSeed[] = [
     subject: 'arabic',
     audience: 'adults',
     level: 'intermediate',
+    forWhom: {
+      fr: 'Vous lisez et écrivez déjà',
+      ar: 'لمن يقرأ ويكتب',
+      en: 'You already read and write',
+    },
     title: {
       fr: 'La grammaire arabe en pratique',
       ar: 'قواعد العربية بشكل عملي',
@@ -260,6 +293,11 @@ export const COURSES: CourseSeed[] = [
     subject: 'quran',
     audience: 'kids',
     level: 'beginner',
+    forWhom: {
+      fr: 'Avec un parent à proximité',
+      ar: 'بوجود أحد الوالدين',
+      en: 'With a parent nearby',
+    },
     title: {
       fr: 'Coran et arabe pour les enfants',
       ar: 'قرآن وعربي للأطفال',
@@ -291,17 +329,37 @@ export const TEACHER = {
   },
 }
 
-/** 4, 8 and 12 lessons of 60 minutes. Price 0 until the client sets it. */
-export const PACKAGES = [4, 8, 12].map((lessons, index) => ({
-  lessons,
+/**
+ * 4, 8 and 12 lessons of 60 minutes, named and described as on the home page design; 8 is the
+ * recommended one. Price 0 until the client sets it.
+ */
+export const PACKAGES = [
+  {
+    lessons: 4,
+    name: { fr: `4${NB}séances`, ar: '4 دروس', en: '4 lessons' },
+    tagline: { fr: 'Une par semaine', ar: 'درس كل أسبوع', en: 'One a week' },
+  },
+  {
+    lessons: 8,
+    highlighted: true,
+    name: { fr: `8${NB}séances`, ar: '8 دروس', en: '8 lessons' },
+    tagline: {
+      fr: 'Deux par semaine, le rythme conseillé',
+      ar: 'درسان كل أسبوع، وهو الإيقاع الذي ننصح به',
+      en: 'Two a week, the pace we recommend',
+    },
+  },
+  {
+    lessons: 12,
+    name: { fr: `12${NB}séances`, ar: '12 درسًا', en: '12 lessons' },
+    tagline: { fr: 'Trois par semaine', ar: 'ثلاثة دروس كل أسبوع', en: 'Three a week' },
+  },
+].map((pack, index) => ({
+  highlighted: false,
+  ...pack,
   order: index + 1,
   // Placeholder validity, one month per 4 lessons: the client sets the real one.
-  validityDays: (lessons / 4) * 30,
-  name: {
-    fr: `Forfait ${lessons}${NB}séances`,
-    ar: `باقة ${lessons} حصص`,
-    en: `${lessons}-lesson package`,
-  },
+  validityDays: (pack.lessons / 4) * 30,
 }))
 
 type FaqSeed = {

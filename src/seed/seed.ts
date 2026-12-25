@@ -106,8 +106,13 @@ export async function seed(
     subjectIds[subject.key] = await createInAllLocales(
       payload,
       'subjects',
-      { icon: subject.icon, order: subject.order, isPlaceholder: true },
-      perLocale((l) => pick({ name: subject.name, description: subject.description }, l)),
+      { icon: subject.icon, order: subject.order, archWord: subject.archWord, isPlaceholder: true },
+      perLocale((l) =>
+        pick(
+          { name: subject.name, description: subject.description, cardLink: subject.cardLink },
+          l,
+        ),
+      ),
     )
     count('created', 'subjects')
   }
@@ -130,7 +135,7 @@ export async function seed(
         isPlaceholder: true,
       },
       perLocale((l) => ({
-        ...pick({ title: course.title, summary: course.summary }, l),
+        ...pick({ title: course.title, summary: course.summary, forWhom: course.forWhom }, l),
         outcomes: course.outcomes.map((outcome) => ({ text: outcome[l] })),
       })),
       true,
@@ -161,8 +166,9 @@ export async function seed(
   }
 
   for (const pack of PACKAGES) {
+    // By size, not name: renaming a starter package must not make the seed create it again.
     const where: Where = {
-      and: [{ name: { equals: pack.name.fr } }, { isPlaceholder: { equals: true } }],
+      and: [{ minutes: { equals: pack.lessons * 60 } }, { isPlaceholder: { equals: true } }],
     }
     if (await findOne(payload, 'packages', where)) {
       count('skipped', 'packages')
@@ -180,10 +186,11 @@ export async function seed(
         kind: 'individual',
         subjects: Object.values(subjectIds),
         active: true,
+        highlighted: pack.highlighted,
         order: pack.order,
         isPlaceholder: true,
       },
-      perLocale((l) => ({ name: pack.name[l] })),
+      perLocale((l) => pick({ name: pack.name, tagline: pack.tagline }, l)),
     )
     count('created', 'packages')
   }
