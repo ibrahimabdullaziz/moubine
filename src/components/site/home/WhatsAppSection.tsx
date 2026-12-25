@@ -26,9 +26,9 @@ export async function WhatsAppSection({ home }: { home: Home }) {
       <div className="mx-auto flex max-w-[1248px] flex-wrap items-center gap-x-[88px] gap-y-14 px-page py-section">
         <div className="flex min-w-0 flex-[1.25_1_320px] flex-col gap-5">
           <SectionHeading
+            lead
             title={filled(section?.title, t('title'))}
             description={filled(section?.text, t('text'))}
-            className="gap-5 [&>p]:text-[19px]"
           />
           <ol className="mt-5">
             {steps.map((step, index) => (

@@ -22,9 +22,10 @@ export async function ProgressSection({ home }: { home: Home }) {
         <div className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-5">
           <SectionHeading
             tone="dark"
+            lead
             title={filled(home.progress?.title, t('title'))}
             description={filled(home.progress?.text, t('text'))}
-            className="gap-5 [&>p]:max-w-[27em] [&>p]:text-[19px]"
+            className="[&>p]:max-w-[27em]"
           />
           <Link href="/account">{shell('account')}</Link>
         </div>
