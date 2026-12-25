@@ -15,7 +15,100 @@
   },
   "Home": {
     "title": "Vingt-huit lettres pour ouvrir le Coran",
-    "lead": "Cours de Coran et d’arabe en ligne, en direct avec un enseignant. Pour les adultes et les enfants, dès la première lettre."
+    "lead": "Cours de Coran et d’arabe en ligne, en direct avec un enseignant. Pour les adultes et les enfants, dès la première lettre.",
+    "metaTitle": "Cours de Coran et d’arabe en ligne | Moubine Institut",
+    "metaDescription": "Cours de Coran et d’arabe en ligne, en direct avec un enseignant sur WhatsApp. Pour les adultes et les enfants, dès la première lettre.",
+    "teacherPhoto": "Photo de l’enseignant",
+    "start": {
+      "title": "Par quoi commencer ?",
+      "link": "Voir les cours"
+    },
+    "lesson": {
+      "title": "Une vraie leçon, pas une vidéo",
+      "text": "En appel vidéo sur WhatsApp, l’enseignant vous écoute lire, vous arrête au bon endroit et vous montre comment placer la voix.",
+      "gloss": "« kitāb », un livre",
+      "word": "كِتَاب",
+      "mark": "ا",
+      "note": "Le « ā » s’allonge : tenez-le deux temps.",
+      "you": "Vous",
+      "steps": [
+        {
+          "title": "Révision",
+          "text": "On reprend les lettres de la dernière fois."
+        },
+        {
+          "title": "Lecture",
+          "text": "Vous lisez, il corrige en direct."
+        },
+        {
+          "title": "Note et devoir",
+          "text": "Vous les recevez sur WhatsApp après la séance."
+        }
+      ]
+    },
+    "whatsapp": {
+      "title": "Tout se passe sur WhatsApp",
+      "text": "Pas d’application à installer, pas de lien à chercher. Vous réservez ici, et la suite est dans votre téléphone.",
+      "contact": "Moubine Institut",
+      "steps": [
+        {
+          "title": "Vous réservez",
+          "text": "Un créneau, votre nom et votre numéro. Une minute suffit."
+        },
+        {
+          "title": "On confirme sur WhatsApp",
+          "text": "L’horaire, le rappel et vos questions restent dans la même conversation."
+        },
+        {
+          "title": "L’enseignant vous appelle",
+          "text": "À l’heure prévue, il lance l’appel vidéo. Vous décrochez."
+        }
+      ],
+      "chat": [
+        {
+          "from": "institute",
+          "text": "Bonjour [Prénom], votre cours d’essai est réservé : mardi 12 janvier à 17:30, heure de Paris."
+        },
+        {
+          "from": "visitor",
+          "text": "Merci, c’est noté !"
+        },
+        {
+          "from": "institute",
+          "text": "À demain. [Nom de l’enseignant] vous appelle ici à 17:30."
+        }
+      ],
+      "call": "Appel vidéo",
+      "callTime": "17:30"
+    },
+    "courses": {
+      "title": "Les cours",
+      "text": "Vous hésitez ? L’enseignant situe votre niveau pendant le cours d’essai."
+    },
+    "teacher": {
+      "title": "Toujours la même personne en face de vous",
+      "text": "{name} suit votre progression d’un cours à l’autre. Il connaît vos lettres difficiles, et il sait quand passer à la suite.",
+      "credentials": "[Diplôme ou ijaza, établissement, année]",
+      "ask": "Lui poser une question",
+      "askMessage": "Bonjour, j’ai une question pour l’enseignant."
+    },
+    "progress": {
+      "title": "Chaque lettre apprise s’allume",
+      "text": "Votre espace garde vos lettres acquises, les notes de l’enseignant, vos prochaines séances et les heures qu’il vous reste.",
+      "arc": "{lit} lettres sur 28"
+    },
+    "pricing": {
+      "title": "Un forfait, vos horaires",
+      "text": "Vous achetez un nombre de séances et vous les placez quand vous voulez.",
+      "price": "[PRIX] €",
+      "choose": "Choisir {name}"
+    },
+    "testimonials": {
+      "title": "Ce qu’en disent les élèves"
+    },
+    "faq": {
+      "title": "Questions fréquentes"
+    }
   },
   "Admin": {
     "locales": {
@@ -42,9 +135,9 @@
         "status": "Statut du compte"
       },
       "descriptions": {
-        "role": "Seul le propriétaire peut changer un rôle. Un compte créé depuis le site est toujours «\u00a0Élève ou parent\u00a0».",
-        "timezone": "Exemple\u00a0: Europe/Paris. Les horaires s’affichent dans ce fuseau.",
-        "whatsapp": "Au format international, avec l’indicatif du pays\u00a0: +33612345678.",
+        "role": "Seul le propriétaire peut changer un rôle. Un compte créé depuis le site est toujours « Élève ou parent ».",
+        "timezone": "Exemple : Europe/Paris. Les horaires s’affichent dans ce fuseau.",
+        "whatsapp": "Au format international, avec l’indicatif du pays : +33612345678.",
         "status": "Un compte suspendu ne peut plus se connecter."
       },
       "roles": {
@@ -129,9 +222,9 @@
         "transferNote": "Instructions de virement"
       },
       "descriptions": {
-        "whatsappNumber": "Le numéro de l’institut, au format international\u00a0: +33612345678. Tous les boutons WhatsApp du site l’utilisent.",
-        "whatsappHours": "Exemple\u00a0: du lundi au samedi, de 9\u00a0h à 19\u00a0h, heure de Paris.",
-        "bookingMode": "WhatsApp\u00a0: les élèves demandent un créneau sur WhatsApp. En ligne\u00a0: ils réservent eux-mêmes sur le site.",
+        "whatsappNumber": "Le numéro de l’institut, au format international : +33612345678. Tous les boutons WhatsApp du site l’utilisent.",
+        "whatsappHours": "Exemple : du lundi au samedi, de 9 h à 19 h, heure de Paris.",
+        "bookingMode": "WhatsApp : les élèves demandent un créneau sur WhatsApp. En ligne : ils réservent eux-mêmes sur le site.",
         "rescheduleNoticeHours": "Jusqu’à combien d’heures avant le cours l’élève peut le déplacer ou l’annuler.",
         "bankTransfer": "Visible seulement par l’élève connecté, sur la page de sa commande. Jamais envoyé sur WhatsApp."
       },
@@ -142,7 +235,7 @@
     },
     "whatsappTemplates": {
       "label": "Messages WhatsApp",
-      "description": "Le texte prêt à envoyer pour chaque situation, dans chaque langue. Variables possibles\u00a0: {prenom}, {date}, {heure}, {ville}.",
+      "description": "Le texte prêt à envoyer pour chaque situation, dans chaque langue. Variables possibles : {prenom}, {date}, {heure}, {ville}.",
       "templates": {
         "trialBooking": "Confirmation du cours d’essai",
         "paymentConfirmed": "Paiement confirmé",
@@ -160,15 +253,15 @@
       "description": "La page n’apparaît que dans ces langues. Cochez une langue quand sa traduction est prête."
     },
     "errors": {
-      "invalidPhone": "Numéro au format international attendu\u00a0: +33612345678.",
-      "invalidTimeZone": "Fuseau horaire inconnu. Exemple\u00a0: Europe/Paris.",
+      "invalidPhone": "Numéro au format international attendu : +33612345678.",
+      "invalidTimeZone": "Fuseau horaire inconnu. Exemple : Europe/Paris.",
       "invalidUrl": "Adresse complète attendue, qui commence par https://",
       "accountSuspended": "Ce compte est suspendu. Contactez l’institut.",
       "lastOwner": "Il doit toujours rester au moins un propriétaire.",
       "invalidSlug": "Lettres latines minuscules, chiffres et tirets seulement, par exemple coran-enfants.",
-      "emptyInPublishedLocale": "Impossible de publier une langue avec des champs vides. À remplir\u00a0:",
+      "emptyInPublishedLocale": "Impossible de publier une langue avec des champs vides. À remplir :",
       "consentRequired": "Un témoignage ne peut être publié qu’avec l’accord écrit de la personne.",
-      "courseHasBookings": "Ce cours a des réservations\u00a0: archivez-le au lieu de le supprimer.",
+      "courseHasBookings": "Ce cours a des réservations : archivez-le au lieu de le supprimer.",
       "invalidPath": "Un chemin qui commence par /, sans nom de domaine, sans espace et sans / à la fin.",
       "redirectLoop": "L’ancienne et la nouvelle adresse sont identiques.",
       "notInteger": "Un nombre entier, sans virgule.",
@@ -177,11 +270,11 @@
       "previewBadLink": "Lien d’aperçu incomplet. Rouvrez l’aperçu depuis le panneau.",
       "previewForbidden": "Connectez-vous au panneau avec un compte de l’équipe pour voir l’aperçu.",
       "previewNotFound": "Ce contenu n’existe plus.",
-      "previewNoAddress": "Pas encore d’adresse dans cette langue\u00a0: remplissez l’adresse (slug) puis enregistrez.",
+      "previewNoAddress": "Pas encore d’adresse dans cette langue : remplissez l’adresse (slug) puis enregistrez.",
       "duplicate": "Cet enregistrement existe déjà.",
       "endBeforeStart": "La fin doit être après le début.",
-      "inUse": "Suppression impossible\u00a0: des séances, réservations ou paiements y sont liés.",
-      "teacherInUse": "Cet enseignant a des séances ou des horaires\u00a0: désactivez-le plutôt que de le supprimer.",
+      "inUse": "Suppression impossible : des séances, réservations ou paiements y sont liés.",
+      "teacherInUse": "Cet enseignant a des séances ou des horaires : désactivez-le plutôt que de le supprimer.",
       "invalidClockTime": "Une heure sur 24 heures, comme 09:30.",
       "invalidLocalDate": "Une date au format AAAA-MM-JJ, comme 2027-03-14.",
       "ledgerAppendOnly": "Un mouvement de solde ne se modifie ni ne se supprime. Ajoutez une ligne inverse pour corriger.",
@@ -222,7 +315,7 @@
     "documents": {
       "singular": "Document",
       "plural": "Documents",
-      "description": "Fichiers publics à télécharger (PDF, fiches). Les fichiers payants vont dans «\u00a0Fichiers privés\u00a0»."
+      "description": "Fichiers publics à télécharger (PDF, fiches). Les fichiers payants vont dans « Fichiers privés »."
     },
     "letters": {
       "singular": "Lettre",
@@ -380,26 +473,30 @@
       "validTo": "Valable jusqu’au",
       "weekday": "Jour",
       "whatsapp": "Numéro WhatsApp",
-      "isPlaceholder": "Contenu d’exemple"
+      "isPlaceholder": "Contenu d’exemple",
+      "archWord": "Mot dans l’arche",
+      "cardLink": "Lien de la carte",
+      "forWhom": "Pour qui",
+      "tagline": "Phrase sous le prix"
     },
     "descriptions": {
       "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
       "order": "Les plus petits nombres s’affichent en premier.",
       "durationMinutes": "Laissez vide pour utiliser la durée des réglages.",
-      "summary": "Deux phrases\u00a0: pour qui, quel niveau, ce que l’on apprend. Elles apparaissent dans la liste des cours et dans Google.",
+      "summary": "Deux phrases : pour qui, quel niveau, ce que l’on apprend. Elles apparaissent dans la liste des cours et dans Google.",
       "outcomes": "De 3 à 5 résultats concrets.",
       "materials": "Les ressources utilisées pendant le cours.",
       "archived": "Un cours archivé disparaît du site mais garde son historique. Un cours avec des réservations ne peut pas être supprimé, seulement archivé.",
       "gender": "Certaines familles préfèrent un enseignant ou une enseignante.",
       "headline": "Une ligne sous le nom, par exemple la spécialité.",
       "credentials": "Uniquement des diplômes et ijazas réels et vérifiables.",
-      "timezone": "Exemple\u00a0: Europe/Paris. Les disponibilités sont saisies dans ce fuseau.",
+      "timezone": "Exemple : Europe/Paris. Les disponibilités sont saisies dans ce fuseau.",
       "teacherActive": "Un enseignant inactif n’apparaît plus sur le site et ne reçoit plus de réservations.",
-      "teacherUser": "Le compte avec le rôle «\u00a0Enseignant\u00a0» qui se connecte à l’espace enseignant. Jamais affiché sur le site.",
-      "minutes": "Exemple\u00a0: 8 séances de 60 minutes = 480.",
+      "teacherUser": "Le compte avec le rôle « Enseignant » qui se connecte à l’espace enseignant. Jamais affiché sur le site.",
+      "minutes": "Exemple : 8 séances de 60 minutes = 480.",
       "lessonMinutes": "Sert à afficher le nombre de séances et le prix par séance.",
       "validityDays": "Nombre de jours pour utiliser le forfait après le paiement.",
-      "priceCents": "En centimes, sans virgule\u00a0: 120,00\u00a0€ s’écrit 12000.",
+      "priceCents": "En centimes, sans virgule : 120,00 € s’écrit 12000.",
       "packageSubjects": "Laissez vide si le forfait vaut pour toutes les matières.",
       "highlighted": "Un seul forfait mis en avant sur la page des tarifs.",
       "packageActive": "Un forfait inactif ne peut plus être acheté. Les achats passés ne changent pas.",
@@ -407,33 +504,37 @@
       "relatedCourses": "Au moins un cours.",
       "reviewer": "L’enseignant qui a vérifié le contenu.",
       "contentUpdatedAt": "À changer seulement quand le contenu change vraiment, pas pour une faute de frappe.",
-      "resourceAccess": "Pour l’instant, seul «\u00a0Public\u00a0» est proposé sur le site.",
-      "file": "Le fichier à télécharger, depuis «\u00a0Documents\u00a0».",
+      "resourceAccess": "Pour l’instant, seul « Public » est proposé sur le site.",
+      "file": "Le fichier à télécharger, depuis « Documents ».",
       "articulation": "Où et comment la lettre se prononce. À faire relire par l’enseignant.",
       "forms": "La lettre au début, au milieu et à la fin d’un mot.",
       "answer": "Commencez par la réponse directe en une ou deux phrases, puis les détails.",
-      "testimonialName": "Prénom et initiale, comme la personne l’a accepté. Exemple\u00a0: Sarah B.",
+      "testimonialName": "Prénom et initiale, comme la personne l’a accepté. Exemple : Sarah B.",
       "quote": "Les mots exacts de la personne, sans les changer.",
       "consentConfirmed": "Cochez seulement si la personne a accepté par écrit que son témoignage soit publié. Sans cela, il ne peut pas être publié.",
       "source": "Où se trouve l’accord écrit. Visible seulement par l’équipe.",
-      "from": "Le chemin seul, qui commence par /. Exemple\u00a0: /cours/coran/ancien-nom",
+      "from": "Le chemin seul, qui commence par /. Exemple : /cours/coran/ancien-nom",
       "to": "L’adresse où envoyer le visiteur, qui commence par /.",
       "blockedUntil": "Fin de la séance plus le temps de pause. Aucune autre séance de l’enseignant ne peut commencer avant.",
       "bookingWhatsapp": "Le numéro au moment de la réservation, au format international (+33…). Pour un enfant, celui du parent.",
       "capacity": "32 au maximum (limite d’un appel de groupe WhatsApp).",
       "deltaMinutes": "Positif pour un ajout, négatif pour un retrait. Jamais zéro.",
-      "displayName": "Le prénom utilisé pendant les cours. Pour un enfant, rien de plus\u00a0: pas de nom de famille.",
+      "displayName": "Le prénom utilisé pendant les cours. Pour un enfant, rien de plus : pas de nom de famille.",
       "exceptionTimes": "Vide pour une journée entière d’absence. Obligatoire pour des heures en plus.",
       "holdExpiresAt": "Le créneau reste bloqué pendant la réservation, puis se libère à cette heure s’il n’est pas confirmé.",
       "localDate": "Au format AAAA-MM-JJ, dans le fuseau horaire de l’enseignant.",
       "number": "Numéro lisible (MB-2027-000123), écrit dans le message WhatsApp. Donné automatiquement, jamais modifié.",
       "privateNote": "Visible par l’équipe et l’enseignant seulement, jamais par l’élève ni ses parents.",
-      "proof": "Facultatif\u00a0: le reçu arrive en général par WhatsApp.",
+      "proof": "Facultatif : le reçu arrive en général par WhatsApp.",
       "schedule": "Les jours et heures du groupe, dans le fuseau horaire de l’enseignant.",
-      "studentAccount": "Le compte qui réserve et paie\u00a0: l’élève adulte, ou le parent d’un enfant.",
+      "studentAccount": "Le compte qui réserve et paie : l’élève adulte, ou le parent d’un enfant.",
       "studentNotes": "Visible par l’équipe uniquement.",
       "writtenByBooking": "Rempli par les réservations et les paiements du site. Lecture seule ici, pour que les minutes et les créneaux restent justes.",
-      "isPlaceholder": "Ajouté pour montrer le site en construction. Décochez quand le vrai contenu est en place. Tant qu’un contenu d’exemple est publié, le site demande aux moteurs de recherche de ne pas l’indexer."
+      "isPlaceholder": "Ajouté pour montrer le site en construction. Décochez quand le vrai contenu est en place. Tant qu’un contenu d’exemple est publié, le site demande aux moteurs de recherche de ne pas l’indexer.",
+      "archWord": "Le mot arabe dans l’arche de la carte, sur la page d’accueil. Par exemple قرآن.",
+      "cardLink": "Le lien sous la description sur la page d’accueil. Par exemple « Voir les cours de Coran ».",
+      "forWhom": "Une ligne sous le nom du cours dans les listes. Par exemple « Adultes, grands débutants ».",
+      "tagline": "Sous le prix, par exemple « Une par semaine »."
     },
     "seo": {
       "label": "Référencement",
@@ -720,7 +821,7 @@
     "creditLedger": {
       "singular": "Mouvement",
       "plural": "Mouvements de solde",
-      "description": "Chaque ajout ou retrait de minutes. Le solde est la somme des lignes. Une ligne ne se modifie ni ne se supprime\u00a0: une erreur se corrige par une ligne inverse."
+      "description": "Chaque ajout ou retrait de minutes. Le solde est la somme des lignes. Une ligne ne se modifie ni ne se supprime : une erreur se corrige par une ligne inverse."
     },
     "sessionNotes": {
       "singular": "Compte rendu",
@@ -732,7 +833,59 @@
     },
     "placeholders": {
       "banner": "{count} contenus d’exemple restent à remplacer.",
-      "noindex": "Tant que l’un d’eux est publié, Google n’indexe pas le site. Remplacez le texte puis décochez «\u00a0Contenu d’exemple\u00a0», ou supprimez-les."
+      "noindex": "Tant que l’un d’eux est publié, Google n’indexe pas le site. Remplacez le texte puis décochez « Contenu d’exemple », ou supprimez-les."
+    },
+    "home": {
+      "label": "Page d’accueil",
+      "description": "Les textes de la page d’accueil, dans la langue choisie en haut. Un champ vide affiche le texte d’origine.",
+      "tabs": {
+        "hero": "Haut de page",
+        "start": "Par quoi commencer",
+        "lesson": "La leçon",
+        "whatsapp": "WhatsApp",
+        "courses": "Les cours",
+        "teacher": "L’enseignant",
+        "progress": "L’espace élève",
+        "pricing": "Les forfaits",
+        "testimonials": "Avis",
+        "faq": "Questions",
+        "seo": "Référencement"
+      },
+      "fields": {
+        "title": "Titre",
+        "lead": "Sous-titre",
+        "text": "Texte",
+        "gloss": "Légende du mot",
+        "word": "Mot arabe",
+        "mark": "Lettres en couleur",
+        "note": "Correction de l’enseignant",
+        "you": "Case de l’élève",
+        "steps": "Étapes",
+        "step": "Étape",
+        "chat": "Conversation",
+        "message": "Message",
+        "from": "Envoyé par",
+        "call": "Bouton d’appel",
+        "callTime": "Heure de l’appel",
+        "courses": "Cours mis en avant",
+        "teacher": "Enseignant",
+        "ask": "Texte du bouton WhatsApp",
+        "askMessage": "Message pré-écrit",
+        "faqs": "Questions affichées"
+      },
+      "descriptions": {
+        "mark": "Les lettres du mot à mettre en couleur, par exemple ا.",
+        "teacherText": "{name} est remplacé par le nom de l’enseignant.",
+        "courses": "Jusqu’à 6 cours, dans cet ordre. Vide : les 6 premiers cours.",
+        "teacher": "Vide : le premier enseignant actif.",
+        "faqs": "Jusqu’à 5 questions, dans cet ordre. Vide : les 5 premières.",
+        "testimonials": "La section n’apparaît qu’à partir de 3 avis avec accord écrit.",
+        "askMessage": "Le message déjà écrit quand WhatsApp s’ouvre. Le visiteur l’envoie lui-même."
+      },
+      "from": {
+        "institute": "L’institut",
+        "visitor": "L’élève"
+      }
     }
   },
   "Locale": {
@@ -774,7 +927,7 @@
       },
       "damma": {
         "name": "La damma",
-        "text": "La damma de «\u00a0مُبِين\u00a0» à la place de la flamme\u00a0: la vocalisation est la lumière qui éclaire la lecture."
+        "text": "La damma de « مُبِين » à la place de la flamme : la vocalisation est la lumière qui éclaire la lecture."
       }
     },
     "logos": {
@@ -814,11 +967,11 @@
       }
     },
     "fonts": {
-      "display": "Titre principal\u00a0: El Messiri 400",
-      "section": "Titre de section\u00a0: El Messiri 400",
-      "small": "Petit titre\u00a0: El Messiri 500",
-      "body": "Texte\u00a0: Readex Pro 400",
-      "lesson": "Leçon vocalisée\u00a0: Scheherazade New"
+      "display": "Titre principal : El Messiri 400",
+      "section": "Titre de section : El Messiri 400",
+      "small": "Petit titre : El Messiri 500",
+      "body": "Texte : Readex Pro 400",
+      "lesson": "Leçon vocalisée : Scheherazade New"
     },
     "samples": {
       "arabicHeading": "ثمانية وعشرون حرفًا",
@@ -882,7 +1035,7 @@
         "levelFluent": "Je lis couramment",
         "consent": "J’accepte d’être contacté sur WhatsApp au sujet de mes cours.",
         "consentError": "Cochez cette case pour que l’enseignant puisse vous appeler.",
-        "forWhom": "Pour qui est le cours\u00a0?",
+        "forWhom": "Pour qui est le cours ?",
         "me": "Moi",
         "child": "Mon enfant",
         "attendance": "Présence",
@@ -899,14 +1052,14 @@
         "cardMint": "À savoir",
         "cardDark": "Prochaine séance",
         "cardText": "[Texte de la carte]",
-        "dialogTitle": "Annuler la séance du mardi 12 janvier\u00a0?",
+        "dialogTitle": "Annuler la séance du mardi 12 janvier ?",
         "dialogText": "Elle revient dans votre forfait, car vous prévenez plus de 24 heures avant.",
         "dialogConfirm": "Oui, annuler",
         "dialogKeep": "Garder la séance",
         "sheetOpen": "Menu",
         "tooltip": "Copier l’IBAN",
         "copied": "IBAN copié",
-        "menuOpen": "Élève\u00a0: [Prénom], moi",
+        "menuOpen": "Élève : [Prénom], moi",
         "menuLabel": "Voir l’espace de",
         "menuMe": "[Prénom], moi",
         "menuChild": "[Prénom de l’enfant]",
@@ -915,11 +1068,11 @@
         "tabPast": "Passées",
         "tabDocuments": "Documents",
         "toast": "Afficher une confirmation",
-        "faq1q": "Je ne connais aucune lettre. Est-ce un problème\u00a0?",
+        "faq1q": "Je ne connais aucune lettre. Est-ce un problème ?",
         "faq1a": "Non. Le premier cours part de l’alphabet, et l’enseignant avance à votre vitesse.",
-        "faq2q": "De quoi ai-je besoin\u00a0?",
+        "faq2q": "De quoi ai-je besoin ?",
         "faq2a": "D’un téléphone avec WhatsApp et d’un endroit calme. L’enseignant vous appelle à l’heure prévue, vous n’avez qu’à décrocher.",
-        "headingStacked": "Par quoi commencer\u00a0?",
+        "headingStacked": "Par quoi commencer ?",
         "headingSplit": "Une vraie leçon, pas une vidéo",
         "headingSplitText": "En appel vidéo sur WhatsApp, l’enseignant vous écoute lire, vous arrête au bon endroit et vous montre comment placer la voix.",
         "archLift": "Survolez la carte",
@@ -930,9 +1083,9 @@
         "photoAlt": "[Nom de l’enseignant]",
         "arcLabel": "{lit} lettres sur 28 acquises",
         "arcCaption": "{lit} sur 28 acquises",
-        "arcNext": "Prochaine\u00a0: {letter}",
-        "chatIn": "Bonjour [Prénom], votre cours d’essai est réservé\u00a0: mardi 12 janvier à 17:30, heure de Paris.",
-        "chatOut": "Merci, c’est noté\u00a0!",
+        "arcNext": "Prochaine : {letter}",
+        "chatIn": "Bonjour [Prénom], votre cours d’essai est réservé : mardi 12 janvier à 17:30, heure de Paris.",
+        "chatOut": "Merci, c’est noté !",
         "previewLabel": "Le message que vous enverrez",
         "previewMessage": "Bonjour, je confirme mon cours d’essai du mardi 12 janvier à 17:30. Référence MB-2027-000123.",
         "confirmWhatsApp": "Confirmer sur WhatsApp",
@@ -950,7 +1103,7 @@
         "teacherCredentials": "[Diplôme ou ijaza, établissement, année]",
         "ask": "Lui poser une question",
         "postTopic": "Lire le Coran",
-        "postTitle": "Combien de temps faut-il pour apprendre à lire le Coran\u00a0?",
+        "postTitle": "Combien de temps faut-il pour apprendre à lire le Coran ?",
         "postExcerpt": "Cela dépend surtout de votre point de départ, du nombre de séances par semaine et de la lecture entre deux séances.",
         "postDate": "Relu le [date]",
         "price": "[PRIX] €",
@@ -968,7 +1121,7 @@
         "sessionFoot": "L’enseignant vous appelle à l’heure prévue. Gardez votre téléphone à portée de main.",
         "student": "[Nom de l’élève]",
         "studentCourse": "Lire le Coran depuis zéro, séance 6",
-        "teacherNote": "Dernière note\u00a0: confond ḥāʼ et hāʼ",
+        "teacherNote": "Dernière note : confond ḥāʼ et hāʼ",
         "validUntil": "Valable jusqu’au 30 mars",
         "emptyTitle": "Aucune séance prévue",
         "emptyText": "Votre forfait vous attend. Choisissez un horaire, l’enseignant vous appelle à l’heure dite.",
@@ -1073,5 +1226,23 @@
     "courses": "Voir les cours",
     "contact": "Nous contacter",
     "home": "Retour à l’accueil"
+  },
+  "CourseLabels": {
+    "audience": {
+      "kids": "Enfants",
+      "teens": "Adolescents",
+      "adults": "Adultes",
+      "women": "Femmes"
+    },
+    "level": {
+      "beginner": "débutants",
+      "intermediate": "niveau intermédiaire",
+      "advanced": "niveau avancé"
+    },
+    "forWhom": "{audience}, {level}",
+    "relation": {
+      "student": "élève",
+      "parent": "parent d’élève"
+    }
   }
 }

@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Arch } from '@/components/brand/Arch'
 import { Logo } from '@/components/brand/Logo'
+import { track } from '@/components/site/track'
 import { WhatsAppLink } from '@/components/site/WhatsAppLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { getPublicSettings } from '@/data/settings'
@@ -34,10 +35,12 @@ export async function SiteFooter({ page }: { page: LocalizedPage }) {
       <div className="relative flex min-h-[clamp(724px,66vw,950px)] flex-col items-center gap-8 overflow-hidden px-5 pt-[clamp(72px,8vw,116px)] text-center">
         <h2 className="text-h2 leading-[1.16] ar:leading-[1.4]">{t('footer.slogan')}</h2>
         <div className="flex flex-wrap justify-center gap-x-5 gap-y-3">
-          <ButtonLink href="/book" tone="dark">
+          <ButtonLink href="/book" tone="dark" {...track('book', { location: 'footer' })}>
             {t('book')}
           </ButtonLink>
-          <WhatsAppLink tone="dark">{t('whatsapp')}</WhatsAppLink>
+          <WhatsAppLink tone="dark" tracking={track('whatsapp', { location: 'footer' })}>
+            {t('whatsapp')}
+          </WhatsAppLink>
         </div>
         {/* Centred by its physical left edge on purpose: the arch is the same in both directions. */}
         <div className="absolute bottom-[clamp(-190px,-11vw,-110px)] left-1/2 flex h-[clamp(461px,52.9vw,760px)] w-[clamp(340px,39vw,560px)] -translate-x-1/2 justify-center">

@@ -10,6 +10,58 @@ test('home page renders its title', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Home.title)
 })
 
+// The home page tests expect the starter content of `pnpm seed`: courses, packages, questions.
+test.describe('home page', () => {
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('shows every section, in order', async ({ page }) => {
+      await page.goto('/')
+      const sections = ['start', 'lesson', 'whatsapp', 'courses', 'teacher', 'progress', 'pricing']
+      const expected = [...sections.map((key) => fr.Home[key as 'start'].title), fr.Home.faq.title]
+      const found = await page.getByRole('heading', { level: 2 }).allTextContents()
+      expect(found.filter((title) => expected.includes(title))).toEqual(expected)
+    })
+
+    test('has every FAQ answer in the HTML, the first one open', async ({ page }) => {
+      await page.goto('/ar')
+      const questions = page.locator('details')
+      expect(await questions.count()).toBeGreaterThan(0)
+      for (const question of await questions.all()) {
+        await expect(question.getByRole('heading', { level: 3 })).not.toBeEmpty()
+        expect((await question.locator(':scope > div').textContent())?.trim()).toBeTruthy()
+      }
+      await expect(questions.first()).toHaveAttribute('open', '')
+    })
+  })
+
+  test.describe('on a small phone', () => {
+    test.use({ viewport: { width: 360, height: 640 } })
+
+    test('shows the booking button without scrolling', async ({ page }) => {
+      for (const [path, messages] of [
+        ['/', fr],
+        ['/ar', ar],
+      ] as const) {
+        await page.goto(path)
+        const book = page.getByRole('main').getByRole('link', { name: messages.Shell.book }).first()
+        await expect(book).toBeInViewport({ ratio: 1 })
+        await expect(book).toHaveAttribute('data-umami-event', 'book')
+      }
+    })
+  })
+
+  test('the subject cards lead to their course lists', async ({ page }) => {
+    await page.goto('/')
+    const cards = page
+      .getByRole('main')
+      .getByRole('link')
+      .filter({ has: page.getByRole('heading', { level: 3 }) })
+    await expect(cards.first()).toHaveAttribute('href', /^\/cours\/[a-z0-9-]+$/)
+    await expect(cards.first()).toHaveAttribute('data-umami-event', 'subject')
+  })
+})
+
 test.describe('languages', () => {
   test('each language has its own URL, lang and direction', async ({ page }) => {
     for (const [path, lang, dir, title] of [

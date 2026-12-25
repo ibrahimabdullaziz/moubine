@@ -1,17 +1,27 @@
 import config from '@payload-config'
+import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import { globalTag } from './tags'
+
 /**
- * The institute's public settings from the admin panel, read once per request or build.
- * Only fields any visitor may see: the bank details are not read here.
+ * The institute's public settings from the admin panel. Only fields any visitor may see: the
+ * bank details are not read here. Cached under the `settings` tag, which the global's afterChange
+ * hook clears: the static pages pick up a new WhatsApp number on their next visit.
  */
-export const getPublicSettings = cache(async () => {
-  const payload = await getPayload({ config })
-  const settings = await payload.findGlobal({ slug: 'settings', depth: 0 })
-  return {
-    whatsappNumber: settings.whatsappNumber || null,
-    sessionMinutes: settings.booking?.sessionMinutes ?? null,
-    rescheduleNoticeHours: settings.booking?.rescheduleNoticeHours ?? null,
-  }
-})
+export const getPublicSettings = cache(
+  unstable_cache(
+    async () => {
+      const payload = await getPayload({ config })
+      const settings = await payload.findGlobal({ slug: 'settings', depth: 0 })
+      return {
+        whatsappNumber: settings.whatsappNumber || null,
+        sessionMinutes: settings.booking?.sessionMinutes ?? null,
+        rescheduleNoticeHours: settings.booking?.rescheduleNoticeHours ?? null,
+      }
+    },
+    ['public-settings'],
+    { tags: [globalTag('settings')] },
+  ),
+)

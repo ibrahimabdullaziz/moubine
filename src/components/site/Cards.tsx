@@ -118,7 +118,9 @@ export function PackageCard({
         className,
       )}
     >
-      <h3 className="font-display text-[28px] leading-[1.3] font-medium">{name}</h3>
+      <h3 className="font-display text-[28px] leading-[1.3] font-medium ar:leading-[1.45]">
+        {name}
+      </h3>
       {price}
       <p className={cn('mb-[18px] text-[17px]', featured ? 'text-muted-on-dark' : 'text-muted')}>
         {note}

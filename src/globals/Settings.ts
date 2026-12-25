@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { anyone, isLoggedInField, isOwner } from '@/access'
 import { validateHttpsUrl, validatePhone } from '@/fields/validators'
+import { revalidateSharedGlobal } from '@/hooks/revalidate'
 import { t, type AdminKey } from '@/i18n/admin'
 
 const SOCIAL = ['facebook', 'instagram', 'youtube', 'tiktok'] as const
@@ -18,6 +19,8 @@ export const Settings: GlobalConfig = {
     read: anyone,
     update: isOwner,
   },
+  // The WhatsApp number is in every page's header and footer, built ahead of time.
+  hooks: { afterChange: [revalidateSharedGlobal('settings')] },
   fields: [
     {
       name: 'instituteName',

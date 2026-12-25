@@ -41,6 +41,24 @@ export const Subjects: CollectionConfig = {
       label: t('fields.icon'),
       options: SUBJECT_ICONS.map((value) => ({ value, label: t(`options.icon.${value}`) })),
     },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'archWord',
+          type: 'text',
+          label: t('fields.archWord'),
+          admin: { description: t('descriptions.archWord'), rtl: true },
+        },
+        {
+          name: 'cardLink',
+          type: 'text',
+          localized: true,
+          label: t('fields.cardLink'),
+          admin: { description: t('descriptions.cardLink') },
+        },
+      ],
+    },
     seoField(),
     slugField({ from: 'name' }),
     publishedLocalesField(),

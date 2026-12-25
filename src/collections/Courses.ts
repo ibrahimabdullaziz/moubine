@@ -97,6 +97,13 @@ export const Courses: CollectionConfig = {
       admin: { description: t('descriptions.summary') },
     },
     {
+      name: 'forWhom',
+      type: 'text',
+      localized: true,
+      label: t('fields.forWhom'),
+      admin: { description: t('descriptions.forWhom') },
+    },
+    {
       name: 'cover',
       type: 'upload',
       relationTo: 'media',
