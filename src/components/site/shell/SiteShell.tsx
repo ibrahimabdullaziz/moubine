@@ -8,8 +8,8 @@ import { SiteHeader } from './SiteHeader'
 import { StickyBooking } from './StickyBooking'
 
 /**
- * The frame of every public page: the language suggestion, the header, the page's own content
- * in <main id="main"> (the skip link's target, in the layout), and the footer.
+ * The frame of every public page: the header, the page's own content in <main id="main"> (the
+ * skip link's target, in the layout), the footer, and the floating language suggestion.
  *
  * Rendered by each page, not by the layout: the header and footer link to this very page in the
  * other languages, which only the page knows (its slug in each language, `publishedLocales`).
@@ -35,13 +35,14 @@ export function SiteShell({
 }) {
   return (
     <>
-      {suggestion && <LocaleSuggestion page={page} />}
       <SiteHeader page={page} tone={tone} stickyBooking={stickyBooking} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
       <SiteFooter page={page} />
       {stickyBooking && <StickyBooking />}
+      {/* Floats over the bottom of the screen, so it comes last in reading and Tab order too. */}
+      {suggestion && <LocaleSuggestion page={page} raised={stickyBooking} />}
     </>
   )
 }

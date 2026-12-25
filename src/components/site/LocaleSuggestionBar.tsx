@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from 'react'
 
 import { directionOf, isLocale, type Locale } from '@/i18n/locales'
+import { cn } from '@/components/ui/cn'
 
 export type SuggestionTexts = Record<Locale, { message: string; action: string; dismiss: string }>
 
@@ -25,17 +26,22 @@ function browserSuggestion(): Locale | null {
 }
 
 /**
- * A small closable bar that suggests the page in the visitor's browser language. It is decided in
+ * A small closable card that suggests the page in the visitor's browser language. It is decided in
  * the browser only, so the static HTML stays the same for everyone and the page never redirects.
+ * It floats over the bottom of the screen: it appears after the page has loaded, and in the flow
+ * it pushed the whole page down (CLS).
  */
 export function LocaleSuggestionBar({
   current,
   links,
   texts,
+  raised = false,
 }: {
   current: Locale
   links: Record<Locale, string>
   texts: SuggestionTexts
+  /** Course pages: sits above the small-screen booking bar once that bar shows. */
+  raised?: boolean
 }) {
   // null on the server and during hydration, so the static HTML has no bar.
   const suggested = useSyncExternalStore(subscribe, browserSuggestion, () => null)
@@ -58,17 +64,25 @@ export function LocaleSuggestionBar({
       lang={suggested}
       dir={directionOf(suggested)}
       aria-label={text.message}
-      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b px-4 py-2 text-sm"
+      className={cn(
+        'fixed inset-x-3 bottom-3 z-50 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-panel border border-line bg-paper py-3 ps-5 pe-3 text-base text-green md:start-auto md:end-6 md:bottom-6 md:max-w-md',
+        raised &&
+          'max-md:[html[data-past-booking]_&]:bottom-[calc(92px+env(safe-area-inset-bottom))]',
+      )}
     >
-      <p>{text.message}</p>
+      <p className="basis-full">{text.message}</p>
       <a
         href={links[suggested]}
         hrefLang={suggested}
-        className="inline-flex min-h-11 items-center underline"
+        className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
       >
         {text.action}
       </a>
-      <button type="button" onClick={close} className="inline-flex min-h-11 items-center px-2">
+      <button
+        type="button"
+        onClick={close}
+        className="inline-flex min-h-11 items-center px-2 text-muted"
+      >
         {text.dismiss}
       </button>
     </aside>
