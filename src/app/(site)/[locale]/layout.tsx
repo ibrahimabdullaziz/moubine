@@ -4,6 +4,7 @@ import * as rootParams from 'next/root-params'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 
+import { hasPublishedPlaceholders } from '@/data/content'
 import { COLORS } from '@/design/colors'
 import { siteFontVariables } from '@/design/fonts'
 import { env } from '@/env'
@@ -41,6 +42,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: t('name'),
       images: [{ url: '/og.png', width: 1200, height: 630, alt: t('ogImageAlt') }],
     },
+    // Starter content (plan 09) published somewhere: keep the whole site out of search engines.
+    // A page that sets its own `robots` must keep this rule (plan 28).
+    ...((await hasPublishedPlaceholders()) && { robots: { index: false, follow: false } }),
   }
 }
 

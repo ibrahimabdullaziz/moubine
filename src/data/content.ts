@@ -4,9 +4,10 @@ import { draftMode } from 'next/headers'
 import { getPayload, type Payload } from 'payload'
 import { cache } from 'react'
 
-import type { Locale } from '@/i18n/locales'
+import { LOCALES, type Locale } from '@/i18n/locales'
 
 import type { Letter } from './letters'
+import { countPlaceholders, PUBLIC_PLACEHOLDER_COLLECTIONS } from './placeholders'
 import * as q from './queries'
 import { contentTag, globalTag } from './tags'
 
@@ -121,4 +122,23 @@ export async function getRedirect(path: string) {
   return unstable_cache(() => q.findRedirect(payload, path), ['redirect', path], {
     tags: [globalTag('redirects')],
   })()
+}
+
+/**
+ * True while starter content is published anywhere on the site: every page is then `noindex`,
+ * so a search engine never stores a sample course or a "[Teacher name]".
+ */
+export async function hasPublishedPlaceholders(): Promise<boolean> {
+  const payload = await payloadClient()
+  const tags = PUBLIC_PLACEHOLDER_COLLECTIONS.flatMap((collection) =>
+    LOCALES.map((locale) => contentTag(collection, locale)),
+  )
+  return unstable_cache(
+    async () => {
+      const counts = await countPlaceholders(payload, { published: true })
+      return Object.values(counts).some((count) => count > 0)
+    },
+    ['published-placeholders'],
+    { tags },
+  )()
 }
