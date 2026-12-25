@@ -6,7 +6,13 @@ import { isLocale, LOCALES } from '@/i18n/locales'
 import { LocaleSuggestionBar, type SuggestionTexts } from './LocaleSuggestionBar'
 
 /** Server side of the suggestion bar: the links for this page and the bar's text in each language. */
-export async function LocaleSuggestion({ page }: { page: LocalizedPage }) {
+export async function LocaleSuggestion({
+  page,
+  raised = false,
+}: {
+  page: LocalizedPage
+  raised?: boolean
+}) {
   const current = await getLocale()
   if (!isLocale(current)) return null
 
@@ -25,6 +31,7 @@ export async function LocaleSuggestion({ page }: { page: LocalizedPage }) {
       current={current}
       links={switcherLinks(page)}
       texts={Object.fromEntries(entries) as SuggestionTexts}
+      raised={raised}
     />
   )
 }

@@ -39,7 +39,7 @@ export function SectionHeading({
       <Tag
         id={id}
         className={cn(
-          'font-display text-h2 leading-[1.16] font-normal',
+          'font-display text-h2 leading-[1.16] font-normal ar:leading-[1.4]',
           tone === 'light' ? 'text-green' : 'text-paper',
           layout === 'split' && 'flex-[1_1_320px]',
         )}

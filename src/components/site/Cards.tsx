@@ -77,7 +77,9 @@ export function TeacherCard({
         className="w-full max-w-[clamp(250px,29vw,410px)] min-w-0 flex-[1_1_260px]"
       />
       <div className="flex min-w-0 flex-[1.3_1_320px] flex-col items-start gap-[22px]">
-        <Heading className="font-display text-h2 leading-[1.16] font-normal">{title}</Heading>
+        <Heading className="font-display text-h2 leading-[1.16] font-normal ar:leading-[1.4]">
+          {title}
+        </Heading>
         <p className="max-w-[28em] text-xl">{bio}</p>
         {credentials && <p className="text-muted">{credentials}</p>}
         {action}

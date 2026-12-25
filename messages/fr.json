@@ -751,7 +751,8 @@
   "NotFound": {
     "title": "Page introuvable",
     "text": "Cette page n’existe pas, ou elle n’est pas encore traduite.",
-    "home": "Retour à l’accueil"
+    "home": "Retour à l’accueil",
+    "courses": "Voir les cours"
   },
   "Design": {
     "metaTitle": "Identité visuelle (page interne)",
@@ -1028,5 +1029,49 @@
     "day": "Dans {count, plural, one {# jour} other {# jours}}",
     "live": "En cours",
     "past": "Terminée"
+  },
+  "Shell": {
+    "skip": "Aller au contenu",
+    "nav": {
+      "label": "Menu principal",
+      "courses": "Cours",
+      "teacher": "Enseignant",
+      "pricing": "Tarifs",
+      "blog": "Blog",
+      "account": "Mon espace"
+    },
+    "book": "Réserver un cours d’essai",
+    "bookShort": "Réserver",
+    "whatsapp": "Écrire sur WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "menu": {
+      "open": "Menu",
+      "title": "Menu",
+      "close": "Fermer le menu",
+      "languages": "Langue"
+    },
+    "footer": {
+      "slogan": "Apprendre. Comprendre. S’élever.",
+      "tagline": "du Coran et de la langue arabe",
+      "name": "Moubine Institut",
+      "nameWithNumber": "Moubine Institut, WhatsApp <bdi>{number}</bdi>",
+      "linksLabel": "Informations",
+      "contact": "Contact",
+      "legal": "Mentions légales",
+      "terms": "Conditions de vente",
+      "privacy": "Confidentialité"
+    },
+    "breadcrumb": {
+      "label": "Fil d’Ariane",
+      "home": "Accueil"
+    }
+  },
+  "ServerError": {
+    "title": "Une erreur est survenue",
+    "text": "La page n’a pas pu s’afficher. Réessayez dans un instant, ou écrivez-nous.",
+    "retry": "Réessayer",
+    "courses": "Voir les cours",
+    "contact": "Nous contacter",
+    "home": "Retour à l’accueil"
   }
 }

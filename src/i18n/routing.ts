@@ -46,6 +46,11 @@ export const routing = defineRouting({
     '/blog': '/blog',
     '/blog/[slug]': '/blog/[slug]',
     '/account': { fr: '/compte', ar: '/account', en: '/account' },
+    // Linked from every footer; the pages themselves come in plan 15.
+    '/contact': '/contact',
+    '/legal-notice': { fr: '/mentions-legales', ar: '/legal-notice', en: '/legal-notice' },
+    '/terms': { fr: '/conditions-de-vente', ar: '/terms', en: '/terms' },
+    '/privacy': { fr: '/confidentialite', ar: '/privacy', en: '/privacy' },
     // Internal page showing the design system; a 404 in production.
     '/design': '/design',
     // Pages built from blocks in the admin panel (`pages` collection), at the root of each language.

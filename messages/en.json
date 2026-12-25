@@ -751,7 +751,8 @@
   "NotFound": {
     "title": "Page not found",
     "text": "This page does not exist, or it is not translated yet.",
-    "home": "Back to the home page"
+    "home": "Back to the home page",
+    "courses": "See the courses"
   },
   "Design": {
     "metaTitle": "Visual identity (internal page)",
@@ -1028,5 +1029,49 @@
     "day": "In {count, plural, one {# day} other {# days}}",
     "live": "In progress",
     "past": "Finished"
+  },
+  "Shell": {
+    "skip": "Skip to content",
+    "nav": {
+      "label": "Main menu",
+      "courses": "Courses",
+      "teacher": "Teacher",
+      "pricing": "Pricing",
+      "blog": "Blog",
+      "account": "My account"
+    },
+    "book": "Book a trial lesson",
+    "bookShort": "Book",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "menu": {
+      "open": "Menu",
+      "title": "Menu",
+      "close": "Close the menu",
+      "languages": "Language"
+    },
+    "footer": {
+      "slogan": "Learn. Understand. Rise.",
+      "tagline": "of the Quran and the Arabic language",
+      "name": "Moubine Institut",
+      "nameWithNumber": "Moubine Institut, WhatsApp <bdi>{number}</bdi>",
+      "linksLabel": "Information",
+      "contact": "Contact",
+      "legal": "Legal notice",
+      "terms": "Terms of sale",
+      "privacy": "Privacy"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    }
+  },
+  "ServerError": {
+    "title": "Something went wrong",
+    "text": "The page could not be shown. Try again in a moment, or write to us.",
+    "retry": "Try again",
+    "courses": "See the courses",
+    "contact": "Contact us",
+    "home": "Back to the home page"
   }
 }
