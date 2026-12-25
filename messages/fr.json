@@ -177,7 +177,17 @@
       "previewBadLink": "Lien d’aperçu incomplet. Rouvrez l’aperçu depuis le panneau.",
       "previewForbidden": "Connectez-vous au panneau avec un compte de l’équipe pour voir l’aperçu.",
       "previewNotFound": "Ce contenu n’existe plus.",
-      "previewNoAddress": "Pas encore d’adresse dans cette langue\u00a0: remplissez l’adresse (slug) puis enregistrez."
+      "previewNoAddress": "Pas encore d’adresse dans cette langue\u00a0: remplissez l’adresse (slug) puis enregistrez.",
+      "duplicate": "Cet enregistrement existe déjà.",
+      "endBeforeStart": "La fin doit être après le début.",
+      "inUse": "Suppression impossible\u00a0: des séances, réservations ou paiements y sont liés.",
+      "teacherInUse": "Cet enseignant a des séances ou des horaires\u00a0: désactivez-le plutôt que de le supprimer.",
+      "invalidClockTime": "Une heure sur 24 heures, comme 09:30.",
+      "invalidLocalDate": "Une date au format AAAA-MM-JJ, comme 2027-03-14.",
+      "ledgerAppendOnly": "Un mouvement de solde ne se modifie ni ne se supprime. Ajoutez une ligne inverse pour corriger.",
+      "sessionTimes": "La fin doit être après le début, et le blocage ne peut pas finir avant la séance.",
+      "slotTaken": "Ce créneau vient d’être réservé. Choisissez-en un autre.",
+      "statusTransition": "Ce changement de statut n’est pas permis."
     },
     "subjects": {
       "singular": "Matière",
@@ -308,7 +318,68 @@
       "layout": "Sections de la page",
       "from": "Ancienne adresse",
       "to": "Nouvelle adresse",
-      "redirectType": "Type de redirection"
+      "redirectType": "Type de redirection",
+      "account": "Compte",
+      "amountCents": "Montant (centimes)",
+      "attendance": "Présence",
+      "birthYear": "Année de naissance",
+      "blockedUntil": "Bloqué jusqu’à",
+      "booking": "Réservation",
+      "bookingSource": "Origine",
+      "cancelReason": "Motif d’annulation",
+      "cancelledAt": "Annulée le",
+      "capacity": "Places",
+      "channel": "Canal",
+      "cohort": "Groupe",
+      "confirmedBy": "Confirmée par",
+      "course": "Cours",
+      "covered": "Travaillé pendant la séance",
+      "createdBy": "Ajoutée par",
+      "creditLot": "Lot de minutes",
+      "date": "Date",
+      "deltaMinutes": "Minutes (+ ou −)",
+      "displayName": "Prénom d’appel",
+      "dueAt": "À envoyer le",
+      "endTime": "Fin",
+      "endsAt": "Fin",
+      "exceptionType": "Type",
+      "expiresAt": "Expire le",
+      "holdExpiresAt": "Réservation temporaire jusqu’à",
+      "homework": "Devoirs",
+      "isChild": "C’est un enfant",
+      "ledgerReason": "Motif",
+      "letter": "Lettre",
+      "lot": "Lot",
+      "markedBy": "Validée par",
+      "masteredAt": "Acquise le",
+      "nextGoal": "Prochain objectif",
+      "note": "Note",
+      "notes": "Notes internes",
+      "number": "Numéro",
+      "openedAt": "Ouvert le",
+      "openedBy": "Ouvert par",
+      "package": "Forfait",
+      "paidAt": "Payée le",
+      "privateNote": "Note privée",
+      "proof": "Justificatif",
+      "proofReceivedAt": "Justificatif reçu le",
+      "provider": "Moyen de paiement",
+      "reason": "Motif",
+      "schedule": "Jours et horaires",
+      "scheduleSlot": "Créneau",
+      "session": "Séance",
+      "startDate": "Date de début",
+      "startTime": "Début",
+      "startsAt": "Début",
+      "status": "Statut",
+      "student": "Élève",
+      "teacher": "Enseignant",
+      "teacherGenderPreference": "Enseignant souhaité",
+      "template": "Modèle",
+      "validFrom": "Valable à partir du",
+      "validTo": "Valable jusqu’au",
+      "weekday": "Jour",
+      "whatsapp": "Numéro WhatsApp"
     },
     "descriptions": {
       "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
@@ -345,7 +416,22 @@
       "consentConfirmed": "Cochez seulement si la personne a accepté par écrit que son témoignage soit publié. Sans cela, il ne peut pas être publié.",
       "source": "Où se trouve l’accord écrit. Visible seulement par l’équipe.",
       "from": "Le chemin seul, qui commence par /. Exemple\u00a0: /cours/coran/ancien-nom",
-      "to": "L’adresse où envoyer le visiteur, qui commence par /."
+      "to": "L’adresse où envoyer le visiteur, qui commence par /.",
+      "blockedUntil": "Fin de la séance plus le temps de pause. Aucune autre séance de l’enseignant ne peut commencer avant.",
+      "bookingWhatsapp": "Le numéro au moment de la réservation, au format international (+33…). Pour un enfant, celui du parent.",
+      "capacity": "32 au maximum (limite d’un appel de groupe WhatsApp).",
+      "deltaMinutes": "Positif pour un ajout, négatif pour un retrait. Jamais zéro.",
+      "displayName": "Le prénom utilisé pendant les cours. Pour un enfant, rien de plus\u00a0: pas de nom de famille.",
+      "exceptionTimes": "Vide pour une journée entière d’absence. Obligatoire pour des heures en plus.",
+      "holdExpiresAt": "Le créneau reste bloqué pendant la réservation, puis se libère à cette heure s’il n’est pas confirmé.",
+      "localDate": "Au format AAAA-MM-JJ, dans le fuseau horaire de l’enseignant.",
+      "number": "Numéro lisible (MB-2027-000123), écrit dans le message WhatsApp. Donné automatiquement, jamais modifié.",
+      "privateNote": "Visible par l’équipe et l’enseignant seulement, jamais par l’élève ni ses parents.",
+      "proof": "Facultatif\u00a0: le reçu arrive en général par WhatsApp.",
+      "schedule": "Les jours et heures du groupe, dans le fuseau horaire de l’enseignant.",
+      "studentAccount": "Le compte qui réserve et paie\u00a0: l’élève adulte, ou le parent d’un enfant.",
+      "studentNotes": "Visible par l’équipe uniquement.",
+      "writtenByBooking": "Rempli par les réservations et les paiements du site. Lecture seule ici, pour que les minutes et les créneaux restent justes."
     },
     "seo": {
       "label": "Référencement",
@@ -498,7 +584,149 @@
       "redirectType": {
         "permanent": "Permanente (301)",
         "temporary": "Temporaire (302)"
+      },
+      "weekday": {
+        "mon": "Lundi",
+        "tue": "Mardi",
+        "wed": "Mercredi",
+        "thu": "Jeudi",
+        "fri": "Vendredi",
+        "sat": "Samedi",
+        "sun": "Dimanche"
+      },
+      "sessionKind": {
+        "individual": "Individuel",
+        "pair": "En binôme",
+        "group": "En groupe",
+        "trial": "Cours d’essai"
+      },
+      "sessionStatus": {
+        "held": "Bloquée temporairement",
+        "scheduled": "Programmée",
+        "completed": "Terminée",
+        "expired": "Expirée",
+        "cancelled": "Annulée"
+      },
+      "bookingStatus": {
+        "pending": "En attente de confirmation",
+        "confirmed": "Confirmée",
+        "attended": "Cours suivi",
+        "no_show": "Absence",
+        "cancelled": "Annulée"
+      },
+      "orderStatus": {
+        "awaiting_payment": "En attente de paiement",
+        "under_review": "Paiement en vérification",
+        "paid": "Payée",
+        "cancelled": "Annulée",
+        "refunded": "Remboursée"
+      },
+      "bookingSource": {
+        "web": "Site",
+        "whatsapp": "WhatsApp",
+        "admin": "Équipe"
+      },
+      "attendance": {
+        "present": "Présent",
+        "late": "En retard",
+        "absent": "Absent"
+      },
+      "provider": {
+        "manual": "Virement vérifié à la main"
+      },
+      "lotStatus": {
+        "active": "Actif",
+        "expired": "Expiré",
+        "refunded": "Remboursé"
+      },
+      "ledgerReason": {
+        "purchase": "Achat",
+        "booking": "Réservation",
+        "cancel_refund": "Annulation à temps",
+        "expiry": "Expiration",
+        "adjustment": "Correction",
+        "order_refund": "Commande remboursée"
+      },
+      "letterProgress": {
+        "learning": "En cours",
+        "mastered": "Acquise"
+      },
+      "exceptionType": {
+        "off": "Indisponible",
+        "extra": "Heures en plus"
+      },
+      "cohortStatus": {
+        "planned": "En préparation",
+        "open": "Inscriptions ouvertes",
+        "full": "Complet",
+        "finished": "Terminé",
+        "cancelled": "Annulé"
+      },
+      "genderPreference": {
+        "none": "Pas de préférence",
+        "male": "Un enseignant",
+        "female": "Une enseignante"
+      },
+      "channel": {
+        "whatsapp": "WhatsApp",
+        "email": "E-mail"
+      },
+      "messageStatus": {
+        "due": "À envoyer",
+        "opened": "Ouvert dans WhatsApp",
+        "sent": "Marqué envoyé",
+        "failed": "Échec"
       }
+    },
+    "students": {
+      "singular": "Élève",
+      "plural": "Élèves"
+    },
+    "studentLetters": {
+      "singular": "Lettre suivie",
+      "plural": "Progrès par lettre"
+    },
+    "availabilityRules": {
+      "singular": "Horaire de la semaine",
+      "plural": "Horaires de la semaine",
+      "description": "Les heures où l’enseignant peut donner cours, dans le fuseau horaire de sa fiche. Une plage qui passe minuit se saisit en deux lignes."
+    },
+    "availabilityExceptions": {
+      "singular": "Exception",
+      "plural": "Absences et heures en plus"
+    },
+    "cohorts": {
+      "singular": "Groupe",
+      "plural": "Groupes"
+    },
+    "sessions": {
+      "singular": "Séance",
+      "plural": "Séances"
+    },
+    "bookings": {
+      "singular": "Réservation",
+      "plural": "Réservations"
+    },
+    "orders": {
+      "singular": "Commande",
+      "plural": "Commandes"
+    },
+    "creditLots": {
+      "singular": "Lot de minutes",
+      "plural": "Lots de minutes"
+    },
+    "creditLedger": {
+      "singular": "Mouvement",
+      "plural": "Mouvements de solde",
+      "description": "Chaque ajout ou retrait de minutes. Le solde est la somme des lignes. Une ligne ne se modifie ni ne se supprime\u00a0: une erreur se corrige par une ligne inverse."
+    },
+    "sessionNotes": {
+      "singular": "Compte rendu",
+      "plural": "Comptes rendus de séance"
+    },
+    "messageLog": {
+      "singular": "Message",
+      "plural": "Journal des messages"
     }
   },
   "Locale": {

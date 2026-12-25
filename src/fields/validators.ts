@@ -24,3 +24,30 @@ export const validateHttpsUrl: Validate = (value, { req }) => {
   }
   return tIn(req.i18n?.language, 'errors.invalidUrl')
 }
+
+/** A wall-clock time in the teacher's zone, 24 hours: `09:30`. */
+export const CLOCK_TIME = /^([01]\d|2[0-3]):[0-5]\d$/
+
+/** A calendar date in the teacher's zone, without a time: `2027-03-14`. */
+export const LOCAL_DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+
+export const validateClockTime: Validate = (value, { req }) =>
+  !value || CLOCK_TIME.test(value) ? true : tIn(req.i18n?.language, 'errors.invalidClockTime')
+
+/** An end time after the row's `startTime` (a range past midnight is two rows). */
+export const validateEndTime = (
+  value: string | null | undefined,
+  { req, siblingData }: { req: PayloadRequest; siblingData?: Record<string, unknown> },
+): string | true => {
+  const valid = validateClockTime(value, { req })
+  if (valid !== true || !value) return valid
+  const start = siblingData?.startTime
+  if (typeof start === 'string' && CLOCK_TIME.test(start) && value <= start)
+    return tIn(req.i18n?.language, 'errors.endBeforeStart')
+  return true
+}
+
+export const validateLocalDate: Validate = (value, { req }) =>
+  !value || (LOCAL_DATE.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)))
+    ? true
+    : tIn(req.i18n?.language, 'errors.invalidLocalDate')

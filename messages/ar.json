@@ -177,7 +177,17 @@
       "previewBadLink": "رابط المعاينة ناقص. افتح المعاينة من اللوحة مرة أخرى.",
       "previewForbidden": "سجّل الدخول إلى اللوحة بحساب من الفريق لترى المعاينة.",
       "previewNotFound": "هذا المحتوى لم يعد موجودًا.",
-      "previewNoAddress": "لا يوجد رابط بهذه اللغة بعد: املأ الرابط (slug) ثم احفظ."
+      "previewNoAddress": "لا يوجد رابط بهذه اللغة بعد: املأ الرابط (slug) ثم احفظ.",
+      "duplicate": "هذا السجل موجود بالفعل.",
+      "endBeforeStart": "يجب أن تكون النهاية بعد البداية.",
+      "inUse": "لا يمكن الحذف: ترتبط به حصص أو حجوزات أو مدفوعات.",
+      "teacherInUse": "لهذا المعلم حصص أو مواعيد: أوقف تفعيله بدلًا من حذفه.",
+      "invalidClockTime": "وقت بنظام 24 ساعة، مثل 09:30.",
+      "invalidLocalDate": "تاريخ بصيغة YYYY-MM-DD، مثل 2027-03-14.",
+      "ledgerAppendOnly": "لا تُعدَّل حركة الرصيد ولا تُحذف. أضف حركة عكسية للتصحيح.",
+      "sessionTimes": "يجب أن تكون النهاية بعد البداية، وألا ينتهي الحجز قبل نهاية الحصة.",
+      "slotTaken": "هذا الموعد حُجز للتو، اختر موعدًا آخر.",
+      "statusTransition": "هذا التغيير في الحالة غير مسموح."
     },
     "subjects": {
       "singular": "مجال",
@@ -308,7 +318,68 @@
       "layout": "أقسام الصفحة",
       "from": "الرابط القديم",
       "to": "الرابط الجديد",
-      "redirectType": "نوع التحويل"
+      "redirectType": "نوع التحويل",
+      "account": "الحساب",
+      "amountCents": "المبلغ (بالسنت)",
+      "attendance": "الحضور",
+      "birthYear": "سنة الميلاد",
+      "blockedUntil": "محجوز حتى",
+      "booking": "الحجز",
+      "bookingSource": "المصدر",
+      "cancelReason": "سبب الإلغاء",
+      "cancelledAt": "تاريخ الإلغاء",
+      "capacity": "عدد الأماكن",
+      "channel": "القناة",
+      "cohort": "المجموعة",
+      "confirmedBy": "أكّده",
+      "course": "الكورس",
+      "covered": "ما تمّ في الحصة",
+      "createdBy": "أضافها",
+      "creditLot": "الرصيد المستخدم",
+      "date": "التاريخ",
+      "deltaMinutes": "الدقائق (+ أو −)",
+      "displayName": "اسم النداء",
+      "dueAt": "موعد الإرسال",
+      "endTime": "النهاية",
+      "endsAt": "النهاية",
+      "exceptionType": "النوع",
+      "expiresAt": "ينتهي في",
+      "holdExpiresAt": "الحجز المؤقت حتى",
+      "homework": "الواجب",
+      "isChild": "طفل",
+      "ledgerReason": "السبب",
+      "letter": "الحرف",
+      "lot": "الرصيد",
+      "markedBy": "علّمه",
+      "masteredAt": "تاريخ الإتقان",
+      "nextGoal": "الهدف القادم",
+      "note": "ملاحظة",
+      "notes": "ملاحظات داخلية",
+      "number": "الرقم",
+      "openedAt": "تاريخ الفتح",
+      "openedBy": "فتحها",
+      "package": "الباقة",
+      "paidAt": "تاريخ الدفع",
+      "privateNote": "ملاحظة خاصة",
+      "proof": "الإيصال",
+      "proofReceivedAt": "تاريخ وصول الإيصال",
+      "provider": "طريقة الدفع",
+      "reason": "السبب",
+      "schedule": "الأيام والمواعيد",
+      "scheduleSlot": "موعد",
+      "session": "الحصة",
+      "startDate": "تاريخ البداية",
+      "startTime": "البداية",
+      "startsAt": "البداية",
+      "status": "الحالة",
+      "student": "الطالب",
+      "teacher": "المعلم",
+      "teacherGenderPreference": "المعلم المفضّل",
+      "template": "القالب",
+      "validFrom": "يبدأ من",
+      "validTo": "ينتهي في",
+      "weekday": "اليوم",
+      "whatsapp": "رقم واتساب"
     },
     "descriptions": {
       "slug": "آخر جزء في رابط الصفحة، بحروف لاتينية. اتركه فارغًا ليُنشأ من العنوان.",
@@ -345,7 +416,22 @@
       "consentConfirmed": "علّم هنا فقط إذا وافق صاحب الرأي كتابةً على النشر. من غير الموافقة لا يُنشر.",
       "source": "أين توجد الموافقة المكتوبة. يراه الفريق فقط.",
       "from": "المسار فقط، ويبدأ بـ /. مثال: \u200e/ar/courses/quran/old-name\u200e",
-      "to": "الرابط الذي يذهب إليه الزائر، ويبدأ بـ /."
+      "to": "الرابط الذي يذهب إليه الزائر، ويبدأ بـ /.",
+      "blockedUntil": "نهاية الحصة مع وقت الراحة. لا تبدأ حصة أخرى للمعلم قبله.",
+      "bookingWhatsapp": "الرقم وقت الحجز بالصيغة الدولية (+33…). للطفل: رقم ولي الأمر.",
+      "capacity": "32 على الأكثر، وهو حد مكالمة واتساب الجماعية.",
+      "deltaMinutes": "موجب للإضافة وسالب للخصم، ولا يكون صفرًا.",
+      "displayName": "الاسم الذي يُنادى به في الحصص. لا نحفظ للطفل أكثر منه، ولا اسم العائلة.",
+      "exceptionTimes": "اتركه فارغًا لإجازة يوم كامل. مطلوب للساعات الإضافية.",
+      "holdExpiresAt": "يبقى الموعد محجوزًا أثناء الحجز، ثم يتحرر في هذا الوقت إن لم يتأكد.",
+      "localDate": "بصيغة YYYY-MM-DD، بتوقيت منطقة المعلم.",
+      "number": "رقم مقروء مثل MB-2027-000123 يُكتب في رسالة واتساب. يُعطى تلقائيًا ولا يتغير.",
+      "privateNote": "يراها الفريق والمعلم فقط، ولا يراها الطالب ولا ولي أمره.",
+      "proof": "اختياري: الإيصال يصل عادةً على واتساب.",
+      "schedule": "أيام المجموعة ومواعيدها بتوقيت منطقة المعلم.",
+      "studentAccount": "الحساب الذي يحجز ويدفع: الطالب البالغ، أو ولي أمر الطفل.",
+      "studentNotes": "يراها الفريق فقط.",
+      "writtenByBooking": "تملؤه الحجوزات والمدفوعات من الموقع. للقراءة فقط هنا، حتى تبقى الدقائق والمواعيد صحيحة."
     },
     "seo": {
       "label": "محركات البحث",
@@ -498,7 +584,149 @@
       "redirectType": {
         "permanent": "دائم (301)",
         "temporary": "مؤقت (302)"
+      },
+      "weekday": {
+        "mon": "الاثنين",
+        "tue": "الثلاثاء",
+        "wed": "الأربعاء",
+        "thu": "الخميس",
+        "fri": "الجمعة",
+        "sat": "السبت",
+        "sun": "الأحد"
+      },
+      "sessionKind": {
+        "individual": "فردي",
+        "pair": "ثنائي",
+        "group": "جماعي",
+        "trial": "حصة تجريبية"
+      },
+      "sessionStatus": {
+        "held": "محجوزة مؤقتًا",
+        "scheduled": "مجدولة",
+        "completed": "تمّت",
+        "expired": "انتهت مهلتها",
+        "cancelled": "ملغاة"
+      },
+      "bookingStatus": {
+        "pending": "في انتظار التأكيد",
+        "confirmed": "مؤكد",
+        "attended": "حضر",
+        "no_show": "لم يحضر",
+        "cancelled": "ملغى"
+      },
+      "orderStatus": {
+        "awaiting_payment": "في انتظار الدفع",
+        "under_review": "الدفع قيد المراجعة",
+        "paid": "مدفوع",
+        "cancelled": "ملغى",
+        "refunded": "مسترد"
+      },
+      "bookingSource": {
+        "web": "الموقع",
+        "whatsapp": "واتساب",
+        "admin": "الإدارة"
+      },
+      "attendance": {
+        "present": "حاضر",
+        "late": "متأخر",
+        "absent": "غائب"
+      },
+      "provider": {
+        "manual": "تحويل بمراجعة يدوية"
+      },
+      "lotStatus": {
+        "active": "سارٍ",
+        "expired": "منتهي",
+        "refunded": "مسترد"
+      },
+      "ledgerReason": {
+        "purchase": "شراء",
+        "booking": "حجز",
+        "cancel_refund": "إلغاء في الموعد",
+        "expiry": "انتهاء الصلاحية",
+        "adjustment": "تصحيح",
+        "order_refund": "استرداد طلب"
+      },
+      "letterProgress": {
+        "learning": "قيد التعلم",
+        "mastered": "مُتقَن"
+      },
+      "exceptionType": {
+        "off": "إجازة",
+        "extra": "ساعات إضافية"
+      },
+      "cohortStatus": {
+        "planned": "قيد التحضير",
+        "open": "التسجيل مفتوح",
+        "full": "مكتملة",
+        "finished": "انتهت",
+        "cancelled": "ملغاة"
+      },
+      "genderPreference": {
+        "none": "لا يهم",
+        "male": "معلم",
+        "female": "معلمة"
+      },
+      "channel": {
+        "whatsapp": "واتساب",
+        "email": "البريد الإلكتروني"
+      },
+      "messageStatus": {
+        "due": "مستحقة",
+        "opened": "فُتحت في واتساب",
+        "sent": "عُلّمت مرسلة",
+        "failed": "فشلت"
       }
+    },
+    "students": {
+      "singular": "طالب",
+      "plural": "الطلاب"
+    },
+    "studentLetters": {
+      "singular": "حرف لطالب",
+      "plural": "تقدّم الحروف"
+    },
+    "availabilityRules": {
+      "singular": "موعد أسبوعي",
+      "plural": "المواعيد الأسبوعية",
+      "description": "الساعات التي يستطيع المعلم التدريس فيها، بتوقيت المنطقة المسجلة في ملفه. الفترة التي تتجاوز منتصف الليل تُكتب في سطرين."
+    },
+    "availabilityExceptions": {
+      "singular": "استثناء",
+      "plural": "الإجازات والساعات الإضافية"
+    },
+    "cohorts": {
+      "singular": "مجموعة",
+      "plural": "المجموعات"
+    },
+    "sessions": {
+      "singular": "حصة",
+      "plural": "الحصص"
+    },
+    "bookings": {
+      "singular": "حجز",
+      "plural": "الحجوزات"
+    },
+    "orders": {
+      "singular": "طلب",
+      "plural": "الطلبات"
+    },
+    "creditLots": {
+      "singular": "رصيد مشترى",
+      "plural": "أرصدة الدقائق"
+    },
+    "creditLedger": {
+      "singular": "حركة رصيد",
+      "plural": "حركات الرصيد",
+      "description": "كل إضافة أو خصم للدقائق. الرصيد هو مجموع الحركات. لا تُعدَّل حركة ولا تُحذف: الخطأ يُصحَّح بحركة عكسية."
+    },
+    "sessionNotes": {
+      "singular": "ملاحظة حصة",
+      "plural": "ملاحظات الحصص"
+    },
+    "messageLog": {
+      "singular": "رسالة",
+      "plural": "سجل الرسائل"
     }
   },
   "Locale": {

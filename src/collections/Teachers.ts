@@ -6,6 +6,7 @@ import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
 import { validateTimeZone } from '@/fields/validators'
+import { keepWhenReferenced } from '@/hooks/keepReferenced'
 import { t } from '@/i18n/admin'
 import { LOCALES } from '@/i18n/locales'
 
@@ -25,7 +26,20 @@ export const Teachers: CollectionConfig = {
     defaultColumns: ['name', 'headline', 'active', 'publishedLocales'],
   },
   access: { read: anyone, create: isStaff, update: isStaff, delete: isStaff },
-  hooks: contentHooks('teachers', { required: ['name', 'slug', 'headline'] }),
+  hooks: contentHooks('teachers', {
+    required: ['name', 'slug', 'headline'],
+    // A teacher with sessions or hours is made inactive, never deleted.
+    extra: {
+      beforeDelete: [
+        keepWhenReferenced(
+          ['sessions', 'cohorts', 'availability-rules', 'availability-exceptions'].map(
+            (collection) => ({ collection, field: 'teacher' }),
+          ),
+          'errors.teacherInUse',
+        ),
+      ],
+    },
+  }),
   fields: [
     {
       type: 'row',

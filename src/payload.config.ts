@@ -10,6 +10,12 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { AuditLog } from './collections/AuditLog'
+import { AvailabilityExceptions, AvailabilityRules } from './collections/booking/Availability'
+import { Bookings } from './collections/booking/Bookings'
+import { CreditLedger, CreditLots, Orders } from './collections/booking/Orders'
+import { StudentLetters, Students } from './collections/booking/People'
+import { MessageLog, SessionNotes } from './collections/booking/Records'
+import { Cohorts, Sessions } from './collections/booking/Sessions'
 import { Courses } from './collections/Courses'
 import { Documents } from './collections/Documents'
 import { Faqs } from './collections/Faqs'
@@ -71,6 +77,13 @@ export default buildConfig({
   },
   // Order sets the sidebar: content, sales, people, then settings.
   collections: [
+    // Daily work first: bookings, then content, sales, people, settings.
+    Bookings,
+    Sessions,
+    AvailabilityRules,
+    AvailabilityExceptions,
+    Cohorts,
+    MessageLog,
     Courses,
     Subjects,
     Teachers,
@@ -82,7 +95,13 @@ export default buildConfig({
     Letters,
     Media,
     Documents,
+    Orders,
+    CreditLedger,
+    CreditLots,
     Packages,
+    Students,
+    StudentLetters,
+    SessionNotes,
     PrivateFiles,
     Users,
     Redirects,
