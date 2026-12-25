@@ -6,3 +6,9 @@
 [dir='rtl'] .rich-text-lexical [style*='-10000px'] {
   translate: 20000px 0;
 }
+
+// A hidden tooltip still takes room. The "add new" one beside a relationship at the right edge
+// made French pages 40px wider than the screen. Shown, it is a normal tooltip again.
+.relationship-add-new__tooltip:not(.tooltip--show) {
+  display: none;
+}

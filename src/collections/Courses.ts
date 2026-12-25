@@ -1,9 +1,4 @@
-import {
-  APIError,
-  type CollectionBeforeDeleteHook,
-  type CollectionConfig,
-  type CollectionSlug,
-} from 'payload'
+import type { CollectionConfig } from 'payload'
 
 import { isStaff, publicPublished } from '@/access'
 import { richTextField } from '@/blocks/richText'
@@ -11,33 +6,20 @@ import { integerField } from '@/fields/number'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
-import { t, tIn } from '@/i18n/admin'
+import { keepWhenReferenced } from '@/hooks/keepReferenced'
+import { t } from '@/i18n/admin'
 
 import { contentHooks, DRAFTS, previewUrl } from './content'
 import { AUDIENCES, FORMATS, LEVELS } from './options'
 
-/** Plan 08 collections that point at a course (bookings hang off sessions). */
-const REFERENCING = ['sessions', 'cohorts'] as const
-
-/**
- * A course with bookings is archived, never deleted: its sessions and groups point at it.
- * Those collections arrive in plan 08; until then nothing can reference a course.
- */
-const keepCoursesWithBookings: CollectionBeforeDeleteHook = async ({ id, req }) => {
-  for (const name of REFERENCING) {
-    const collection = name as CollectionSlug
-    if (!(collection in req.payload.collections)) continue
-    const { totalDocs } = await req.payload.count({
-      collection,
-      where: { course: { equals: id } },
-      overrideAccess: true,
-      req,
-    })
-    if (totalDocs > 0) {
-      throw new APIError(tIn(req.i18n?.language, 'errors.courseHasBookings'), 400, undefined, true)
-    }
-  }
-}
+/** A course with sessions or groups is archived, never deleted (bookings hang off sessions). */
+const keepCoursesWithBookings = keepWhenReferenced(
+  [
+    { collection: 'sessions', field: 'course' },
+    { collection: 'cohorts', field: 'course' },
+  ],
+  'errors.courseHasBookings',
+)
 
 export const Courses: CollectionConfig = {
   slug: 'courses',

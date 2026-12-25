@@ -177,7 +177,17 @@
       "previewBadLink": "Incomplete preview link. Open the preview again from the panel.",
       "previewForbidden": "Sign in to the panel with a team account to see the preview.",
       "previewNotFound": "This content no longer exists.",
-      "previewNoAddress": "No address in this language yet: fill in the address (slug), then save."
+      "previewNoAddress": "No address in this language yet: fill in the address (slug), then save.",
+      "duplicate": "This record already exists.",
+      "endBeforeStart": "The end must be after the start.",
+      "inUse": "Cannot delete: sessions, bookings or payments are linked to it.",
+      "teacherInUse": "This teacher has sessions or hours: make them inactive instead of deleting them.",
+      "invalidClockTime": "A 24-hour time, like 09:30.",
+      "invalidLocalDate": "A date as YYYY-MM-DD, like 2027-03-14.",
+      "ledgerAppendOnly": "A ledger line is never changed or deleted. Add a line the other way to correct it.",
+      "sessionTimes": "The end must be after the start, and the block cannot end before the session.",
+      "slotTaken": "This time was just booked. Please choose another one.",
+      "statusTransition": "This status change is not allowed."
     },
     "subjects": {
       "singular": "Subject",
@@ -308,7 +318,68 @@
       "layout": "Page sections",
       "from": "Old address",
       "to": "New address",
-      "redirectType": "Redirect type"
+      "redirectType": "Redirect type",
+      "account": "Account",
+      "amountCents": "Amount (cents)",
+      "attendance": "Attendance",
+      "birthYear": "Birth year",
+      "blockedUntil": "Blocked until",
+      "booking": "Booking",
+      "bookingSource": "Source",
+      "cancelReason": "Cancellation reason",
+      "cancelledAt": "Cancelled at",
+      "capacity": "Seats",
+      "channel": "Channel",
+      "cohort": "Group",
+      "confirmedBy": "Confirmed by",
+      "course": "Course",
+      "covered": "Covered",
+      "createdBy": "Added by",
+      "creditLot": "Credit lot",
+      "date": "Date",
+      "deltaMinutes": "Minutes (+ or −)",
+      "displayName": "Call name",
+      "dueAt": "Due at",
+      "endTime": "End",
+      "endsAt": "Ends at",
+      "exceptionType": "Type",
+      "expiresAt": "Expires at",
+      "holdExpiresAt": "Hold expires at",
+      "homework": "Homework",
+      "isChild": "Child",
+      "ledgerReason": "Reason",
+      "letter": "Letter",
+      "lot": "Lot",
+      "markedBy": "Marked by",
+      "masteredAt": "Mastered on",
+      "nextGoal": "Next goal",
+      "note": "Note",
+      "notes": "Internal notes",
+      "number": "Number",
+      "openedAt": "Opened at",
+      "openedBy": "Opened by",
+      "package": "Package",
+      "paidAt": "Paid at",
+      "privateNote": "Private note",
+      "proof": "Proof",
+      "proofReceivedAt": "Proof received at",
+      "provider": "Payment method",
+      "reason": "Reason",
+      "schedule": "Days and times",
+      "scheduleSlot": "Slot",
+      "session": "Session",
+      "startDate": "Start date",
+      "startTime": "Start",
+      "startsAt": "Starts at",
+      "status": "Status",
+      "student": "Student",
+      "teacher": "Teacher",
+      "teacherGenderPreference": "Teacher preference",
+      "template": "Template",
+      "validFrom": "Valid from",
+      "validTo": "Valid until",
+      "weekday": "Day",
+      "whatsapp": "WhatsApp number"
     },
     "descriptions": {
       "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
@@ -345,7 +416,22 @@
       "consentConfirmed": "Tick only if the person agreed in writing to publication. Without it, it cannot be published.",
       "source": "Where the written consent is. Visible to the team only.",
       "from": "The path only, starting with /. Example: /en/courses/quran/old-name",
-      "to": "Where to send the visitor, starting with /."
+      "to": "Where to send the visitor, starting with /.",
+      "blockedUntil": "End of the session plus the rest time. No other session of this teacher can start before it.",
+      "bookingWhatsapp": "The number at booking time, in international format (+33…). For a child, the parent’s.",
+      "capacity": "32 at most (the limit of a WhatsApp group call).",
+      "deltaMinutes": "Positive to add, negative to take. Never zero.",
+      "displayName": "The first name used in lessons. For a child, nothing more: no family name.",
+      "exceptionTimes": "Empty for a whole day off. Required for extra hours.",
+      "holdExpiresAt": "The time stays blocked while booking, then frees up at this time if not confirmed.",
+      "localDate": "As YYYY-MM-DD, in the teacher’s time zone.",
+      "number": "A readable number (MB-2027-000123), written in the WhatsApp message. Given automatically, never changed.",
+      "privateNote": "Seen by the team and the teacher only, never by the student or their parents.",
+      "proof": "Optional: the receipt usually comes by WhatsApp.",
+      "schedule": "The group’s days and times, in the teacher’s time zone.",
+      "studentAccount": "The account that books and pays: the adult student, or a child’s parent.",
+      "studentNotes": "Seen by the team only.",
+      "writtenByBooking": "Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right."
     },
     "seo": {
       "label": "Search engines",
@@ -498,7 +584,149 @@
       "redirectType": {
         "permanent": "Permanent (301)",
         "temporary": "Temporary (302)"
+      },
+      "weekday": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      },
+      "sessionKind": {
+        "individual": "One-to-one",
+        "pair": "Pair",
+        "group": "Group",
+        "trial": "Trial lesson"
+      },
+      "sessionStatus": {
+        "held": "Held",
+        "scheduled": "Scheduled",
+        "completed": "Completed",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "bookingStatus": {
+        "pending": "Awaiting confirmation",
+        "confirmed": "Confirmed",
+        "attended": "Attended",
+        "no_show": "No-show",
+        "cancelled": "Cancelled"
+      },
+      "orderStatus": {
+        "awaiting_payment": "Awaiting payment",
+        "under_review": "Payment under review",
+        "paid": "Paid",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "bookingSource": {
+        "web": "Website",
+        "whatsapp": "WhatsApp",
+        "admin": "Team"
+      },
+      "attendance": {
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent"
+      },
+      "provider": {
+        "manual": "Transfer checked by hand"
+      },
+      "lotStatus": {
+        "active": "Active",
+        "expired": "Expired",
+        "refunded": "Refunded"
+      },
+      "ledgerReason": {
+        "purchase": "Purchase",
+        "booking": "Booking",
+        "cancel_refund": "Cancelled in time",
+        "expiry": "Expiry",
+        "adjustment": "Adjustment",
+        "order_refund": "Order refunded"
+      },
+      "letterProgress": {
+        "learning": "Learning",
+        "mastered": "Mastered"
+      },
+      "exceptionType": {
+        "off": "Day off",
+        "extra": "Extra hours"
+      },
+      "cohortStatus": {
+        "planned": "Planned",
+        "open": "Open",
+        "full": "Full",
+        "finished": "Finished",
+        "cancelled": "Cancelled"
+      },
+      "genderPreference": {
+        "none": "No preference",
+        "male": "A male teacher",
+        "female": "A female teacher"
+      },
+      "channel": {
+        "whatsapp": "WhatsApp",
+        "email": "Email"
+      },
+      "messageStatus": {
+        "due": "Due",
+        "opened": "Opened in WhatsApp",
+        "sent": "Marked sent",
+        "failed": "Failed"
       }
+    },
+    "students": {
+      "singular": "Student",
+      "plural": "Students"
+    },
+    "studentLetters": {
+      "singular": "Student letter",
+      "plural": "Letter progress"
+    },
+    "availabilityRules": {
+      "singular": "Weekly hours",
+      "plural": "Weekly hours",
+      "description": "The hours the teacher can teach, in the time zone on their profile. A range past midnight takes two rows."
+    },
+    "availabilityExceptions": {
+      "singular": "Exception",
+      "plural": "Days off and extra hours"
+    },
+    "cohorts": {
+      "singular": "Group",
+      "plural": "Groups"
+    },
+    "sessions": {
+      "singular": "Session",
+      "plural": "Sessions"
+    },
+    "bookings": {
+      "singular": "Booking",
+      "plural": "Bookings"
+    },
+    "orders": {
+      "singular": "Order",
+      "plural": "Orders"
+    },
+    "creditLots": {
+      "singular": "Credit lot",
+      "plural": "Credit lots"
+    },
+    "creditLedger": {
+      "singular": "Ledger line",
+      "plural": "Credit ledger",
+      "description": "Every minute added or taken. A balance is the sum of the lines. A line is never changed or deleted: a mistake is fixed with a line the other way."
+    },
+    "sessionNotes": {
+      "singular": "Session note",
+      "plural": "Session notes"
+    },
+    "messageLog": {
+      "singular": "Message",
+      "plural": "Message log"
     }
   },
   "Locale": {

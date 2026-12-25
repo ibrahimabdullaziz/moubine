@@ -8,8 +8,8 @@ type SchemaHook = NonNullable<
  * Number fields are `numeric` columns in Payload's Postgres schema. Money in cents, minutes and
  * days are whole numbers, so these columns become `integer` and can never hold a fraction of a
  * cent. Fractions are refused before that by `integerField` (Postgres would silently round them).
- * Listed by column name; versions tables get the
- * `version_` prefix and are matched too. Plan 08 adds the booking and money columns.
+ * Listed by column name, in any table (array tables included); versions tables get the
+ * `version_` prefix and are matched too.
  */
 export const INTEGER_COLUMNS = [
   'price_cents',
@@ -18,6 +18,10 @@ export const INTEGER_COLUMNS = [
   'lesson_minutes',
   'duration_minutes',
   'order',
+  'amount_cents',
+  'delta_minutes',
+  'capacity',
+  'birth_year',
 ] as const
 
 export const integerColumns: SchemaHook = ({ adapter, schema }) => {

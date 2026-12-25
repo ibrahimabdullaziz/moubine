@@ -67,6 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    bookings: Booking;
+    sessions: Session;
+    'availability-rules': AvailabilityRule;
+    'availability-exceptions': AvailabilityException;
+    cohorts: Cohort;
+    'message-log': MessageLog;
     courses: Course;
     subjects: Subject;
     teachers: Teacher;
@@ -78,7 +84,13 @@ export interface Config {
     letters: Letter;
     media: Media;
     documents: Document;
+    orders: Order;
+    'credit-ledger': CreditLedger;
+    'credit-lots': CreditLot;
     packages: Package;
+    students: Student;
+    'student-letters': StudentLetter;
+    'session-notes': SessionNote;
     'private-files': PrivateFile;
     users: User;
     redirects: Redirect;
@@ -90,6 +102,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
+    sessions: SessionsSelect<false> | SessionsSelect<true>;
+    'availability-rules': AvailabilityRulesSelect<false> | AvailabilityRulesSelect<true>;
+    'availability-exceptions': AvailabilityExceptionsSelect<false> | AvailabilityExceptionsSelect<true>;
+    cohorts: CohortsSelect<false> | CohortsSelect<true>;
+    'message-log': MessageLogSelect<false> | MessageLogSelect<true>;
     courses: CoursesSelect<false> | CoursesSelect<true>;
     subjects: SubjectsSelect<false> | SubjectsSelect<true>;
     teachers: TeachersSelect<false> | TeachersSelect<true>;
@@ -101,7 +119,13 @@ export interface Config {
     letters: LettersSelect<false> | LettersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    'credit-ledger': CreditLedgerSelect<false> | CreditLedgerSelect<true>;
+    'credit-lots': CreditLotsSelect<false> | CreditLotsSelect<true>;
     packages: PackagesSelect<false> | PackagesSelect<true>;
+    students: StudentsSelect<false> | StudentsSelect<true>;
+    'student-letters': StudentLettersSelect<false> | StudentLettersSelect<true>;
+    'session-notes': SessionNotesSelect<false> | SessionNotesSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -150,6 +174,286 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings".
+ */
+export interface Booking {
+  id: string;
+  /**
+   * A readable number (MB-2027-000123), written in the WhatsApp message. Given automatically, never changed.
+   */
+  number?: string | null;
+  session: string | Session;
+  student: string | Student;
+  status: 'pending' | 'confirmed' | 'attended' | 'no_show' | 'cancelled';
+  source: 'web' | 'whatsapp' | 'admin';
+  attendance?: ('present' | 'late' | 'absent') | null;
+  /**
+   * The number at booking time, in international format (+33…). For a child, the parent’s.
+   */
+  whatsapp: string;
+  creditLot?: (string | null) | CreditLot;
+  cancelledAt?: string | null;
+  cancelReason?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sessions".
+ */
+export interface Session {
+  id: string;
+  teacher: string | Teacher;
+  kind: 'individual' | 'pair' | 'group' | 'trial';
+  status: 'held' | 'scheduled' | 'completed' | 'expired' | 'cancelled';
+  course?: (string | null) | Course;
+  cohort?: (string | null) | Cohort;
+  startsAt: string;
+  endsAt: string;
+  /**
+   * End of the session plus the rest time. No other session of this teacher can start before it.
+   */
+  blockedUntil: string;
+  /**
+   * The time stays blocked while booking, then frees up at this time if not confirmed.
+   */
+  holdExpiresAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers".
+ */
+export interface Teacher {
+  id: string;
+  name: string;
+  /**
+   * Some families prefer a male or female teacher.
+   */
+  gender: 'male' | 'female';
+  /**
+   * One line under the name, such as the speciality.
+   */
+  headline: string;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Only real, verifiable qualifications and ijazas.
+   */
+  credentials?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  languages?: ('fr' | 'ar' | 'en')[] | null;
+  subjects?: (string | Subject)[] | null;
+  photo?: (string | null) | Media;
+  /**
+   * Example: Europe/Paris. Availability is entered in this time zone.
+   */
+  timezone: string;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * An inactive teacher no longer shows on the site or takes bookings.
+   */
+  active?: boolean | null;
+  /**
+   * The account with the “Teacher” role that signs in to the teacher area. Never shown on the site.
+   */
+  user?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subjects".
+ */
+export interface Subject {
+  id: string;
+  name: string;
+  description?: string | null;
+  icon?: ('book' | 'chat' | 'person' | 'globe') | null;
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  /**
+   * The end of the page address, in Latin letters. Leave empty to make it from the title.
+   */
+  slug?: string | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * Smaller numbers come first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  /**
+   * One sentence describing the image. It is read to visually impaired people and by Google.
+   */
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    sm?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    md?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    lg?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: string;
+  name: string;
+  /**
+   * Only the owner can change a role. An account created on the website is always “Student or parent”.
+   */
+  role: 'owner' | 'staff' | 'teacher' | 'customer';
+  /**
+   * A suspended account can no longer log in.
+   */
+  status: 'active' | 'suspended';
+  /**
+   * In international format, with the country code: +33612345678.
+   */
+  whatsapp?: string | null;
+  preferredLanguage: 'fr' | 'ar' | 'en';
+  /**
+   * Example: Europe/Paris. Times are shown in this time zone.
+   */
+  timezone: string;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  _verified?: boolean | null;
+  _verificationToken?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -251,101 +555,6 @@ export interface Course {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "subjects".
- */
-export interface Subject {
-  id: string;
-  name: string;
-  description?: string | null;
-  icon?: ('book' | 'chat' | 'person' | 'globe') | null;
-  /**
-   * Optional. When empty, Google gets the page’s title, summary and image.
-   */
-  seo?: {
-    /**
-     * At most 70 characters. The institute’s name is added automatically.
-     */
-    title?: string | null;
-    /**
-     * At most 170 characters.
-     */
-    description?: string | null;
-    /**
-     * Shown when the link is shared on WhatsApp or Facebook.
-     */
-    ogImage?: (string | null) | Media;
-    /**
-     * The page stays on the site but does not show in search results.
-     */
-    noindex?: boolean | null;
-  };
-  /**
-   * The end of the page address, in Latin letters. Leave empty to make it from the title.
-   */
-  slug?: string | null;
-  /**
-   * The page only appears in these languages. Tick a language once its translation is ready.
-   */
-  publishedLocales: ('fr' | 'ar' | 'en')[];
-  /**
-   * Smaller numbers come first.
-   */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  /**
-   * One sentence describing the image. It is read to visually impaired people and by Google.
-   */
-  alt: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    sm?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    md?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    lg?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "resources".
  */
 export interface Resource {
@@ -443,135 +652,248 @@ export interface Faq {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "teachers".
+ * via the `definition` "cohorts".
  */
-export interface Teacher {
+export interface Cohort {
   id: string;
-  name: string;
+  title: string;
+  course: string | Course;
+  teacher: string | Teacher;
   /**
-   * Some families prefer a male or female teacher.
+   * 32 at most (the limit of a WhatsApp group call).
    */
-  gender: 'male' | 'female';
+  capacity: number;
   /**
-   * One line under the name, such as the speciality.
+   * As YYYY-MM-DD, in the teacher’s time zone.
    */
-  headline: string;
-  bio?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  startDate: string;
+  status: 'planned' | 'open' | 'full' | 'finished' | 'cancelled';
   /**
-   * Only real, verifiable qualifications and ijazas.
+   * The group’s days and times, in the teacher’s time zone.
    */
-  credentials?:
+  schedule?:
     | {
-        text: string;
+        weekday: 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+        startTime: string;
+        minutes: number;
         id?: string | null;
       }[]
     | null;
-  languages?: ('fr' | 'ar' | 'en')[] | null;
-  subjects?: (string | Subject)[] | null;
-  photo?: (string | null) | Media;
-  /**
-   * Example: Europe/Paris. Availability is entered in this time zone.
-   */
-  timezone: string;
-  /**
-   * Optional. When empty, Google gets the page’s title, summary and image.
-   */
-  seo?: {
-    /**
-     * At most 70 characters. The institute’s name is added automatically.
-     */
-    title?: string | null;
-    /**
-     * At most 170 characters.
-     */
-    description?: string | null;
-    /**
-     * Shown when the link is shared on WhatsApp or Facebook.
-     */
-    ogImage?: (string | null) | Media;
-    /**
-     * The page stays on the site but does not show in search results.
-     */
-    noindex?: boolean | null;
-  };
-  /**
-   * The end of the page address, in Latin letters. Leave empty to make it from the title.
-   */
-  slug?: string | null;
-  /**
-   * The page only appears in these languages. Tick a language once its translation is ready.
-   */
-  publishedLocales: ('fr' | 'ar' | 'en')[];
-  /**
-   * An inactive teacher no longer shows on the site or takes bookings.
-   */
-  active?: boolean | null;
-  /**
-   * The account with the “Teacher” role that signs in to the teacher area. Never shown on the site.
-   */
-  user?: (string | null) | User;
   updatedAt: string;
   createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "students".
  */
-export interface User {
+export interface Student {
+  id: string;
+  /**
+   * The account that books and pays: the adult student, or a child’s parent.
+   */
+  account: string | User;
+  /**
+   * The first name used in lessons. For a child, nothing more: no family name.
+   */
+  displayName: string;
+  isChild?: boolean | null;
+  birthYear?: number | null;
+  level?: ('beginner' | 'intermediate' | 'advanced') | null;
+  teacherGenderPreference?: ('none' | 'male' | 'female') | null;
+  /**
+   * Seen by the team only.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "credit-lots".
+ */
+export interface CreditLot {
+  id: string;
+  student: string | Student;
+  order?: (string | null) | Order;
+  minutes: number;
+  expiresAt: string;
+  status: 'active' | 'expired' | 'refunded';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: string;
+  /**
+   * A readable number (MB-2027-000123), written in the WhatsApp message. Given automatically, never changed.
+   */
+  number?: string | null;
+  account: string | User;
+  student?: (string | null) | Student;
+  package?: (string | null) | Package;
+  /**
+   * In cents, no decimal point: €120.00 is written 12000.
+   */
+  amountCents: number;
+  currency: 'EUR';
+  status: 'awaiting_payment' | 'under_review' | 'paid' | 'cancelled' | 'refunded';
+  provider: 'manual';
+  proofReceivedAt?: string | null;
+  /**
+   * Optional: the receipt usually comes by WhatsApp.
+   */
+  proof?: (string | null) | PrivateFile;
+  paidAt?: string | null;
+  confirmedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages".
+ */
+export interface Package {
   id: string;
   name: string;
   /**
-   * Only the owner can change a role. An account created on the website is always “Student or parent”.
+   * Example: 8 lessons of 60 minutes = 480.
    */
-  role: 'owner' | 'staff' | 'teacher' | 'customer';
+  minutes: number;
   /**
-   * A suspended account can no longer log in.
+   * Used to show the number of lessons and the price per lesson.
    */
-  status: 'active' | 'suspended';
+  lessonMinutes: number;
   /**
-   * In international format, with the country code: +33612345678.
+   * Days to use the package after payment.
    */
-  whatsapp?: string | null;
-  preferredLanguage: 'fr' | 'ar' | 'en';
+  validityDays: number;
   /**
-   * Example: Europe/Paris. Times are shown in this time zone.
+   * In cents, no decimal point: €120.00 is written 12000.
    */
-  timezone: string;
+  priceCents: number;
+  currency: 'EUR';
+  kind: 'individual' | 'pair' | 'group';
+  /**
+   * Leave empty if the package covers every subject.
+   */
+  subjects?: (string | Subject)[] | null;
+  /**
+   * The page only appears in these languages. Tick a language once its translation is ready.
+   */
+  publishedLocales: ('fr' | 'ar' | 'en')[];
+  /**
+   * One highlighted package on the pricing page.
+   */
+  highlighted?: boolean | null;
+  /**
+   * An inactive package can no longer be bought. Past purchases stay the same.
+   */
+  active?: boolean | null;
+  /**
+   * Smaller numbers come first.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  _verified?: boolean | null;
-  _verificationToken?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
+}
+/**
+ * Never visible to the public. Every download goes through a temporary link.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files".
+ */
+export interface PrivateFile {
+  id: string;
+  kind: 'receipt' | 'paidFile';
+  /**
+   * Only this student and the staff can open the file.
+   */
+  owner?: (string | null) | User;
+  note?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * The hours the teacher can teach, in the time zone on their profile. A range past midnight takes two rows.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "availability-rules".
+ */
+export interface AvailabilityRule {
+  id: string;
+  teacher: string | Teacher;
+  weekday: 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+  startTime: string;
+  endTime: string;
+  /**
+   * As YYYY-MM-DD, in the teacher’s time zone.
+   */
+  validFrom?: string | null;
+  /**
+   * As YYYY-MM-DD, in the teacher’s time zone.
+   */
+  validTo?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "availability-exceptions".
+ */
+export interface AvailabilityException {
+  id: string;
+  teacher: string | Teacher;
+  /**
+   * As YYYY-MM-DD, in the teacher’s time zone.
+   */
+  date: string;
+  type: 'off' | 'extra';
+  /**
+   * Empty for a whole day off. Required for extra hours.
+   */
+  startTime?: string | null;
+  endTime?: string | null;
+  reason?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Filled by the site’s bookings and payments. Read-only here, so minutes and times stay right.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "message-log".
+ */
+export interface MessageLog {
+  id: string;
+  booking?: (string | null) | Booking;
+  order?: (string | null) | Order;
+  student?: (string | null) | Student;
+  template: string;
+  channel: 'whatsapp' | 'email';
+  status: 'due' | 'opened' | 'sent' | 'failed';
+  dueAt?: string | null;
+  openedAt?: string | null;
+  openedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -822,80 +1144,57 @@ export interface Letter {
   createdAt: string;
 }
 /**
+ * Every minute added or taken. A balance is the sum of the lines. A line is never changed or deleted: a mistake is fixed with a line the other way.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "packages".
+ * via the `definition` "credit-ledger".
  */
-export interface Package {
+export interface CreditLedger {
   id: string;
-  name: string;
+  student: string | Student;
+  lot?: (string | null) | CreditLot;
+  booking?: (string | null) | Booking;
   /**
-   * Example: 8 lessons of 60 minutes = 480.
+   * Positive to add, negative to take. Never zero.
    */
-  minutes: number;
-  /**
-   * Used to show the number of lessons and the price per lesson.
-   */
-  lessonMinutes: number;
-  /**
-   * Days to use the package after payment.
-   */
-  validityDays: number;
-  /**
-   * In cents, no decimal point: €120.00 is written 12000.
-   */
-  priceCents: number;
-  currency: 'EUR';
-  kind: 'individual' | 'pair' | 'group';
-  /**
-   * Leave empty if the package covers every subject.
-   */
-  subjects?: (string | Subject)[] | null;
-  /**
-   * The page only appears in these languages. Tick a language once its translation is ready.
-   */
-  publishedLocales: ('fr' | 'ar' | 'en')[];
-  /**
-   * One highlighted package on the pricing page.
-   */
-  highlighted?: boolean | null;
-  /**
-   * An inactive package can no longer be bought. Past purchases stay the same.
-   */
-  active?: boolean | null;
-  /**
-   * Smaller numbers come first.
-   */
-  order?: number | null;
+  deltaMinutes: number;
+  reason: 'purchase' | 'booking' | 'cancel_refund' | 'expiry' | 'adjustment' | 'order_refund';
+  createdBy?: (string | null) | User;
+  note?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Never visible to the public. Every download goes through a temporary link.
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "private-files".
+ * via the `definition` "student-letters".
  */
-export interface PrivateFile {
+export interface StudentLetter {
   id: string;
-  kind: 'receipt' | 'paidFile';
-  /**
-   * Only this student and the staff can open the file.
-   */
-  owner?: (string | null) | User;
-  note?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
+  student: string | Student;
+  letter: string | Letter;
+  status: 'learning' | 'mastered';
+  masteredAt?: string | null;
+  markedBy?: (string | null) | User;
   updatedAt: string;
   createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "session-notes".
+ */
+export interface SessionNote {
+  id: string;
+  session: string | Session;
+  student: string | Student;
+  covered?: string | null;
+  homework?: string | null;
+  nextGoal?: string | null;
+  /**
+   * Seen by the team and the teacher only, never by the student or their parents.
+   */
+  privateNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * When a published page’s address changes, the old one leads to the new one. Created automatically, editable by hand.
@@ -967,6 +1266,30 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
+        relationTo: 'bookings';
+        value: string | Booking;
+      } | null)
+    | ({
+        relationTo: 'sessions';
+        value: string | Session;
+      } | null)
+    | ({
+        relationTo: 'availability-rules';
+        value: string | AvailabilityRule;
+      } | null)
+    | ({
+        relationTo: 'availability-exceptions';
+        value: string | AvailabilityException;
+      } | null)
+    | ({
+        relationTo: 'cohorts';
+        value: string | Cohort;
+      } | null)
+    | ({
+        relationTo: 'message-log';
+        value: string | MessageLog;
+      } | null)
+    | ({
         relationTo: 'courses';
         value: string | Course;
       } | null)
@@ -1011,8 +1334,32 @@ export interface PayloadLockedDocument {
         value: string | Document;
       } | null)
     | ({
+        relationTo: 'orders';
+        value: string | Order;
+      } | null)
+    | ({
+        relationTo: 'credit-ledger';
+        value: string | CreditLedger;
+      } | null)
+    | ({
+        relationTo: 'credit-lots';
+        value: string | CreditLot;
+      } | null)
+    | ({
         relationTo: 'packages';
         value: string | Package;
+      } | null)
+    | ({
+        relationTo: 'students';
+        value: string | Student;
+      } | null)
+    | ({
+        relationTo: 'student-letters';
+        value: string | StudentLetter;
+      } | null)
+    | ({
+        relationTo: 'session-notes';
+        value: string | SessionNote;
       } | null)
     | ({
         relationTo: 'private-files';
@@ -1071,6 +1418,108 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings_select".
+ */
+export interface BookingsSelect<T extends boolean = true> {
+  number?: T;
+  session?: T;
+  student?: T;
+  status?: T;
+  source?: T;
+  attendance?: T;
+  whatsapp?: T;
+  creditLot?: T;
+  cancelledAt?: T;
+  cancelReason?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sessions_select".
+ */
+export interface SessionsSelect<T extends boolean = true> {
+  teacher?: T;
+  kind?: T;
+  status?: T;
+  course?: T;
+  cohort?: T;
+  startsAt?: T;
+  endsAt?: T;
+  blockedUntil?: T;
+  holdExpiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "availability-rules_select".
+ */
+export interface AvailabilityRulesSelect<T extends boolean = true> {
+  teacher?: T;
+  weekday?: T;
+  startTime?: T;
+  endTime?: T;
+  validFrom?: T;
+  validTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "availability-exceptions_select".
+ */
+export interface AvailabilityExceptionsSelect<T extends boolean = true> {
+  teacher?: T;
+  date?: T;
+  type?: T;
+  startTime?: T;
+  endTime?: T;
+  reason?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cohorts_select".
+ */
+export interface CohortsSelect<T extends boolean = true> {
+  title?: T;
+  course?: T;
+  teacher?: T;
+  capacity?: T;
+  startDate?: T;
+  status?: T;
+  schedule?:
+    | T
+    | {
+        weekday?: T;
+        startTime?: T;
+        minutes?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "message-log_select".
+ */
+export interface MessageLogSelect<T extends boolean = true> {
+  booking?: T;
+  order?: T;
+  student?: T;
+  template?: T;
+  channel?: T;
+  status?: T;
+  dueAt?: T;
+  openedAt?: T;
+  openedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1418,6 +1867,54 @@ export interface DocumentsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  number?: T;
+  account?: T;
+  student?: T;
+  package?: T;
+  amountCents?: T;
+  currency?: T;
+  status?: T;
+  provider?: T;
+  proofReceivedAt?: T;
+  proof?: T;
+  paidAt?: T;
+  confirmedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "credit-ledger_select".
+ */
+export interface CreditLedgerSelect<T extends boolean = true> {
+  student?: T;
+  lot?: T;
+  booking?: T;
+  deltaMinutes?: T;
+  reason?: T;
+  createdBy?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "credit-lots_select".
+ */
+export interface CreditLotsSelect<T extends boolean = true> {
+  student?: T;
+  order?: T;
+  minutes?: T;
+  expiresAt?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "packages_select".
  */
 export interface PackagesSelect<T extends boolean = true> {
@@ -1433,6 +1930,48 @@ export interface PackagesSelect<T extends boolean = true> {
   highlighted?: T;
   active?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "students_select".
+ */
+export interface StudentsSelect<T extends boolean = true> {
+  account?: T;
+  displayName?: T;
+  isChild?: T;
+  birthYear?: T;
+  level?: T;
+  teacherGenderPreference?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-letters_select".
+ */
+export interface StudentLettersSelect<T extends boolean = true> {
+  student?: T;
+  letter?: T;
+  status?: T;
+  masteredAt?: T;
+  markedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "session-notes_select".
+ */
+export interface SessionNotesSelect<T extends boolean = true> {
+  session?: T;
+  student?: T;
+  covered?: T;
+  homework?: T;
+  nextGoal?: T;
+  privateNote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
