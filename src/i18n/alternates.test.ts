@@ -5,6 +5,7 @@ import {
   availableLocales,
   hreflangLinks,
   localizedPath,
+  publicPathFromSegments,
   parentPathname,
   switcherLinks,
 } from './alternates'
@@ -12,7 +13,7 @@ import {
 const SITE = 'https://moubine.example'
 
 const quran = {
-  pathname: '/courses/[slug]' as const,
+  pathname: '/courses/[subject]' as const,
   slugs: { fr: 'coran', ar: 'quran', en: 'quran' },
   publishedLocales: ['fr', 'ar', 'en'],
 }
@@ -35,18 +36,28 @@ describe('localizedPath', () => {
   })
 
   it('fills the slug of each language', () => {
-    expect(localizedPath('/courses/[slug]', 'fr', 'coran')).toBe('/cours/coran')
-    expect(localizedPath('/courses/[slug]', 'ar', 'quran')).toBe('/ar/courses/quran')
+    expect(localizedPath('/courses/[subject]', 'fr', 'coran')).toBe('/cours/coran')
+    expect(localizedPath('/courses/[subject]', 'ar', 'quran')).toBe('/ar/courses/quran')
+  })
+
+  it('fills several segments by name', () => {
+    const slugs = { subject: 'coran', slug: 'tajwid-debutants' }
+    expect(localizedPath('/courses/[subject]/[slug]', 'fr', slugs)).toBe(
+      '/cours/coran/tajwid-debutants',
+    )
+    expect(() => localizedPath('/courses/[subject]/[slug]', 'fr', { subject: 'coran' })).toThrow(
+      /\[slug\]/,
+    )
   })
 
   it('refuses a dynamic path without a slug', () => {
-    expect(() => localizedPath('/courses/[slug]', 'fr')).toThrow(/needs a slug/)
+    expect(() => localizedPath('/courses/[subject]', 'fr')).toThrow(/needs a slug for \[subject\]/)
   })
 })
 
 describe('parentPathname', () => {
   it('goes up to the closest static page', () => {
-    expect(parentPathname('/courses/[slug]')).toBe('/courses')
+    expect(parentPathname('/courses/[subject]')).toBe('/courses')
     expect(parentPathname('/blog/[slug]')).toBe('/blog')
     expect(parentPathname('/pricing')).toBe('/')
     expect(parentPathname('/')).toBe('/')
@@ -115,5 +126,26 @@ describe('edge cases', () => {
 
   it('gives static pages every language', () => {
     expect(switcherLinks({ pathname: '/' })).toEqual({ fr: '/', ar: '/ar', en: '/en' })
+  })
+})
+
+describe('publicPathFromSegments', () => {
+  it('turns internal segments back into the address the visitor typed', () => {
+    expect(publicPathFromSegments('fr', ['courses', 'coran', 'tajwid'])).toBe('/cours/coran/tajwid')
+    expect(publicPathFromSegments('ar', ['courses', 'quran', 'tajwid'])).toBe(
+      '/ar/courses/quran/tajwid',
+    )
+    expect(publicPathFromSegments('fr', ['teachers', 'amina'])).toBe('/enseignants/amina')
+    expect(publicPathFromSegments('fr', ['pricing'])).toBe('/tarifs')
+  })
+
+  it('reads one unknown segment as a page slug', () => {
+    expect(publicPathFromSegments('fr', ['mentions-legales'])).toBe('/mentions-legales')
+    expect(publicPathFromSegments('en', ['legal'])).toBe('/en/legal')
+  })
+
+  it('keeps a path matching no route as typed', () => {
+    expect(publicPathFromSegments('fr', ['a', 'b', 'c', 'd'])).toBe('/a/b/c/d')
+    expect(publicPathFromSegments('ar', ['a', 'b', 'c', 'd'])).toBe('/ar/a/b/c/d')
   })
 })

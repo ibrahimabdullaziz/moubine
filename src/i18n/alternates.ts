@@ -14,20 +14,60 @@ export type LocalizedPage = {
 }
 
 const DYNAMIC_SEGMENT = /\[[^\]]+\]/
+const DYNAMIC_SEGMENTS = /\[([^\]]+)\]/g
 
-/** The public path of an internal pathname in one language: `/courses/[slug]` + ar + quran → `/ar/courses/quran`. */
-export function localizedPath(pathname: AppPathname, locale: Locale, slug?: string): string {
+/**
+ * The public path of an internal pathname in one language: `/courses/[subject]` + ar + quran →
+ * `/ar/courses/quran`. A pathname with several segments takes them by name:
+ * `localizedPath('/courses/[subject]/[slug]', 'fr', { subject: 'coran', slug: 'tajwid' })`.
+ */
+export function localizedPath(
+  pathname: AppPathname,
+  locale: Locale,
+  slug?: string | Record<string, string>,
+): string {
   const entry = routing.pathnames[pathname]
   const template = typeof entry === 'string' ? entry : entry[locale]
-  if (DYNAMIC_SEGMENT.test(template) && !slug) {
-    throw new Error(`localizedPath: "${pathname}" needs a slug`)
-  }
-  const path = slug ? template.replace(DYNAMIC_SEGMENT, encodeURIComponent(slug)) : template
+  const path = template.replace(DYNAMIC_SEGMENTS, (_, name: string) => {
+    const value = typeof slug === 'string' ? slug : slug?.[name]
+    if (!value) throw new Error(`localizedPath: "${pathname}" needs a slug for [${name}]`)
+    return encodeURIComponent(value)
+  })
   if (locale === DEFAULT_LOCALE) return path
   return path === '/' ? `/${locale}` : `/${locale}${path}`
 }
 
-/** The closest static page above a pathname: `/courses/[slug]` → `/courses`, `/pricing` → `/`. */
+/**
+ * The public path a visitor typed, from the internal segments a catch-all page receives after
+ * the proxy's rewrite: fr + ['courses', 'coran', 'tajwid'] → `/cours/coran/tajwid`. Segments
+ * matching no route keep their own spelling.
+ */
+export function publicPathFromSegments(locale: Locale, segments: readonly string[]): string {
+  for (const pathname of PATHNAMES_BY_SPECIFICITY) {
+    const parts = pathname.split('/').filter(Boolean)
+    if (parts.length !== segments.length || parts.length === 0) continue
+    const params: Record<string, string> = {}
+    const matches = parts.every((part, index) => {
+      const name = /^\[([^\]]+)\]$/.exec(part)?.[1]
+      if (name) params[name] = segments[index]!
+      return Boolean(name) || part === segments[index]
+    })
+    if (matches) return localizedPath(pathname, locale, params)
+  }
+  const path = '/' + segments.map(encodeURIComponent).join('/')
+  return locale === DEFAULT_LOCALE ? path : `/${locale}${path}`
+}
+
+/** Pathnames with more fixed segments first, so `/courses` wins over the root `/[slug]`. */
+const PATHNAMES_BY_SPECIFICITY = [...(Object.keys(routing.pathnames) as AppPathname[])].sort(
+  (a, b) => staticParts(b) - staticParts(a),
+)
+
+function staticParts(pathname: string): number {
+  return pathname.split('/').filter((part) => part && !DYNAMIC_SEGMENT.test(part)).length
+}
+
+/** The closest static page above a pathname:`/courses/[slug]` → `/courses`, `/pricing` → `/`. */
 export function parentPathname(pathname: AppPathname): AppPathname {
   let path: string = pathname
   while (path !== '/') {

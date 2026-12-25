@@ -17,6 +17,9 @@ type Paths<T, Prefix extends string = ''> = {
 
 export type AdminKey = Paths<typeof fr.Admin>
 
+/** Field names with a shared label under `Admin.fields`. */
+export type SharedFieldName = keyof typeof fr.Admin.fields
+
 function lookup(language: AdminLanguage, key: AdminKey): string {
   let node: unknown = catalogs[language]
   for (const part of key.split('.')) node = (node as Record<string, unknown>)[part]

@@ -164,7 +164,341 @@
       "invalidTimeZone": "Unknown time zone. Example: Europe/Paris.",
       "invalidUrl": "Full address expected, starting with https://",
       "accountSuspended": "This account is suspended. Please contact the institute.",
-      "lastOwner": "There must always be at least one owner."
+      "lastOwner": "There must always be at least one owner.",
+      "invalidSlug": "Lowercase Latin letters, digits and hyphens only, for example coran-enfants.",
+      "emptyInPublishedLocale": "A language cannot be published with empty fields. Fill in:",
+      "consentRequired": "A testimonial can only be published with the person’s written consent.",
+      "courseHasBookings": "This course has bookings: archive it instead of deleting it.",
+      "invalidPath": "A path starting with /, without the domain, spaces or a trailing /.",
+      "redirectLoop": "The old and new addresses are the same.",
+      "notInteger": "A whole number, without decimals.",
+      "outOfRange": "This number is outside the allowed range.",
+      "required": "This field is required.",
+      "previewBadLink": "Incomplete preview link. Open the preview again from the panel.",
+      "previewForbidden": "Sign in to the panel with a team account to see the preview.",
+      "previewNotFound": "This content no longer exists.",
+      "previewNoAddress": "No address in this language yet: fill in the address (slug), then save."
+    },
+    "subjects": {
+      "singular": "Subject",
+      "plural": "Subjects"
+    },
+    "courses": {
+      "singular": "Course",
+      "plural": "Courses",
+      "tabs": {
+        "content": "Course content"
+      }
+    },
+    "teachers": {
+      "singular": "Teacher",
+      "plural": "Teachers"
+    },
+    "packages": {
+      "singular": "Package",
+      "plural": "Packages"
+    },
+    "posts": {
+      "singular": "Article",
+      "plural": "Articles",
+      "tabs": {
+        "content": "Article"
+      }
+    },
+    "resources": {
+      "singular": "Resource",
+      "plural": "Free resources"
+    },
+    "documents": {
+      "singular": "Document",
+      "plural": "Documents",
+      "description": "Public files to download (PDFs, cards). Paid files go in “Private files”."
+    },
+    "letters": {
+      "singular": "Letter",
+      "plural": "Alphabet letters",
+      "description": "The 28 letters, in order. You can correct names and articulation after the teacher’s review, but not add or remove a letter."
+    },
+    "faqs": {
+      "singular": "Question",
+      "plural": "FAQs"
+    },
+    "testimonials": {
+      "singular": "Testimonial",
+      "plural": "Testimonials"
+    },
+    "pages": {
+      "singular": "Page",
+      "plural": "Pages",
+      "tabs": {
+        "content": "Content"
+      }
+    },
+    "redirects": {
+      "singular": "Redirect",
+      "plural": "Redirects",
+      "description": "When a published page’s address changes, the old one leads to the new one. Created automatically, editable by hand."
+    },
+    "fields": {
+      "title": "Title",
+      "slug": "Address (slug)",
+      "name": "Name",
+      "description": "Description",
+      "icon": "Icon",
+      "order": "Order",
+      "subject": "Subject",
+      "subjects": "Subjects",
+      "audience": "Audience",
+      "level": "Level",
+      "format": "Format",
+      "durationMinutes": "Lesson length (minutes)",
+      "summary": "Summary",
+      "body": "Text",
+      "outcomes": "What the student will be able to do",
+      "outcome": "Outcome",
+      "syllabus": "Syllabus",
+      "stage": "Stage",
+      "prerequisites": "Prerequisites",
+      "materials": "Materials",
+      "faqs": "FAQs",
+      "cover": "Cover image",
+      "text": "Text",
+      "archived": "Archived",
+      "user": "Login account",
+      "headline": "Headline",
+      "bio": "Biography",
+      "credentials": "Qualifications and ijazas",
+      "credential": "Qualification",
+      "gender": "Gender",
+      "languages": "Languages spoken",
+      "photo": "Photo",
+      "timezone": "Time zone",
+      "active": "Active",
+      "minutes": "Total minutes",
+      "lessonMinutes": "Lesson length (minutes)",
+      "validityDays": "Valid for (days)",
+      "priceCents": "Price in cents",
+      "currency": "Currency",
+      "kind": "Type",
+      "highlighted": "Highlighted",
+      "excerpt": "Short answer",
+      "category": "Category",
+      "author": "Author",
+      "reviewer": "Reviewed by",
+      "relatedCourses": "Related courses",
+      "publishedAt": "Publication date",
+      "contentUpdatedAt": "Update date",
+      "type": "Type",
+      "file": "File",
+      "access": "Access",
+      "glyph": "Letter",
+      "articulation": "Articulation",
+      "forms": "Forms in a word",
+      "isolated": "Isolated",
+      "initial": "Initial",
+      "medial": "Medial",
+      "final": "Final",
+      "question": "Question",
+      "answer": "Answer",
+      "topic": "Topic",
+      "quote": "Testimonial",
+      "relation": "Written by",
+      "consentConfirmed": "Consent to publish received",
+      "source": "Received through",
+      "layout": "Page sections",
+      "from": "Old address",
+      "to": "New address",
+      "redirectType": "Redirect type"
+    },
+    "descriptions": {
+      "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
+      "order": "Smaller numbers come first.",
+      "durationMinutes": "Leave empty to use the length from the settings.",
+      "summary": "Two sentences: who it is for, which level, what one learns. Shown in the course list and in Google.",
+      "outcomes": "Three to five concrete results.",
+      "materials": "Resources used during the course.",
+      "archived": "An archived course leaves the site but keeps its history. A course with bookings cannot be deleted, only archived.",
+      "gender": "Some families prefer a male or female teacher.",
+      "headline": "One line under the name, such as the speciality.",
+      "credentials": "Only real, verifiable qualifications and ijazas.",
+      "timezone": "Example: Europe/Paris. Availability is entered in this time zone.",
+      "teacherActive": "An inactive teacher no longer shows on the site or takes bookings.",
+      "teacherUser": "The account with the “Teacher” role that signs in to the teacher area. Never shown on the site.",
+      "minutes": "Example: 8 lessons of 60 minutes = 480.",
+      "lessonMinutes": "Used to show the number of lessons and the price per lesson.",
+      "validityDays": "Days to use the package after payment.",
+      "priceCents": "In cents, no decimal point: €120.00 is written 12000.",
+      "packageSubjects": "Leave empty if the package covers every subject.",
+      "highlighted": "One highlighted package on the pricing page.",
+      "packageActive": "An inactive package can no longer be bought. Past purchases stay the same.",
+      "excerpt": "The direct answer to the article’s question in two or three sentences. Shown at the top.",
+      "relatedCourses": "At least one course.",
+      "reviewer": "The teacher who checked the content.",
+      "contentUpdatedAt": "Change it only when the content really changes, not for a typo.",
+      "resourceAccess": "For now, only “Public” is offered on the site.",
+      "file": "The file to download, from “Documents”.",
+      "articulation": "Where and how the letter is pronounced. To be checked by the teacher.",
+      "forms": "The letter at the start, middle and end of a word.",
+      "answer": "Start with the direct answer in one or two sentences, then the details.",
+      "testimonialName": "First name and initial, as the person agreed. Example: Sarah B.",
+      "quote": "The person’s exact words, unchanged.",
+      "consentConfirmed": "Tick only if the person agreed in writing to publication. Without it, it cannot be published.",
+      "source": "Where the written consent is. Visible to the team only.",
+      "from": "The path only, starting with /. Example: /en/courses/quran/old-name",
+      "to": "Where to send the visitor, starting with /."
+    },
+    "seo": {
+      "label": "Search engines",
+      "description": "Optional. When empty, Google gets the page’s title, summary and image.",
+      "title": "Title for Google",
+      "titleDescription": "At most 70 characters. The institute’s name is added automatically.",
+      "descriptionField": "Description for Google",
+      "descriptionDescription": "At most 170 characters.",
+      "ogImage": "Sharing image",
+      "ogImageDescription": "Shown when the link is shared on WhatsApp or Facebook.",
+      "noindex": "Hide from Google",
+      "noindexDescription": "The page stays on the site but does not show in search results."
+    },
+    "blocks": {
+      "groups": {
+        "quran": "Quran"
+      },
+      "sectionTitle": "Section title",
+      "arabicWord": {
+        "label": "Arabic word",
+        "word": "Word in Arabic",
+        "transliteration": "Transliteration",
+        "meaning": "Meaning"
+      },
+      "ayah": {
+        "label": "Verse",
+        "text": "Verse text",
+        "textDescription": "Copy the text from a verified source. Never type it from memory.",
+        "surah": "Surah (number)",
+        "fromAyah": "From verse",
+        "toAyah": "To verse",
+        "translation": "Translation of the meaning",
+        "source": "Source",
+        "sourceDescription": "Where the text and translation come from (Mushaf edition, translator).",
+        "reviewed": "Checked by the teacher",
+        "reviewedDescription": "The verse only shows on the site once this is ticked."
+      },
+      "callout": {
+        "label": "Callout",
+        "tone": "Type",
+        "tones": {
+          "info": "Information",
+          "tip": "Tip",
+          "warning": "Warning"
+        },
+        "title": "Title",
+        "text": "Text"
+      },
+      "bookButton": {
+        "label": "Booking button",
+        "buttonLabel": "Button text",
+        "buttonLabelDescription": "When empty, the usual text is used.",
+        "course": "Course",
+        "courseDescription": "Optional. Opens booking on this course."
+      },
+      "whatsappButton": {
+        "label": "WhatsApp button",
+        "buttonLabel": "Button text",
+        "buttonLabelDescription": "When empty, the usual text is used.",
+        "message": "Prepared message",
+        "messageDescription": "The visitor sees it in WhatsApp and sends it. The number comes from the settings."
+      },
+      "text": {
+        "label": "Text",
+        "body": "Text"
+      },
+      "imageText": {
+        "label": "Image and text",
+        "image": "Image",
+        "imageSide": "Image position",
+        "sides": {
+          "start": "Before the text",
+          "end": "After the text"
+        }
+      },
+      "faqs": {
+        "label": "Questions",
+        "items": "Questions to show"
+      },
+      "bookingCta": {
+        "label": "Booking call to action",
+        "text": "Text"
+      },
+      "courseList": {
+        "label": "Course list",
+        "courses": "Chosen courses",
+        "coursesDescription": "When empty, the list shows published courses of the chosen subject or audience."
+      }
+    },
+    "options": {
+      "audience": {
+        "kids": "Children",
+        "teens": "Teenagers",
+        "adults": "Adults",
+        "women": "Women"
+      },
+      "level": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "format": {
+        "individual": "One-to-one",
+        "pair": "In pairs",
+        "group": "Group"
+      },
+      "gender": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "icon": {
+        "book": "Book",
+        "chat": "Chat",
+        "person": "Person",
+        "globe": "Globe"
+      },
+      "category": {
+        "quran": "Quran",
+        "arabic": "Arabic language",
+        "kids": "Children",
+        "method": "Method"
+      },
+      "resourceType": {
+        "pdf": "PDF",
+        "cards": "Cards",
+        "tracker": "Tracker"
+      },
+      "resourceAccess": {
+        "public": "Public",
+        "registered": "Registered",
+        "subscribers": "Subscribers"
+      },
+      "topic": {
+        "general": "General",
+        "booking": "Booking",
+        "payment": "Payment",
+        "lessons": "Lessons",
+        "kids": "Children"
+      },
+      "relation": {
+        "student": "Student",
+        "parent": "Parent"
+      },
+      "source": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "form": "Form",
+        "other": "Other"
+      },
+      "redirectType": {
+        "permanent": "Permanent (301)",
+        "temporary": "Temporary (302)"
+      }
     }
   },
   "Locale": {

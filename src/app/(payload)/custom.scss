@@ -1,0 +1,8 @@
+// Lexical hides its floating elements (link editor, block drag handle) at
+// translate(-10000px, -10000px). In the Arabic panel (RTL), overflow to the left is scrollable, so
+// every page with a rich text field became ~11000px wide. While hidden, push them to the right
+// instead, where RTL overflow is not scrollable. Once shown, Lexical rewrites the inline transform
+// and this rule no longer matches.
+[dir='rtl'] .rich-text-lexical [style*='-10000px'] {
+  translate: 20000px 0;
+}

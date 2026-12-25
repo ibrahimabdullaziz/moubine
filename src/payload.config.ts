@@ -1,7 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { resendAdapter } from '@payloadcms/email-resend'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
 import { fr } from '@payloadcms/translations/languages/fr'
@@ -11,12 +10,26 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { AuditLog } from './collections/AuditLog'
+import { Courses } from './collections/Courses'
+import { Documents } from './collections/Documents'
+import { Faqs } from './collections/Faqs'
+import { Letters } from './collections/Letters'
 import { Media } from './collections/Media'
+import { Packages } from './collections/Packages'
+import { Pages } from './collections/Pages'
+import { Posts } from './collections/Posts'
 import { PrivateFiles } from './collections/PrivateFiles'
+import { Redirects } from './collections/Redirects'
+import { Resources } from './collections/Resources'
+import { Subjects } from './collections/Subjects'
+import { Teachers } from './collections/Teachers'
+import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
+import { integerColumns } from './db/integerColumns'
 import { env } from './env'
 import { Settings } from './globals/Settings'
 import { WhatsAppTemplates } from './globals/WhatsAppTemplates'
+import { contentEditor } from './blocks/richText'
 import { t } from './i18n/admin'
 import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { storagePlugins } from './storage'
@@ -57,9 +70,26 @@ export default buildConfig({
     fallback: true,
   },
   // Order sets the sidebar: content, sales, people, then settings.
-  collections: [Media, PrivateFiles, Users, AuditLog],
+  collections: [
+    Courses,
+    Subjects,
+    Teachers,
+    Posts,
+    Pages,
+    Faqs,
+    Resources,
+    Testimonials,
+    Letters,
+    Media,
+    Documents,
+    Packages,
+    PrivateFiles,
+    Users,
+    Redirects,
+    AuditLog,
+  ],
   globals: [Settings, WhatsAppTemplates],
-  editor: lexicalEditor(),
+  editor: contentEditor,
   email: emailAdapter(),
   graphQL: { disable: true },
   secret: env.PAYLOAD_SECRET,
@@ -77,6 +107,7 @@ export default buildConfig({
     idType: 'uuid',
     push: false,
     migrationDir: path.resolve(dirname, 'migrations'),
+    beforeSchemaInit: [integerColumns],
   }),
   sharp,
   plugins: [...storagePlugins(env)],

@@ -164,7 +164,341 @@
       "invalidTimeZone": "Fuseau horaire inconnu. Exemple\u00a0: Europe/Paris.",
       "invalidUrl": "Adresse complète attendue, qui commence par https://",
       "accountSuspended": "Ce compte est suspendu. Contactez l’institut.",
-      "lastOwner": "Il doit toujours rester au moins un propriétaire."
+      "lastOwner": "Il doit toujours rester au moins un propriétaire.",
+      "invalidSlug": "Lettres latines minuscules, chiffres et tirets seulement, par exemple coran-enfants.",
+      "emptyInPublishedLocale": "Impossible de publier une langue avec des champs vides. À remplir\u00a0:",
+      "consentRequired": "Un témoignage ne peut être publié qu’avec l’accord écrit de la personne.",
+      "courseHasBookings": "Ce cours a des réservations\u00a0: archivez-le au lieu de le supprimer.",
+      "invalidPath": "Un chemin qui commence par /, sans nom de domaine, sans espace et sans / à la fin.",
+      "redirectLoop": "L’ancienne et la nouvelle adresse sont identiques.",
+      "notInteger": "Un nombre entier, sans virgule.",
+      "outOfRange": "Ce nombre est en dehors des limites permises.",
+      "required": "Ce champ est obligatoire.",
+      "previewBadLink": "Lien d’aperçu incomplet. Rouvrez l’aperçu depuis le panneau.",
+      "previewForbidden": "Connectez-vous au panneau avec un compte de l’équipe pour voir l’aperçu.",
+      "previewNotFound": "Ce contenu n’existe plus.",
+      "previewNoAddress": "Pas encore d’adresse dans cette langue\u00a0: remplissez l’adresse (slug) puis enregistrez."
+    },
+    "subjects": {
+      "singular": "Matière",
+      "plural": "Matières"
+    },
+    "courses": {
+      "singular": "Cours",
+      "plural": "Cours",
+      "tabs": {
+        "content": "Contenu du cours"
+      }
+    },
+    "teachers": {
+      "singular": "Enseignant",
+      "plural": "Enseignants"
+    },
+    "packages": {
+      "singular": "Forfait",
+      "plural": "Forfaits"
+    },
+    "posts": {
+      "singular": "Article",
+      "plural": "Articles",
+      "tabs": {
+        "content": "Article"
+      }
+    },
+    "resources": {
+      "singular": "Ressource",
+      "plural": "Ressources gratuites"
+    },
+    "documents": {
+      "singular": "Document",
+      "plural": "Documents",
+      "description": "Fichiers publics à télécharger (PDF, fiches). Les fichiers payants vont dans «\u00a0Fichiers privés\u00a0»."
+    },
+    "letters": {
+      "singular": "Lettre",
+      "plural": "Lettres de l’alphabet",
+      "description": "Les 28 lettres, dans l’ordre. Vous pouvez corriger les noms et la prononciation après relecture par l’enseignant, sans en ajouter ni en supprimer."
+    },
+    "faqs": {
+      "singular": "Question",
+      "plural": "Questions fréquentes"
+    },
+    "testimonials": {
+      "singular": "Témoignage",
+      "plural": "Témoignages"
+    },
+    "pages": {
+      "singular": "Page",
+      "plural": "Pages",
+      "tabs": {
+        "content": "Contenu"
+      }
+    },
+    "redirects": {
+      "singular": "Redirection",
+      "plural": "Redirections",
+      "description": "Quand l’adresse d’une page publiée change, l’ancienne mène ici à la nouvelle. Créées automatiquement, modifiables à la main."
+    },
+    "fields": {
+      "title": "Titre",
+      "slug": "Adresse (slug)",
+      "name": "Nom",
+      "description": "Description",
+      "icon": "Icône",
+      "order": "Ordre",
+      "subject": "Matière",
+      "subjects": "Matières",
+      "audience": "Public",
+      "level": "Niveau",
+      "format": "Format",
+      "durationMinutes": "Durée d’une séance (minutes)",
+      "summary": "Résumé",
+      "body": "Texte",
+      "outcomes": "Ce que l’élève saura faire",
+      "outcome": "Objectif",
+      "syllabus": "Programme",
+      "stage": "Étape",
+      "prerequisites": "Prérequis",
+      "materials": "Supports",
+      "faqs": "Questions fréquentes",
+      "cover": "Image de couverture",
+      "text": "Texte",
+      "archived": "Archivé",
+      "user": "Compte de connexion",
+      "headline": "Présentation courte",
+      "bio": "Biographie",
+      "credentials": "Diplômes et ijazas",
+      "credential": "Diplôme",
+      "gender": "Genre",
+      "languages": "Langues parlées",
+      "photo": "Photo",
+      "timezone": "Fuseau horaire",
+      "active": "Actif",
+      "minutes": "Minutes au total",
+      "lessonMinutes": "Durée d’une séance (minutes)",
+      "validityDays": "Validité (jours)",
+      "priceCents": "Prix en centimes",
+      "currency": "Devise",
+      "kind": "Type",
+      "highlighted": "Mis en avant",
+      "excerpt": "Réponse courte",
+      "category": "Catégorie",
+      "author": "Auteur",
+      "reviewer": "Relu par",
+      "relatedCourses": "Cours liés",
+      "publishedAt": "Date de publication",
+      "contentUpdatedAt": "Date de mise à jour",
+      "type": "Type",
+      "file": "Fichier",
+      "access": "Accès",
+      "glyph": "Lettre",
+      "articulation": "Prononciation",
+      "forms": "Formes dans le mot",
+      "isolated": "Isolée",
+      "initial": "Début",
+      "medial": "Milieu",
+      "final": "Fin",
+      "question": "Question",
+      "answer": "Réponse",
+      "topic": "Thème",
+      "quote": "Témoignage",
+      "relation": "Auteur du témoignage",
+      "consentConfirmed": "Accord de publication reçu",
+      "source": "Reçu par",
+      "layout": "Sections de la page",
+      "from": "Ancienne adresse",
+      "to": "Nouvelle adresse",
+      "redirectType": "Type de redirection"
+    },
+    "descriptions": {
+      "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
+      "order": "Les plus petits nombres s’affichent en premier.",
+      "durationMinutes": "Laissez vide pour utiliser la durée des réglages.",
+      "summary": "Deux phrases\u00a0: pour qui, quel niveau, ce que l’on apprend. Elles apparaissent dans la liste des cours et dans Google.",
+      "outcomes": "De 3 à 5 résultats concrets.",
+      "materials": "Les ressources utilisées pendant le cours.",
+      "archived": "Un cours archivé disparaît du site mais garde son historique. Un cours avec des réservations ne peut pas être supprimé, seulement archivé.",
+      "gender": "Certaines familles préfèrent un enseignant ou une enseignante.",
+      "headline": "Une ligne sous le nom, par exemple la spécialité.",
+      "credentials": "Uniquement des diplômes et ijazas réels et vérifiables.",
+      "timezone": "Exemple\u00a0: Europe/Paris. Les disponibilités sont saisies dans ce fuseau.",
+      "teacherActive": "Un enseignant inactif n’apparaît plus sur le site et ne reçoit plus de réservations.",
+      "teacherUser": "Le compte avec le rôle «\u00a0Enseignant\u00a0» qui se connecte à l’espace enseignant. Jamais affiché sur le site.",
+      "minutes": "Exemple\u00a0: 8 séances de 60 minutes = 480.",
+      "lessonMinutes": "Sert à afficher le nombre de séances et le prix par séance.",
+      "validityDays": "Nombre de jours pour utiliser le forfait après le paiement.",
+      "priceCents": "En centimes, sans virgule\u00a0: 120,00\u00a0€ s’écrit 12000.",
+      "packageSubjects": "Laissez vide si le forfait vaut pour toutes les matières.",
+      "highlighted": "Un seul forfait mis en avant sur la page des tarifs.",
+      "packageActive": "Un forfait inactif ne peut plus être acheté. Les achats passés ne changent pas.",
+      "excerpt": "La réponse directe à la question de l’article, en deux ou trois phrases. Elle s’affiche en haut de l’article.",
+      "relatedCourses": "Au moins un cours.",
+      "reviewer": "L’enseignant qui a vérifié le contenu.",
+      "contentUpdatedAt": "À changer seulement quand le contenu change vraiment, pas pour une faute de frappe.",
+      "resourceAccess": "Pour l’instant, seul «\u00a0Public\u00a0» est proposé sur le site.",
+      "file": "Le fichier à télécharger, depuis «\u00a0Documents\u00a0».",
+      "articulation": "Où et comment la lettre se prononce. À faire relire par l’enseignant.",
+      "forms": "La lettre au début, au milieu et à la fin d’un mot.",
+      "answer": "Commencez par la réponse directe en une ou deux phrases, puis les détails.",
+      "testimonialName": "Prénom et initiale, comme la personne l’a accepté. Exemple\u00a0: Sarah B.",
+      "quote": "Les mots exacts de la personne, sans les changer.",
+      "consentConfirmed": "Cochez seulement si la personne a accepté par écrit que son témoignage soit publié. Sans cela, il ne peut pas être publié.",
+      "source": "Où se trouve l’accord écrit. Visible seulement par l’équipe.",
+      "from": "Le chemin seul, qui commence par /. Exemple\u00a0: /cours/coran/ancien-nom",
+      "to": "L’adresse où envoyer le visiteur, qui commence par /."
+    },
+    "seo": {
+      "label": "Référencement",
+      "description": "Facultatif. Vide, Google reçoit le titre, le résumé et l’image de la page.",
+      "title": "Titre pour Google",
+      "titleDescription": "70 caractères au plus. Le nom de l’institut est ajouté automatiquement.",
+      "descriptionField": "Description pour Google",
+      "descriptionDescription": "170 caractères au plus.",
+      "ogImage": "Image de partage",
+      "ogImageDescription": "Affichée quand le lien est partagé sur WhatsApp ou Facebook.",
+      "noindex": "Masquer de Google",
+      "noindexDescription": "La page reste visible sur le site mais n’apparaît pas dans les résultats de recherche."
+    },
+    "blocks": {
+      "groups": {
+        "quran": "Coran"
+      },
+      "sectionTitle": "Titre de la section",
+      "arabicWord": {
+        "label": "Mot arabe",
+        "word": "Mot en arabe",
+        "transliteration": "Translittération",
+        "meaning": "Sens"
+      },
+      "ayah": {
+        "label": "Verset",
+        "text": "Texte du verset",
+        "textDescription": "Copiez le texte depuis une source vérifiée. Ne le tapez jamais de mémoire.",
+        "surah": "Sourate (numéro)",
+        "fromAyah": "Du verset",
+        "toAyah": "Au verset",
+        "translation": "Traduction du sens",
+        "source": "Source",
+        "sourceDescription": "D’où vient le texte et la traduction (édition du Mushaf, traducteur).",
+        "reviewed": "Relu par l’enseignant",
+        "reviewedDescription": "Le verset n’apparaît sur le site qu’une fois cette case cochée."
+      },
+      "callout": {
+        "label": "Encadré",
+        "tone": "Type",
+        "tones": {
+          "info": "Information",
+          "tip": "Conseil",
+          "warning": "Attention"
+        },
+        "title": "Titre",
+        "text": "Texte"
+      },
+      "bookButton": {
+        "label": "Bouton de réservation",
+        "buttonLabel": "Texte du bouton",
+        "buttonLabelDescription": "Vide, le texte habituel est utilisé.",
+        "course": "Cours",
+        "courseDescription": "Facultatif. Ouvre la réservation sur ce cours."
+      },
+      "whatsappButton": {
+        "label": "Bouton WhatsApp",
+        "buttonLabel": "Texte du bouton",
+        "buttonLabelDescription": "Vide, le texte habituel est utilisé.",
+        "message": "Message préparé",
+        "messageDescription": "Le visiteur le voit dans WhatsApp et l’envoie lui-même. Le numéro vient des réglages."
+      },
+      "text": {
+        "label": "Texte",
+        "body": "Texte"
+      },
+      "imageText": {
+        "label": "Image et texte",
+        "image": "Image",
+        "imageSide": "Place de l’image",
+        "sides": {
+          "start": "Avant le texte",
+          "end": "Après le texte"
+        }
+      },
+      "faqs": {
+        "label": "Questions",
+        "items": "Questions à afficher"
+      },
+      "bookingCta": {
+        "label": "Appel à réserver",
+        "text": "Texte"
+      },
+      "courseList": {
+        "label": "Liste de cours",
+        "courses": "Cours choisis",
+        "coursesDescription": "Vide, la liste montre les cours publiés de la matière ou du public choisi."
+      }
+    },
+    "options": {
+      "audience": {
+        "kids": "Enfants",
+        "teens": "Adolescents",
+        "adults": "Adultes",
+        "women": "Femmes"
+      },
+      "level": {
+        "beginner": "Débutant",
+        "intermediate": "Intermédiaire",
+        "advanced": "Avancé"
+      },
+      "format": {
+        "individual": "Individuel",
+        "pair": "En binôme",
+        "group": "En groupe"
+      },
+      "gender": {
+        "male": "Homme",
+        "female": "Femme"
+      },
+      "icon": {
+        "book": "Livre",
+        "chat": "Bulle",
+        "person": "Personne",
+        "globe": "Globe"
+      },
+      "category": {
+        "quran": "Coran",
+        "arabic": "Langue arabe",
+        "kids": "Enfants",
+        "method": "Méthode"
+      },
+      "resourceType": {
+        "pdf": "PDF",
+        "cards": "Fiches",
+        "tracker": "Tableau de suivi"
+      },
+      "resourceAccess": {
+        "public": "Public",
+        "registered": "Inscrits",
+        "subscribers": "Abonnés"
+      },
+      "topic": {
+        "general": "Général",
+        "booking": "Réservation",
+        "payment": "Paiement",
+        "lessons": "Séances",
+        "kids": "Enfants"
+      },
+      "relation": {
+        "student": "Élève",
+        "parent": "Parent"
+      },
+      "source": {
+        "whatsapp": "WhatsApp",
+        "email": "E-mail",
+        "form": "Formulaire",
+        "other": "Autre"
+      },
+      "redirectType": {
+        "permanent": "Permanente (301)",
+        "temporary": "Temporaire (302)"
+      }
     }
   },
   "Locale": {

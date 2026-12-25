@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import { LettersRing } from '@/components/brand/LettersRing'
 import { LocaleSuggestion } from '@/components/site/LocaleSuggestion'
-import { lettersFor } from '@/data/letters'
+import { getRingLetters } from '@/data/content'
 import { LocaleSwitcher } from '@/components/site/LocaleSwitcher'
 import { env } from '@/env'
 import { hreflangLinks, localizedPath, type LocalizedPage } from '@/i18n/alternates'
@@ -27,6 +27,7 @@ export default async function HomePage() {
   const locale = await getLocale()
   const t = await getTranslations('Site')
   const home = await getTranslations('Home')
+  const letters = await getRingLetters(isLocale(locale) ? locale : 'fr')
 
   return (
     <>
@@ -40,7 +41,7 @@ export default async function HomePage() {
             </p>
             <LocaleSwitcher page={page} className="mt-8" />
           </div>
-          <LettersRing letters={lettersFor(isLocale(locale) ? locale : 'fr')} rise />
+          <LettersRing letters={letters} rise />
         </section>
         <p className="px-5 py-section text-center text-muted">{t('comingSoon')}</p>
       </main>

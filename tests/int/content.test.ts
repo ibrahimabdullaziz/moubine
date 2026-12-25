@@ -1,0 +1,353 @@
+import { getPayload, type CollectionSlug, type Payload } from 'payload'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+import { listCourses, listLetters, listTestimonials } from '@/data/queries'
+import config from '@/payload.config'
+import type { Course, Subject, User } from '@/payload-types'
+
+import { userData } from '../helpers/userData'
+
+const run = Date.now()
+const tag = (name: string) => `${name}-${run}`
+
+let payload: Payload
+let staff: User
+const created: { collection: CollectionSlug; id: string }[] = []
+
+async function subject(slugBase: string, extra: Partial<Subject> = {}) {
+  const doc = await payload.create({
+    collection: 'subjects',
+    locale: 'fr',
+    data: { name: `Matière ${slugBase}`, publishedLocales: ['fr'], ...extra },
+  })
+  created.push({ collection: 'subjects', id: doc.id })
+  return doc
+}
+
+async function course(subjectId: string, title: string, extra: Partial<Course> = {}) {
+  const doc = await payload.create({
+    collection: 'courses',
+    locale: 'fr',
+    data: {
+      title,
+      subject: subjectId,
+      audience: 'adults',
+      level: 'beginner',
+      format: 'individual',
+      summary: 'Pour les adultes qui débutent.',
+      publishedLocales: ['fr'],
+      _status: 'published',
+      ...extra,
+    },
+  })
+  created.push({ collection: 'courses', id: doc.id })
+  return doc
+}
+
+async function redirectFrom(from: string) {
+  const { docs } = await payload.find({
+    collection: 'redirects',
+    where: { from: { equals: from } },
+  })
+  return docs[0]?.to ?? null
+}
+
+beforeAll(async () => {
+  payload = await getPayload({ config: await config })
+  const owners = await payload.count({ collection: 'users', where: { role: { equals: 'owner' } } })
+  if (owners.totalDocs === 0) {
+    const owner = await payload.create({
+      collection: 'users',
+      data: userData({
+        email: `content-owner-${run}@example.com`,
+        password: 'content-password-123',
+        name: 'Owner',
+        role: 'owner',
+      }),
+    })
+    created.push({ collection: 'users', id: owner.id })
+  }
+  staff = await payload.create({
+    collection: 'users',
+    data: userData({
+      email: `content-staff-${run}@example.com`,
+      password: 'content-password-123',
+      name: 'Staff',
+      role: 'staff',
+    }),
+  })
+})
+
+afterAll(async () => {
+  for (const { collection, id } of created.reverse()) {
+    await payload.db.deleteOne({ collection, where: { id: { equals: id } } }).catch(() => {})
+  }
+  await payload.db.deleteMany({
+    collection: 'redirects',
+    where: { from: { contains: String(run) } },
+  })
+  await payload.db.deleteOne({ collection: 'users', where: { id: { equals: staff.id } } })
+  await payload.destroy()
+})
+
+describe('slugs', () => {
+  it('are made from the title and tidied when typed', async () => {
+    const doc = await subject(tag('auto'))
+    expect(doc.slug).toBe(`matiere-auto-${run}`)
+    const typed = await payload.update({
+      collection: 'subjects',
+      id: doc.id,
+      locale: 'fr',
+      data: { slug: `Mon Slug ${run}` },
+    })
+    expect(typed.slug).toBe(`mon-slug-${run}`)
+  })
+
+  it('fall back to the French slug for an Arabic title', async () => {
+    const doc = await subject(tag('arabic'))
+    const ar = await payload.update({
+      collection: 'subjects',
+      id: doc.id,
+      locale: 'ar',
+      data: { name: 'تعليم القرآن' },
+    })
+    expect(ar.slug).toBe(doc.slug)
+  })
+
+  it('are unique within a language, not across languages', async () => {
+    const first = await subject(tag('unique'))
+    const second = await subject(tag('other'))
+    // The same slug in another language is fine.
+    await payload.update({
+      collection: 'subjects',
+      id: second.id,
+      locale: 'en',
+      data: { name: 'Other', slug: first.slug },
+    })
+    await expect(
+      payload.update({
+        collection: 'subjects',
+        id: second.id,
+        locale: 'fr',
+        data: { slug: first.slug },
+      }),
+    ).rejects.toThrow()
+  })
+})
+
+describe('published languages', () => {
+  it('refuse a language whose required fields are empty, then accept it once filled', async () => {
+    const doc = await subject(tag('publish'))
+    await expect(
+      payload.update({
+        collection: 'subjects',
+        id: doc.id,
+        locale: 'fr',
+        data: { publishedLocales: ['fr', 'ar'] },
+      }),
+    ).rejects.toThrow(/العربية|Arabe|Arabic/)
+
+    await payload.update({
+      collection: 'subjects',
+      id: doc.id,
+      locale: 'ar',
+      data: { name: 'القرآن', slug: `quran-${run}` },
+    })
+    const published = await payload.update({
+      collection: 'subjects',
+      id: doc.id,
+      locale: 'fr',
+      data: { publishedLocales: ['fr', 'ar'] },
+    })
+    expect(published.publishedLocales).toEqual(['fr', 'ar'])
+  })
+
+  it('let a draft through and check on publish', async () => {
+    const parent = await subject(tag('drafts'))
+    const draft = await course(parent.id, `Brouillon ${run}`, {
+      _status: 'draft',
+      publishedLocales: ['fr', 'en'],
+    })
+    expect(draft._status).toBe('draft')
+    await expect(
+      payload.update({
+        collection: 'courses',
+        id: draft.id,
+        locale: 'fr',
+        data: { _status: 'published' },
+      }),
+    ).rejects.toThrow(/English|Anglais|الإنجليزية/)
+  })
+})
+
+describe('public reads', () => {
+  it('show only published, non-archived courses in the language they are published in', async () => {
+    const parent = await subject(tag('reads'))
+    const live = await course(parent.id, `Visible ${run}`)
+    await course(parent.id, `Caché ${run}`, { _status: 'draft' })
+    await course(parent.id, `Archivé ${run}`, { archived: true })
+
+    const fr = await listCourses(payload, 'fr', { subject: parent.id })
+    expect(fr.map((doc) => doc.id)).toEqual([live.id])
+    expect(await listCourses(payload, 'ar', { subject: parent.id })).toEqual([])
+  })
+
+  it('keep drafts out of the public API', async () => {
+    const parent = await subject(tag('api'))
+    const hidden = await course(parent.id, `Secret ${run}`, { _status: 'draft' })
+    const anonymous = await payload.find({
+      collection: 'courses',
+      where: { id: { equals: hidden.id } },
+      overrideAccess: false,
+    })
+    expect(anonymous.docs).toEqual([])
+  })
+})
+
+describe('redirects on slug change', () => {
+  it('send the old address to the new one, without chains or loops', async () => {
+    const parent = await subject(tag('redir'))
+    const doc = await course(parent.id, `Tajwid ${run}`)
+    const path = (slug: string) => `/cours/${parent.slug}/${slug}`
+    const first = doc.slug!
+
+    await payload.update({
+      collection: 'courses',
+      id: doc.id,
+      locale: 'fr',
+      data: { slug: `tajwid-2-${run}`, _status: 'published' },
+    })
+    expect(await redirectFrom(path(first))).toBe(path(`tajwid-2-${run}`))
+
+    await payload.update({
+      collection: 'courses',
+      id: doc.id,
+      locale: 'fr',
+      data: { slug: `tajwid-3-${run}`, _status: 'published' },
+    })
+    // The first address now goes straight to the latest one.
+    expect(await redirectFrom(path(first))).toBe(path(`tajwid-3-${run}`))
+    expect(await redirectFrom(path(`tajwid-2-${run}`))).toBe(path(`tajwid-3-${run}`))
+
+    // Back to the first slug: no redirect away from the live address.
+    await payload.update({
+      collection: 'courses',
+      id: doc.id,
+      locale: 'fr',
+      data: { slug: first, _status: 'published' },
+    })
+    expect(await redirectFrom(path(first))).toBeNull()
+    expect(await redirectFrom(path(`tajwid-3-${run}`))).toBe(path(first))
+  })
+
+  it('wait for a draft slug to be published', async () => {
+    const parent = await subject(tag('draftslug'))
+    const doc = await course(parent.id, `Nahw ${run}`)
+    const old = `/cours/${parent.slug}/${doc.slug}`
+    await payload.update({
+      collection: 'courses',
+      id: doc.id,
+      locale: 'fr',
+      draft: true,
+      data: { slug: `nahw-draft-${run}`, _status: 'draft' },
+    })
+    expect(await redirectFrom(old)).toBeNull()
+    await payload.update({
+      collection: 'courses',
+      id: doc.id,
+      locale: 'fr',
+      data: { _status: 'published' },
+    })
+    expect(await redirectFrom(old)).toBe(`/cours/${parent.slug}/nahw-draft-${run}`)
+  })
+
+  it('move every course when its subject changes address', async () => {
+    const parent = await subject(tag('moving'))
+    const doc = await course(parent.id, `Lecture ${run}`)
+    await payload.update({
+      collection: 'subjects',
+      id: parent.id,
+      locale: 'fr',
+      data: { slug: `nouvelle-matiere-${run}` },
+    })
+    expect(await redirectFrom(`/cours/${parent.slug}`)).toBe(`/cours/nouvelle-matiere-${run}`)
+    expect(await redirectFrom(`/cours/${parent.slug}/${doc.slug}`)).toBe(
+      `/cours/nouvelle-matiere-${run}/${doc.slug}`,
+    )
+  })
+})
+
+describe('testimonials', () => {
+  it('cannot be published without consent, and stay hidden from visitors', async () => {
+    const data = {
+      name: 'Sarah B.',
+      relation: 'parent',
+      quote: 'Merci',
+      source: 'whatsapp',
+    } as const
+    await expect(
+      payload.create({
+        collection: 'testimonials',
+        locale: 'fr',
+        data: { ...data, publishedLocales: ['fr'] },
+      }),
+    ).rejects.toThrow()
+
+    const pending = await payload.create({ collection: 'testimonials', locale: 'fr', data })
+    created.push({ collection: 'testimonials', id: pending.id })
+    const anonymous = await payload.find({
+      collection: 'testimonials',
+      where: { id: { equals: pending.id } },
+      overrideAccess: false,
+    })
+    expect(anonymous.docs).toEqual([])
+    expect((await listTestimonials(payload, 'fr')).some((doc) => doc.id === pending.id)).toBe(false)
+  })
+})
+
+describe('letters', () => {
+  it('are the 28 letters, editable but never added or removed', async () => {
+    const letters = await listLetters(payload, 'fr')
+    expect(letters).toHaveLength(28)
+    expect(letters.map((letter) => letter.glyph).join('')).toBe('ابتثجحخدذرزسشصضطظعغفقكلمنهوي')
+    // Names are corrected in the panel after the teacher's review: only check they are there.
+    expect(letters.every((letter) => letter.name.trim() !== '')).toBe(true)
+
+    // English falls back to French until an English text is written: never an empty ring.
+    const en = await listLetters(payload, 'en')
+    expect(en.every((letter) => Boolean(letter.name && letter.articulation))).toBe(true)
+
+    const asStaff = { overrideAccess: false, user: staff } as const
+    await expect(
+      payload.create({
+        collection: 'letters',
+        data: { order: 29, glyph: 'ء', name: 'hamza' },
+        ...asStaff,
+      }),
+    ).rejects.toThrow()
+    await expect(
+      payload.delete({ collection: 'letters', id: letters[0]!.id, ...asStaff }),
+    ).rejects.toThrow()
+  })
+})
+
+describe('packages', () => {
+  it('refuse a price that is not a whole number of cents', async () => {
+    await expect(
+      payload.create({
+        collection: 'packages',
+        locale: 'fr',
+        data: {
+          name: `Forfait ${run}`,
+          minutes: 480,
+          lessonMinutes: 60,
+          validityDays: 60,
+          priceCents: 12000.5,
+          currency: 'EUR',
+          kind: 'individual',
+          publishedLocales: ['fr'],
+        },
+      }),
+    ).rejects.toThrow()
+  })
+})
