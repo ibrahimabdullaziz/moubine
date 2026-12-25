@@ -20,6 +20,9 @@ export const R2_KEYS = [
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    // Where this copy runs. `pnpm seed` refuses `production`, and refuses any NODE_ENV=production
+    // build that does not say `staging`.
+    APP_ENV: optional(z.enum(['development', 'staging', 'production'])),
 
     DATABASE_URL: required(
       z
@@ -51,6 +54,9 @@ const schema = z
     WHATSAPP_PHONE_NUMBER_ID: optional(z.string()),
     WHATSAPP_ACCESS_TOKEN: optional(z.string()),
     WHATSAPP_WEBHOOK_SECRET: optional(z.string()),
+
+    // Demo accounts made by `pnpm seed` (one per role), on development and staging only.
+    SEED_DEMO_PASSWORD: optional(z.string().min(12, 'must be at least 12 characters')),
   })
   .superRefine((env, ctx) => {
     // R2 is all or nothing: half a config would silently store files on local disk.

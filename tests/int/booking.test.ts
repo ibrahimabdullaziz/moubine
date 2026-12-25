@@ -20,6 +20,8 @@ import { userData } from '../helpers/userData'
 
 const run = Date.now()
 let payload: Payload
+/** The owner this file made on an empty database, removed at the end (see access.test.ts). */
+let createdOwner: { id: string } | undefined
 let customer: User
 let staff: User
 let student: Student
@@ -110,7 +112,7 @@ beforeAll(async () => {
   // On an empty database the first account becomes the owner: make sure it is not the customer.
   const owners = await payload.count({ collection: 'users', where: { role: { equals: 'owner' } } })
   if (owners.totalDocs === 0) {
-    await payload.create({
+    createdOwner = await payload.create({
       collection: 'users',
       data: userData({
         email: `booking-owner-${run}@example.com`,
@@ -144,6 +146,9 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
+  if (createdOwner) {
+    await payload.db.deleteOne({ collection: 'users', where: { id: { equals: createdOwner.id } } })
+  }
   await payload.destroy()
 })
 
