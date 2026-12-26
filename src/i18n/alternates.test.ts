@@ -149,3 +149,26 @@ describe('publicPathFromSegments', () => {
     expect(publicPathFromSegments('ar', ['a', 'b', 'c', 'd'])).toBe('/ar/a/b/c/d')
   })
 })
+
+describe('a course page with two segments', () => {
+  const tajwid = {
+    pathname: '/courses/[subject]/[slug]' as const,
+    slugs: {
+      fr: { subject: 'coran', slug: 'le-tajwid' },
+      en: { subject: 'quran', slug: 'tajweed' },
+    },
+    publishedLocales: ['fr', 'ar', 'en'],
+  }
+
+  it('builds hreflang from both segments, only where both exist', () => {
+    expect(hreflangLinks(tajwid, SITE)).toEqual({
+      fr: `${SITE}/cours/coran/le-tajwid`,
+      en: `${SITE}/en/courses/quran/tajweed`,
+      'x-default': `${SITE}/cours/coran/le-tajwid`,
+    })
+  })
+
+  it('sends the switcher to the course list where the course is missing', () => {
+    expect(switcherLinks(tajwid).ar).toBe('/ar/courses')
+  })
+})

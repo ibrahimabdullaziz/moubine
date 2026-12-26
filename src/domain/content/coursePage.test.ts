@@ -25,11 +25,14 @@ describe('lowestLessonPrice', () => {
         pack({ minutes: 240, priceCents: 10000 }), // 4 lessons: 25.00
         pack({ minutes: 720, priceCents: 27000 }), // 12 lessons: 22.50
       ]),
-    ).toBe(2250)
+    ).toEqual({ cents: 2250, lessons: 12 })
   })
 
   it('rounds up a price that does not divide evenly', () => {
-    expect(lowestLessonPrice([pack({ minutes: 180, priceCents: 10000 })])).toBe(3334)
+    expect(lowestLessonPrice([pack({ minutes: 180, priceCents: 10000 })])).toEqual({
+      cents: 3334,
+      lessons: 3,
+    })
   })
 
   it('is null while every package is a placeholder or free', () => {

@@ -7,8 +7,11 @@ import { routing, type AppPathname } from './routing'
  */
 export type LocalizedPage = {
   pathname: AppPathname
-  /** The page's slug per language, for a pathname with a `[slug]` segment. */
-  slugs?: Partial<Record<Locale, string | null | undefined>>
+  /**
+   * The page's slug per language, for a pathname with a `[slug]` segment; with several segments,
+   * each by name: `{ fr: { subject: 'coran', slug: 'tajwid' } }`.
+   */
+  slugs?: Partial<Record<Locale, string | Record<string, string> | null | undefined>>
   /** Languages the content is ready in. Omitted means every language (static pages). */
   publishedLocales?: readonly string[] | null
 }

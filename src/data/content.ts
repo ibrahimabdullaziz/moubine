@@ -76,6 +76,34 @@ export const getCourses = reader(
 export const getCourse = reader('courses', (p, l, [slug]: [string], o) =>
   q.findCourse(p, l, slug, o),
 )
+export const getArchivedCourse = reader('courses', (p, l, [slug]: [string], o) =>
+  q.findArchivedCourse(p, l, slug, o),
+)
+/**
+ * Slugs in every language, for hreflang links and the language switcher. A slug edit in any
+ * language must refresh them, so they carry the tags of every language.
+ */
+function allLanguages<Args extends unknown[], Result>(
+  name: string,
+  collections: readonly string[],
+  read: (payload: Payload, ...args: Args) => Promise<Result>,
+) {
+  return async (...args: Args): Promise<Result> => {
+    const payload = await payloadClient()
+    if (await isDraft()) return read(payload, ...args)
+    const tags = collections.flatMap((collection) =>
+      LOCALES.map((locale) => contentTag(collection, locale)),
+    )
+    return unstable_cache(() => read(payload, ...args), [name, JSON.stringify(args)], { tags })()
+  }
+}
+
+export const getCourseSlugs = allLanguages(
+  'course-slugs',
+  ['courses', 'subjects'],
+  q.findCourseSlugs,
+)
+export const getSubjectSlugs = allLanguages('subject-slugs', ['subjects'], q.findSubjectSlugs)
 
 export const getTeachers = reader('teachers', (p, l, _: [], o) => q.listTeachers(p, l, o))
 export const getTeacher = reader('teachers', (p, l, [slug]: [string], o) =>

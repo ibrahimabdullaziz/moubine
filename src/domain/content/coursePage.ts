@@ -18,13 +18,20 @@ export function lessonsIn(pack: Pick<PricedPackage, 'minutes' | 'lessonMinutes'>
 
 /**
  * The lowest price of one lesson across the packages, in cents, rounded up so the page never
- * shows less than the visitor will pay; null while no package has a real price.
+ * shows less than the visitor will pay, with the size of the package it comes from ("dans le
+ * forfait de 12 séances"); null while no package has a real price.
  */
-export function lowestLessonPrice(packages: PricedPackage[]): number | null {
-  const prices = packages
-    .filter((pack) => !pack.isPlaceholder && pack.priceCents > 0 && lessonsIn(pack) > 0)
-    .map((pack) => Math.ceil(pack.priceCents / lessonsIn(pack)))
-  return prices.length ? Math.min(...prices) : null
+export function lowestLessonPrice(
+  packages: PricedPackage[],
+): { cents: number; lessons: number } | null {
+  let best: { cents: number; lessons: number } | null = null
+  for (const pack of packages) {
+    const lessons = lessonsIn(pack)
+    if (pack.isPlaceholder || pack.priceCents <= 0 || lessons <= 0) continue
+    const cents = Math.ceil(pack.priceCents / lessons)
+    if (!best || cents < best.cents) best = { cents, lessons }
+  }
+  return best
 }
 
 /** The packages usable for a subject: those listing it, and those listing no subject at all. */
