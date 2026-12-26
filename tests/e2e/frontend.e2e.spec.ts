@@ -223,3 +223,104 @@ test.describe('site frame', () => {
     ).toBeVisible()
   })
 })
+
+// The course tests expect the starter content of `pnpm seed` (8 courses in two subjects).
+test.describe('course pages', () => {
+  const course = '/cours/coran/apprendre-a-lire-le-coran-depuis-zero'
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('a course page has its title, facts, outcomes and a booking link for that course', async ({
+      page,
+    }) => {
+      const response = await page.goto(course)
+      expect(response?.status()).toBe(200)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+      const titles = await page.getByRole('heading', { level: 2 }).allTextContents()
+      expect(titles).toContain(fr.Courses.course.outcomesTitle)
+      expect(titles).toContain(fr.Courses.course.syllabusTitle)
+      const book = page.locator('a[data-main-action]')
+      await expect(book).toHaveAttribute(
+        'href',
+        /^\/reserver\?course=apprendre-a-lire-le-coran-depuis-zero$/,
+      )
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+        'href',
+        new RegExp(`${course}$`),
+      )
+      await expect(page.locator('link[rel=alternate][hreflang=ar]')).toHaveAttribute(
+        'href',
+        /\/ar\/courses\/[a-z0-9-]+\/[a-z0-9-]+$/,
+      )
+    })
+
+    test('the course list filters with plain links', async ({ page }) => {
+      await page.goto('/cours')
+      const cards = page.getByRole('main').getByRole('heading', { level: 2 })
+      const all = await cards.count()
+      const filters = page.getByRole('navigation', { name: fr.Courses.list.filters.label })
+      const beginners = filters.getByRole('link', {
+        name: fr.CourseLabels.levelTitle.beginner,
+        exact: true,
+      })
+      await beginners.click()
+      await expect(page).toHaveURL(/\/cours\?niveau=debutant$/)
+      await expect(beginners).toHaveAttribute('aria-current', 'true')
+      expect(await cards.count()).toBeLessThan(all)
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/cours$/)
+    })
+
+    test('a filter with no course shows the way out', async ({ page }) => {
+      await page.goto('/cours?public=femmes')
+      await expect(page.getByText(fr.Courses.list.empty.title)).toBeVisible()
+      await expect(
+        page.getByRole('main').getByRole('link', { name: fr.Courses.list.empty.reset }),
+      ).toHaveAttribute('href', '/cours')
+    })
+  })
+
+  test('a course under the wrong subject moves to its address, an unknown one is a 404', async ({
+    request,
+  }) => {
+    const moved = await request.get('/cours/langue-arabe/apprendre-a-lire-le-coran-depuis-zero', {
+      maxRedirects: 0,
+    })
+    expect(moved.status()).toBe(308)
+    expect(moved.headers().location).toMatch(new RegExp(`${course}$`))
+    expect((await request.get('/cours/coran/cours-inexistant')).status()).toBe(404)
+    expect((await request.get('/cours/matiere-inexistante')).status()).toBe(404)
+  })
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 800 } })
+
+    test('the sticky booking bar shows the price once the main button is gone', async ({
+      page,
+    }) => {
+      await page.goto(course)
+      const sticky = page.locator('.fixed.bottom-0')
+      await expect(sticky).toBeHidden()
+      await expect
+        .poll(async () => {
+          await page.mouse.wheel(0, 800)
+          return sticky.isVisible()
+        })
+        .toBe(true)
+      await expect(sticky.getByRole('link', { name: fr.Shell.book })).toHaveAttribute(
+        'href',
+        '/reserver?course=apprendre-a-lire-le-coran-depuis-zero',
+      )
+    })
+
+    test('the course pages never scroll sideways', async ({ page }) => {
+      for (const path of [course, '/cours', '/cours/coran', '/ar/courses']) {
+        await page.goto(path)
+        const extra = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(extra, path).toBeLessThanOrEqual(0)
+      }
+    })
+  })
+})

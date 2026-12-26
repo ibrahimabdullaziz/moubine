@@ -59,6 +59,10 @@ type CourseSeed = {
   forWhom: Localized
   summary: Localized
   outcomes: Localized[]
+  /** The letters in the hero's arch (plan 12); the subject's word when missing. */
+  archText?: string
+  /** The stages of "Le programme", each with its Arabic letter or word. */
+  syllabus?: { glyph: string; title: Localized; description: Localized }[]
 }
 
 export const COURSES: CourseSeed[] = [
@@ -76,6 +80,46 @@ export const COURSES: CourseSeed[] = [
       ar: 'تعلّم قراءة القرآن من الصفر',
       en: 'Learn to read the Quran from scratch',
     },
+    // The arch and the syllabus of Course.html.
+    archText: 'ا ب ت',
+    syllabus: [
+      {
+        glyph: 'ب',
+        title: { fr: 'Les lettres seules', ar: 'الحروف المفردة', en: 'Letters on their own' },
+        description: {
+          fr: 'Vingt-huit formes, vingt-huit sons, et les paires qu’on confond.',
+          ar: 'ثمانية وعشرون شكلًا وثمانية وعشرون صوتًا، والحروف المتشابهة التي يُخلط بينها.',
+          en: 'Twenty-eight shapes, twenty-eight sounds, and the pairs people mix up.',
+        },
+      },
+      {
+        glyph: 'ـبـ',
+        title: { fr: 'Les lettres liées', ar: 'الحروف المتصلة', en: 'Joined letters' },
+        description: {
+          fr: 'Début, milieu, fin de mot. Les premières voyelles courtes.',
+          ar: 'في أول الكلمة ووسطها وآخرها، مع أول الحركات القصيرة.',
+          en: 'Start, middle and end of a word. The first short vowels.',
+        },
+      },
+      {
+        glyph: 'بّ',
+        title: { fr: 'Les signes', ar: 'العلامات', en: 'The signs' },
+        description: {
+          fr: 'Sukūn, shadda, tanwīn et voyelles longues.',
+          ar: 'السكون والشدة والتنوين والمدود.',
+          en: 'Sukoon, shadda, tanween and long vowels.',
+        },
+      },
+      {
+        glyph: 'باب',
+        title: { fr: 'La lecture suivie', ar: 'القراءة المتصلة', en: 'Continuous reading' },
+        description: {
+          fr: 'Vous lisez à voix haute, d’abord des mots, puis des sourates courtes.',
+          ar: 'تقرأ بصوت مسموع، كلمات أولًا ثم سورًا قصيرة.',
+          en: 'You read aloud, words first, then short surahs.',
+        },
+      },
+    ],
     summary: {
       fr: `Pour les adultes qui ne lisent pas encore l’arabe${NB}: des lettres jusqu’à la lecture de courtes sourates, à votre rythme.`,
       ar: 'للكبار الذين لا يقرؤون العربية بعد: من الحروف إلى قراءة السور القصيرة، حسب سرعتك.',

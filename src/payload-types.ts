@@ -338,6 +338,24 @@ export interface Subject {
    */
   cardLink?: string | null;
   /**
+   * The text of this subject, under its course list: who it is for, how you progress, what makes it different.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
    * Optional. When empty, Google gets the page’s title, summary and image.
    */
   seo?: {
@@ -497,6 +515,10 @@ export interface Course {
    */
   forWhom?: string | null;
   cover?: (string | null) | Media;
+  /**
+   * The Arabic letters in the arch at the top of the course page. For example ا ب ت. Empty, the subject’s word.
+   */
+  archText?: string | null;
   body?: {
     root: {
       type: string;
@@ -524,6 +546,10 @@ export interface Course {
   syllabus?:
     | {
         title: string;
+        /**
+         * Shown large next to the stage, for example ب. Optional.
+         */
+        glyph?: string | null;
         description?: string | null;
         id?: string | null;
       }[]
@@ -1582,6 +1608,7 @@ export interface CoursesSelect<T extends boolean = true> {
   summary?: T;
   forWhom?: T;
   cover?: T;
+  archText?: T;
   body?: T;
   outcomes?:
     | T
@@ -1593,6 +1620,7 @@ export interface CoursesSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        glyph?: T;
         description?: T;
         id?: T;
       };
@@ -1626,6 +1654,7 @@ export interface SubjectsSelect<T extends boolean = true> {
   icon?: T;
   archWord?: T;
   cardLink?: T;
+  body?: T;
   seo?:
     | T
     | {

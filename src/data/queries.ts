@@ -1,7 +1,7 @@
 import type { CollectionSlug, Payload, Where } from 'payload'
 
 import { siteRead } from '@/i18n/payload'
-import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales'
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/locales'
 
 /**
  * The public site's Payload queries, without Next's cache so tests can run them. Pages never call
@@ -100,6 +100,70 @@ export function findCourse(
   )
 }
 
+/**
+ * An archived course still published in this language: its old page sends visitors to the
+ * subject's page instead of a 404 (plan 12). Only the subject's slug is needed.
+ */
+export function findArchivedCourse(
+  payload: Payload,
+  locale: Locale,
+  slug: string,
+  options: ReadOptions = {},
+) {
+  return findOne(
+    payload,
+    'courses',
+    locale,
+    { and: [{ slug: { equals: slug } }, { archived: { equals: true } }] },
+    options,
+  )
+}
+
+type AllLocales = {
+  slug?: Partial<Record<Locale, string | null>> | null
+  publishedLocales?: string[] | null
+}
+
+/** A document's slug in each language it is published in, read once with `locale: 'all'`. */
+async function slugsOf(
+  payload: Payload,
+  collection: 'courses' | 'subjects',
+  id: string,
+): Promise<Partial<Record<Locale, string>>> {
+  const doc = (await payload
+    .findByID({ collection, id, locale: 'all', depth: 0, overrideAccess: false })
+    .catch(() => null)) as AllLocales | null
+  const slugs: Partial<Record<Locale, string>> = {}
+  for (const locale of LOCALES) {
+    const slug = doc?.slug?.[locale]
+    if (slug && doc?.publishedLocales?.includes(locale)) slugs[locale] = slug
+  }
+  return slugs
+}
+
+/** The subject page's slug in each language, for its hreflang links and language switcher. */
+export function findSubjectSlugs(payload: Payload, id: string) {
+  return slugsOf(payload, 'subjects', id)
+}
+
+/**
+ * A course page's two segments in each language where both the course and its subject are
+ * published: `{ fr: { subject: 'coran', slug: 'tajwid' }, ar: … }`.
+ */
+export async function findCourseSlugs(payload: Payload, id: string, subjectId: string) {
+  const [course, subject] = await Promise.all([
+    slugsOf(payload, 'courses', id),
+    slugsOf(payload, 'subjects', subjectId),
+  ])
+  const segments: Partial<Record<Locale, { subject: string; slug: string }>> = {}
+  for (const locale of LOCALES) {
+    const slug = course[locale]
+    const subjectSlug = subject[locale]
+    if (slug && subjectSlug) segments[locale] = { subject: subjectSlug, slug }
+  }
+  return segments
+}
+
 const ACTIVE: Where = { active: { equals: true } }
 
 export function listTeachers(payload: Payload, locale: Locale, options: ReadOptions = {}) {
@@ -148,16 +212,25 @@ export const POSTS_PER_PAGE = 12
 export function listPosts(
   payload: Payload,
   locale: Locale,
-  { page = 1, category }: { page?: number; category?: string } = {},
+  {
+    page = 1,
+    category,
+    course,
+    limit = POSTS_PER_PAGE,
+  }: { page?: number; category?: string; course?: string; limit?: number } = {},
   options: ReadOptions = {},
 ) {
+  const extra: Where[] = []
+  if (category) extra.push({ category: { equals: category } })
+  // The articles that list this course among their related courses (a course page's "À lire").
+  if (course) extra.push({ relatedCourses: { in: [course] } })
   return payload.find({
     collection: 'posts',
     ...base(locale, options),
     depth: 1,
-    where: publishedIn(locale, ...(category ? [{ category: { equals: category } }] : [])),
+    where: publishedIn(locale, ...extra),
     sort: '-publishedAt',
-    limit: POSTS_PER_PAGE,
+    limit,
     page,
   })
 }

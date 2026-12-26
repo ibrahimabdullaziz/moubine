@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
-import { CourseCard } from '@/components/site/Cards'
+import { CourseGrid } from '@/components/site/courses/CourseGrid'
+import { courseHref } from '@/components/site/courses/links'
 import type { Course, Home } from '@/payload-types'
 
 import { pickCourses } from './pick'
@@ -9,10 +10,7 @@ import { filled } from './text'
 /** Section 5, "Les cours": the title on one side, the course rows on the other. */
 export async function CoursesSection({ home, courses }: { home: Home; courses: Course[] }) {
   const t = await getTranslations('Home.courses')
-  const labels = await getTranslations('CourseLabels')
-  const shown = pickCourses(home, courses).filter(
-    (course) => course.slug && typeof course.subject === 'object' && course.subject?.slug,
-  )
+  const shown = pickCourses(home, courses).filter((course) => courseHref(course))
   if (!shown.length) return null
 
   return (
@@ -23,25 +21,7 @@ export async function CoursesSection({ home, courses }: { home: Home; courses: C
         </h2>
         <p className="max-w-[22em] text-muted">{filled(home.courses?.text, t('text'))}</p>
       </div>
-      <div className="grid min-w-0 flex-[2.6_1_320px] grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-12">
-        {shown.map((course) => (
-          <CourseCard
-            key={course.id}
-            href={{
-              pathname: '/courses/[subject]/[slug]',
-              params: { subject: (course.subject as { slug: string }).slug, slug: course.slug! },
-            }}
-            title={course.title}
-            audience={filled(
-              course.forWhom,
-              labels('forWhom', {
-                audience: labels(`audience.${course.audience}`),
-                level: labels(`level.${course.level}`),
-              }),
-            )}
-          />
-        ))}
-      </div>
+      <CourseGrid courses={shown} className="min-w-0 flex-[2.6_1_320px]" />
     </section>
   )
 }

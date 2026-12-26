@@ -477,7 +477,10 @@
       "archWord": "Mot dans l’arche",
       "cardLink": "Lien de la carte",
       "forWhom": "Pour qui",
-      "tagline": "Phrase sous le prix"
+      "tagline": "Phrase sous le prix",
+      "archText": "Lettres dans l’arche",
+      "stageGlyph": "Lettre ou mot arabe",
+      "subjectBody": "Texte de la page"
     },
     "descriptions": {
       "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
@@ -534,7 +537,10 @@
       "archWord": "Le mot arabe dans l’arche de la carte, sur la page d’accueil. Par exemple قرآن.",
       "cardLink": "Le lien sous la description sur la page d’accueil. Par exemple « Voir les cours de Coran ».",
       "forWhom": "Une ligne sous le nom du cours dans les listes. Par exemple « Adultes, grands débutants ».",
-      "tagline": "Sous le prix, par exemple « Une par semaine »."
+      "tagline": "Sous le prix, par exemple « Une par semaine ».",
+      "archText": "Les lettres arabes dans l’arche, en haut de la page du cours. Par exemple ا ب ت. Vide, le mot de la matière.",
+      "stageGlyph": "Affiché en grand à côté de l’étape, par exemple ب. Facultatif.",
+      "subjectBody": "Le texte propre à cette matière, sous la liste des cours. Pour qui, comment on avance, ce qui la rend différente."
     },
     "seo": {
       "label": "Référencement",
@@ -1243,6 +1249,77 @@
     "relation": {
       "student": "élève",
       "parent": "parent d’élève"
+    },
+    "levelTitle": {
+      "beginner": "Débutants",
+      "intermediate": "Niveau intermédiaire",
+      "advanced": "Niveau avancé"
     }
+  },
+  "Courses": {
+    "list": {
+      "metaTitle": "Tous les cours de Coran et d’arabe | Moubine Institut",
+      "metaDescription": "Lecture du Coran, tajwid, arabe pour adultes et enfants : choisissez votre cours, en direct avec un enseignant en appel vidéo sur WhatsApp.",
+      "title": "Les cours",
+      "lead": "En direct avec un enseignant, en appel vidéo sur WhatsApp. Vous hésitez sur le niveau ? L’enseignant le situe pendant le cours d’essai.",
+      "filters": {
+        "label": "Filtrer les cours",
+        "subject": "Matière",
+        "audience": "Pour qui",
+        "level": "Niveau",
+        "all": "Tous"
+      },
+      "count": "{count, plural, =0 {Aucun cours} one {# cours} other {# cours}}",
+      "empty": {
+        "title": "Aucun cours ne correspond",
+        "text": "Le cours d’essai sert justement à ça : l’enseignant situe votre niveau et vous oriente vers le bon cours.",
+        "reset": "Voir tous les cours"
+      }
+    },
+    "subject": {
+      "metaTitle": "{name} : cours en ligne | Moubine Institut",
+      "empty": {
+        "title": "Pas encore de cours ici",
+        "text": "Les cours de cette matière arrivent. En attendant, le cours d’essai vous oriente."
+      }
+    },
+    "course": {
+      "metaTitle": "{title} | Moubine Institut",
+      "facts": {
+        "duration": "{minutes} min par séance",
+        "durationMissing": "[Durée] par séance",
+        "rhythm": "Une à trois par semaine",
+        "call": "Appel vidéo WhatsApp",
+        "format": {
+          "individual": "En direct, seul avec l’enseignant",
+          "pair": "En direct, à deux",
+          "group": "En direct, en petit groupe"
+        },
+        "language": "Expliqué en français",
+        "reading": "Lecture en arabe"
+      },
+      "outcomesTitle": "Ce que vous saurez faire",
+      "start": {
+        "title": "Commencer",
+        "perLesson": "la séance, en forfait",
+        "perLessonIn": "la séance, dans le forfait de {lessons} séances",
+        "pricePlaceholder": "[PRIX] €",
+        "trial": "Le cours d’essai dure [durée]. L’enseignant vous appelle sur WhatsApp, situe votre niveau et vous propose un rythme.",
+        "choose": "Choisir un créneau"
+      },
+      "ask": "Poser une question",
+      "askMessage": "Bonjour, j’ai une question sur le cours « {course} ».",
+      "syllabusTitle": "Le programme",
+      "syllabusText": "{count, plural, =1 {Une étape.} =2 {Deux étapes.} =3 {Trois étapes.} =4 {Quatre étapes.} =5 {Cinq étapes.} =6 {Six étapes.} other {# étapes.}} L’enseignant ne passe à la suivante que lorsque la précédente est acquise.",
+      "prerequisitesTitle": "Avant de commencer",
+      "materialsTitle": "Les supports",
+      "faqTitle": "Questions sur ce cours",
+      "relatedTitle": "Et après ?",
+      "articlesTitle": "À lire aussi"
+    }
+  },
+  "RichText": {
+    "ayahOne": "Sourate {surah}, verset {from}",
+    "ayahRange": "Sourate {surah}, versets {from} à {to}"
   }
 }

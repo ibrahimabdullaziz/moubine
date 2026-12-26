@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, isStaff } from '@/access'
+import { richTextField } from '@/blocks/richText'
 import { integerField } from '@/fields/number'
 import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
@@ -59,6 +60,9 @@ export const Subjects: CollectionConfig = {
         },
       ],
     },
+    richTextField('body', t('fields.subjectBody'), {
+      admin: { description: t('descriptions.subjectBody') },
+    }),
     seoField(),
     slugField({ from: 'name' }),
     publishedLocalesField(),

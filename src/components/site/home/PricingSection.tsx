@@ -6,6 +6,7 @@ import { SectionHeading } from '@/components/site/SectionHeading'
 import { track } from '@/components/site/track'
 import { ButtonLink } from '@/components/ui/Button'
 import { Link } from '@/components/ui/Link'
+import { lessonsIn } from '@/domain/content/coursePage'
 import type { Locale } from '@/i18n/locales'
 import type { Home, Package } from '@/payload-types'
 
@@ -38,10 +39,9 @@ export async function PricingSection({
           const featured = Boolean(pack.highlighted)
           const choose = t('choose', { name: pack.name })
           // "8x60": eight lessons of 60 minutes, the same in every language and readable in reports.
-          const lessons = pack.lessonMinutes ? Math.round(pack.minutes / pack.lessonMinutes) : 0
           const tracking = track('book', {
             location: 'pricing',
-            package: `${lessons}x${pack.lessonMinutes}`,
+            package: `${lessonsIn(pack)}x${pack.lessonMinutes}`,
           })
           return (
             <PackageCard

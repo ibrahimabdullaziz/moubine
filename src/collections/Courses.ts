@@ -104,10 +104,21 @@ export const Courses: CollectionConfig = {
       admin: { description: t('descriptions.forWhom') },
     },
     {
-      name: 'cover',
-      type: 'upload',
-      relationTo: 'media',
-      label: t('fields.cover'),
+      type: 'row',
+      fields: [
+        {
+          name: 'cover',
+          type: 'upload',
+          relationTo: 'media',
+          label: t('fields.cover'),
+        },
+        {
+          name: 'archText',
+          type: 'text',
+          label: t('fields.archText'),
+          admin: { description: t('descriptions.archText'), rtl: true },
+        },
+      ],
     },
     {
       type: 'tabs',
@@ -133,7 +144,18 @@ export const Courses: CollectionConfig = {
               label: t('fields.syllabus'),
               labels: { singular: t('fields.stage'), plural: t('fields.syllabus') },
               fields: [
-                { name: 'title', type: 'text', required: true, label: t('fields.title') },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'title', type: 'text', required: true, label: t('fields.title') },
+                    {
+                      name: 'glyph',
+                      type: 'text',
+                      label: t('fields.stageGlyph'),
+                      admin: { description: t('descriptions.stageGlyph'), rtl: true },
+                    },
+                  ],
+                },
                 { name: 'description', type: 'textarea', label: t('fields.description') },
               ],
             },
