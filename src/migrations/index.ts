@@ -6,6 +6,7 @@ import * as migration_20261225_174734_booking_schema from './20261225_174734_boo
 import * as migration_20261225_180000_booking_constraints from './20261225_180000_booking_constraints';
 import * as migration_20261225_201857_placeholders from './20261225_201857_placeholders';
 import * as migration_20261225_213222_home_page from './20261225_213222_home_page';
+import * as migration_20261225_221830_courses_pages from './20261225_221830_courses_pages';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261225_213222_home_page.up,
     down: migration_20261225_213222_home_page.down,
-    name: '20261225_213222_home_page'
+    name: '20261225_213222_home_page',
+  },
+  {
+    up: migration_20261225_221830_courses_pages.up,
+    down: migration_20261225_221830_courses_pages.down,
+    name: '20261225_221830_courses_pages'
   },
 ];
