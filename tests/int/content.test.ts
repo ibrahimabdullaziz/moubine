@@ -1,7 +1,13 @@
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { listCourses, listLetters, listTestimonials } from '@/data/queries'
+import {
+  findArchivedCourse,
+  findCourseSlugs,
+  listCourses,
+  listLetters,
+  listTestimonials,
+} from '@/data/queries'
 import { onlyLocalizedChanged } from '@/hooks/revalidate'
 import config from '@/payload.config'
 import type { Course, Subject, User } from '@/payload-types'
@@ -202,6 +208,42 @@ describe('public reads', () => {
       overrideAccess: false,
     })
     expect(anonymous.docs).toEqual([])
+  })
+
+  it('find an archived course by its slug, so its address can move to the subject', async () => {
+    const parent = await subject(tag('archived'))
+    const old = await course(parent.id, `Ancien ${run}`, { archived: true })
+    const live = await course(parent.id, `Actuel ${run}`)
+
+    expect((await findArchivedCourse(payload, 'fr', old.slug!))?.id).toBe(old.id)
+    expect(await findArchivedCourse(payload, 'fr', live.slug!)).toBeNull()
+    expect(await findArchivedCourse(payload, 'ar', old.slug!)).toBeNull()
+  })
+
+  it('give the course address in each published language only', async () => {
+    const parent = await subject(tag('langs'))
+    await payload.update({
+      collection: 'subjects',
+      id: parent.id,
+      locale: 'en',
+      data: { name: `Subject ${run}`, publishedLocales: ['fr', 'en'] },
+    })
+    const doc = await course(parent.id, `Langues ${run}`)
+    await payload.update({
+      collection: 'courses',
+      id: doc.id,
+      locale: 'en',
+      data: {
+        title: `Languages ${run}`,
+        summary: 'For adult beginners.',
+        publishedLocales: ['fr', 'en'],
+      },
+    })
+
+    const slugs = await findCourseSlugs(payload, doc.id, parent.id)
+    expect(slugs.fr).toEqual({ subject: parent.slug, slug: doc.slug })
+    expect(slugs.en?.slug).toBe(`languages-${run}`)
+    expect(slugs.ar).toBeUndefined()
   })
 })
 
