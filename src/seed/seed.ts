@@ -131,12 +131,18 @@ export async function seed(
         level: course.level,
         format: 'individual',
         durationMinutes: 60,
+        archText: course.archText,
         order: index + 1,
         isPlaceholder: true,
       },
       perLocale((l) => ({
         ...pick({ title: course.title, summary: course.summary, forWhom: course.forWhom }, l),
         outcomes: course.outcomes.map((outcome) => ({ text: outcome[l] })),
+        syllabus: course.syllabus?.map((stage) => ({
+          glyph: stage.glyph,
+          title: stage.title[l],
+          description: stage.description[l],
+        })),
       })),
       true,
     )
