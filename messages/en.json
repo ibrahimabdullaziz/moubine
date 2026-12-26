@@ -477,7 +477,10 @@
       "archWord": "Word in the arch",
       "cardLink": "Card link",
       "forWhom": "Who it is for",
-      "tagline": "Line under the price"
+      "tagline": "Line under the price",
+      "archText": "Letters in the arch",
+      "stageGlyph": "Arabic letter or word",
+      "subjectBody": "Page text"
     },
     "descriptions": {
       "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
@@ -534,7 +537,10 @@
       "archWord": "The Arabic word in the card’s arch on the home page. For example قرآن.",
       "cardLink": "The link under the description on the home page. For example “See the Quran courses”.",
       "forWhom": "One line under the course name in lists. For example “Adults, complete beginners”.",
-      "tagline": "Under the price, for example “One a week”."
+      "tagline": "Under the price, for example “One a week”.",
+      "archText": "The Arabic letters in the arch at the top of the course page. For example ا ب ت. Empty, the subject’s word.",
+      "stageGlyph": "Shown large next to the stage, for example ب. Optional.",
+      "subjectBody": "The text of this subject, under its course list: who it is for, how you progress, what makes it different."
     },
     "seo": {
       "label": "Search engines",
@@ -1243,6 +1249,77 @@
     "relation": {
       "student": "student",
       "parent": "parent"
+    },
+    "levelTitle": {
+      "beginner": "Beginners",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
     }
+  },
+  "Courses": {
+    "list": {
+      "metaTitle": "All Quran and Arabic courses | Moubine Institut",
+      "metaDescription": "Quran reading, tajweed, Arabic for adults and children: choose your course, live with a teacher on a WhatsApp video call.",
+      "title": "The courses",
+      "lead": "Live with a teacher, on a WhatsApp video call. Not sure about your level? The teacher finds it during the trial lesson.",
+      "filters": {
+        "label": "Filter the courses",
+        "subject": "Subject",
+        "audience": "For whom",
+        "level": "Level",
+        "all": "All"
+      },
+      "count": "{count, plural, =0 {No course} one {# course} other {# courses}}",
+      "empty": {
+        "title": "No course matches",
+        "text": "That is what the trial lesson is for: the teacher finds your level and points you to the right course.",
+        "reset": "See all courses"
+      }
+    },
+    "subject": {
+      "metaTitle": "{name}: online courses | Moubine Institut",
+      "empty": {
+        "title": "No courses here yet",
+        "text": "The courses of this subject are on their way. Meanwhile, the trial lesson will point you in the right direction."
+      }
+    },
+    "course": {
+      "metaTitle": "{title} | Moubine Institut",
+      "facts": {
+        "duration": "{minutes} min per lesson",
+        "durationMissing": "[Length] per lesson",
+        "rhythm": "One to three a week",
+        "call": "WhatsApp video call",
+        "format": {
+          "individual": "Live, one to one",
+          "pair": "Live, in pairs",
+          "group": "Live, in a small group"
+        },
+        "language": "Explained in French",
+        "reading": "Reading in Arabic"
+      },
+      "outcomesTitle": "What you will be able to do",
+      "start": {
+        "title": "Get started",
+        "perLesson": "per lesson, in a package",
+        "perLessonIn": "per lesson, in the {lessons}-lesson package",
+        "pricePlaceholder": "[PRICE] €",
+        "trial": "The trial lesson lasts [length]. The teacher calls you on WhatsApp, finds your level and suggests a pace.",
+        "choose": "Choose a time"
+      },
+      "ask": "Ask a question",
+      "askMessage": "Hello, I have a question about the course “{course}”.",
+      "syllabusTitle": "The syllabus",
+      "syllabusText": "{count, plural, =1 {One stage.} =2 {Two stages.} =3 {Three stages.} =4 {Four stages.} =5 {Five stages.} =6 {Six stages.} other {# stages.}} The teacher only moves on once the previous one is mastered.",
+      "prerequisitesTitle": "Before you start",
+      "materialsTitle": "Materials",
+      "faqTitle": "Questions about this course",
+      "relatedTitle": "What next?",
+      "articlesTitle": "Further reading"
+    }
+  },
+  "RichText": {
+    "ayahOne": "Surah {surah}, verse {from}",
+    "ayahRange": "Surah {surah}, verses {from} to {to}"
   }
 }

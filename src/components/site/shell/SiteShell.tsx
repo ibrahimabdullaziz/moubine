@@ -5,7 +5,7 @@ import type { LocalizedPage } from '@/i18n/alternates'
 
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
-import { StickyBooking } from './StickyBooking'
+import { StickyBooking, type StickyBookingProps } from './StickyBooking'
 
 /**
  * The frame of every public page: the header, the page's own content in <main id="main"> (the
@@ -28,21 +28,21 @@ export function SiteShell({
 }: {
   page: LocalizedPage
   tone: 'light' | 'dark'
-  stickyBooking?: boolean
+  stickyBooking?: boolean | StickyBookingProps
   /** Off on error pages, which are the same whatever the visitor's language. */
   suggestion?: boolean
   children: ReactNode
 }) {
   return (
     <>
-      <SiteHeader page={page} tone={tone} stickyBooking={stickyBooking} />
+      <SiteHeader page={page} tone={tone} stickyBooking={Boolean(stickyBooking)} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
       <SiteFooter page={page} />
-      {stickyBooking && <StickyBooking />}
+      {stickyBooking && <StickyBooking {...(stickyBooking === true ? {} : stickyBooking)} />}
       {/* Floats over the bottom of the screen, so it comes last in reading and Tab order too. */}
-      {suggestion && <LocaleSuggestion page={page} raised={stickyBooking} />}
+      {suggestion && <LocaleSuggestion page={page} raised={Boolean(stickyBooking)} />}
     </>
   )
 }
