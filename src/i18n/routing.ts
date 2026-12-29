@@ -42,6 +42,7 @@ export const routing = defineRouting({
       en: '/resources/[slug]',
     },
     '/pricing': { fr: '/tarifs', ar: '/pricing', en: '/pricing' },
+    '/about': { fr: '/a-propos', ar: '/about', en: '/about' },
     '/book': { fr: '/reserver', ar: '/book', en: '/book' },
     '/blog': '/blog',
     '/blog/[slug]': '/blog/[slug]',
