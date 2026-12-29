@@ -91,7 +91,7 @@ const CalloutBlock: Block = {
       required: true,
       defaultValue: 'info',
       label: t('blocks.callout.tone'),
-      options: (['info', 'tip', 'warning'] as const).map((value) => ({
+      options: (['info', 'tip', 'example', 'warning'] as const).map((value) => ({
         value,
         label: t(`blocks.callout.tones.${value}`),
       })),

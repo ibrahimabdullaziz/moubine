@@ -105,6 +105,9 @@ export const getCourseSlugs = allLanguages(
 )
 export const getSubjectSlugs = allLanguages('subject-slugs', ['subjects'], q.findSubjectSlugs)
 
+export const getPostSlugs = allLanguages('post-slugs', ['posts'], q.findPostSlugs)
+export const getResourceSlugs = allLanguages('resource-slugs', ['resources'], q.findResourceSlugs)
+
 export const getTeachers = reader('teachers', (p, l, _: [], o) => q.listTeachers(p, l, o))
 export const getTeacher = reader('teachers', (p, l, [slug]: [string], o) =>
   q.findTeacher(p, l, slug, o),

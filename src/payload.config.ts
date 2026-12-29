@@ -30,6 +30,7 @@ import { Resources } from './collections/Resources'
 import { Subjects } from './collections/Subjects'
 import { ContactMessages } from './collections/ContactMessages'
 import { Coupons } from './collections/Coupons'
+import { NewsletterSubscribers } from './collections/NewsletterSubscribers'
 import { Teachers } from './collections/Teachers'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
@@ -99,6 +100,7 @@ export default buildConfig({
     Teachers,
     Coupons,
     ContactMessages,
+    NewsletterSubscribers,
     Posts,
     Pages,
     Faqs,
