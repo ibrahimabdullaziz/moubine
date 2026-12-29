@@ -10,6 +10,7 @@ import * as migration_20261225_221830_courses_pages from './20261225_221830_cour
 import * as migration_20261229_185505_teachers_about from './20261229_185505_teachers_about';
 import * as migration_20261229_193150_pricing_coupons from './20261229_193150_pricing_coupons';
 import * as migration_20261229_213939_contact_legal from './20261229_213939_contact_legal';
+import * as migration_20261229_220659_blog_newsletter from './20261229_220659_blog_newsletter';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261229_213939_contact_legal.up,
     down: migration_20261229_213939_contact_legal.down,
-    name: '20261229_213939_contact_legal'
+    name: '20261229_213939_contact_legal',
+  },
+  {
+    up: migration_20261229_220659_blog_newsletter.up,
+    down: migration_20261229_220659_blog_newsletter.down,
+    name: '20261229_220659_blog_newsletter'
   },
 ];

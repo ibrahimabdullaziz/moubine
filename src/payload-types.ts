@@ -78,6 +78,7 @@ export interface Config {
     teachers: Teacher;
     coupons: Coupon;
     'contact-messages': ContactMessage;
+    'newsletter-subscribers': NewsletterSubscriber;
     posts: Post;
     pages: Page;
     faqs: Faq;
@@ -115,6 +116,7 @@ export interface Config {
     teachers: TeachersSelect<false> | TeachersSelect<true>;
     coupons: CouponsSelect<false> | CouponsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
+    'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
@@ -1034,6 +1036,23 @@ export interface ContactMessage {
   createdAt: string;
 }
 /**
+ * Newsletter sign-ups. An address is active only after the confirmation link received by e-mail is clicked. The date and the text agreed to are kept.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers".
+ */
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  status: 'pending' | 'confirmed' | 'unsubscribed';
+  language: 'fr' | 'ar' | 'en';
+  consentText: string;
+  consentAt: string;
+  confirmedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -1452,6 +1471,10 @@ export interface PayloadLockedDocument {
         value: string | ContactMessage;
       } | null)
     | ({
+        relationTo: 'newsletter-subscribers';
+        value: string | NewsletterSubscriber;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: string | Post;
       } | null)
@@ -1813,6 +1836,20 @@ export interface ContactMessagesSelect<T extends boolean = true> {
   message?: T;
   language?: T;
   emailStatus?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers_select".
+ */
+export interface NewsletterSubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  language?: T;
+  consentText?: T;
+  consentAt?: T;
+  confirmedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

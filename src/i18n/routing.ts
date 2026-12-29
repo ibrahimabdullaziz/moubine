@@ -45,6 +45,9 @@ export const routing = defineRouting({
     '/about': { fr: '/a-propos', ar: '/about', en: '/about' },
     '/book': { fr: '/reserver', ar: '/book', en: '/book' },
     '/blog': '/blog',
+    // Pages opened from the links in the newsletter e-mails: never indexed.
+    '/newsletter/confirm': '/newsletter/confirm',
+    '/newsletter/unsubscribe': '/newsletter/unsubscribe',
     '/blog/[slug]': '/blog/[slug]',
     '/account': { fr: '/compte', ar: '/account', en: '/account' },
     // Linked from every footer; the pages themselves come in plan 15.

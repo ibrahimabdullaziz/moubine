@@ -6,8 +6,10 @@ import {
   findCourseSlugs,
   listCourses,
   listLetters,
+  listPosts,
   listTestimonials,
 } from '@/data/queries'
+import { outline } from '@/seed/lexical'
 import { onlyLocalizedChanged } from '@/hooks/revalidate'
 import config from '@/payload.config'
 import type { Course, Subject, User } from '@/payload-types'
@@ -445,6 +447,129 @@ describe('legal pages', () => {
         overrideAccess: false,
       }),
     ).rejects.toThrow()
+  })
+})
+
+describe('blog posts', () => {
+  let counter = 0
+  async function author() {
+    const doc = await payload.create({
+      collection: 'teachers',
+      locale: 'fr',
+      data: {
+        name: `Auteur ${run} ${++counter}`,
+        gender: 'male',
+        headline: 'Présentation',
+        timezone: 'Europe/Paris',
+        publishedLocales: ['fr'],
+      } as never,
+    })
+    created.push({ collection: 'teachers', id: doc.id })
+    return doc
+  }
+
+  async function post(authorId: string, extra: Record<string, unknown> = {}) {
+    const doc = await payload.create({
+      collection: 'posts',
+      locale: 'fr',
+      data: {
+        title: `Article ${run} ${++counter}`,
+        excerpt: 'La réponse courte.',
+        category: 'method',
+        author: authorId,
+        body: outline([{ heading: 'Par où commencer', text: 'Un paragraphe.' }], 'ltr'),
+        publishedAt: '2027-01-10T00:00:00.000Z',
+        publishedLocales: ['fr'],
+        _status: 'published',
+        ...extra,
+      } as never,
+    })
+    created.push({ collection: 'posts', id: doc.id })
+    return doc
+  }
+
+  it('show in the language they are published in, and in no other', async () => {
+    const writer = await author()
+    const doc = await post(writer.id)
+    const inFrench = await listPostsFor('fr', doc.slug!)
+    const inArabic = await listPostsFor('ar', doc.slug!)
+    const inEnglish = await listPostsFor('en', doc.slug!)
+    expect(inFrench).toHaveLength(1)
+    expect(inArabic).toHaveLength(0)
+    expect(inEnglish).toHaveLength(0)
+  })
+
+  it('keep the update date the author chose, whatever is saved later', async () => {
+    const writer = await author()
+    const doc = await post(writer.id, { contentUpdatedAt: '2027-02-01T00:00:00.000Z' })
+    const saved = await payload.update({
+      collection: 'posts',
+      id: doc.id,
+      locale: 'fr',
+      data: { excerpt: 'Une autre réponse courte.' },
+    })
+    expect(saved.contentUpdatedAt?.slice(0, 10)).toBe('2027-02-01')
+    const untouched = await post(writer.id, { title: `Sans date ${run}` })
+    const resaved = await payload.update({
+      collection: 'posts',
+      id: untouched.id,
+      locale: 'fr',
+      data: { excerpt: 'Encore une.' },
+    })
+    expect(resaved.contentUpdatedAt ?? null).toBeNull()
+  })
+
+  it('do not show a draft to visitors', async () => {
+    const writer = await author()
+    const doc = await post(writer.id, { title: `Brouillon ${run}`, _status: 'draft' })
+    expect(await listPostsFor('fr', doc.slug!)).toHaveLength(0)
+  })
+})
+
+async function listPostsFor(locale: 'fr' | 'ar' | 'en', slug: string) {
+  const { docs } = await listPosts(payload, locale, { limit: 100 })
+  return docs.filter((post) => post.slug === slug)
+}
+
+describe('newsletter subscribers', () => {
+  const email = `lecteur-${run}@example.com`
+  const data = {
+    email,
+    status: 'pending' as const,
+    language: 'fr' as const,
+    consentText: 'J’accepte de recevoir la lettre.',
+    consentAt: '2027-03-01T10:00:00.000Z',
+  }
+
+  it('cannot be created, read or changed through the public API', async () => {
+    await expect(
+      payload.create({ collection: 'newsletter-subscribers', data, overrideAccess: false }),
+    ).rejects.toThrow()
+    const doc = await payload.create({ collection: 'newsletter-subscribers', data })
+    created.push({ collection: 'newsletter-subscribers', id: doc.id })
+    await expect(
+      payload.find({ collection: 'newsletter-subscribers', overrideAccess: false }),
+    ).rejects.toThrow()
+    await expect(
+      payload.update({
+        collection: 'newsletter-subscribers',
+        id: doc.id,
+        data: { status: 'confirmed' },
+        user: staff,
+        overrideAccess: false,
+      }),
+    ).rejects.toThrow()
+    const staffRead = await payload.find({
+      collection: 'newsletter-subscribers',
+      where: { id: { equals: doc.id } },
+      user: staff,
+      overrideAccess: false,
+    })
+    expect(staffRead.docs).toHaveLength(1)
+  })
+
+  it('keeps one row per address', async () => {
+    await expect(payload.create({ collection: 'newsletter-subscribers', data })).rejects.toThrow()
   })
 })
 

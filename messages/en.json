@@ -603,7 +603,8 @@
         "tones": {
           "info": "Information",
           "tip": "Tip",
-          "warning": "Warning"
+          "warning": "Warning",
+          "example": "Example"
         },
         "title": "Title",
         "text": "Text"
@@ -1005,6 +1006,24 @@
         "version": "Raise it with every important change. An order keeps the version number the customer accepted.",
         "updatedOn": "The date shown on the page.",
         "sections": "Anything in [square brackets] is for the institute to fill in with its real details. In the terms of sale, {hours} is replaced by the rescheduling notice from the settings."
+      }
+    },
+    "newsletterSubscribers": {
+      "singular": "Newsletter subscriber",
+      "plural": "Newsletter subscribers",
+      "description": "Newsletter sign-ups. An address is active only after the confirmation link received by e-mail is clicked. The date and the text agreed to are kept.",
+      "fields": {
+        "email": "E-mail",
+        "status": "Status",
+        "language": "Site language",
+        "consentText": "Text accepted",
+        "consentAt": "Agreed on",
+        "confirmedAt": "Confirmed on"
+      },
+      "statuses": {
+        "pending": "Waiting for confirmation",
+        "confirmed": "Confirmed",
+        "unsubscribed": "Unsubscribed"
       }
     }
   },
@@ -1794,5 +1813,122 @@
         }
       ]
     }
+  },
+  "Blog": {
+    "metaTitle": "Blog | Moubine Institut",
+    "metaDescription": "Articles to learn the Quran and Arabic online: reading, understanding, supporting a child. Written and reviewed by our teachers.",
+    "title": "Blog",
+    "lead": "Clear answers to the questions people ask before and while they learn.",
+    "filter": {
+      "label": "Topics",
+      "all": "All"
+    },
+    "categories": {
+      "quran": "Quran",
+      "arabic": "Arabic language",
+      "kids": "Children",
+      "method": "Method"
+    },
+    "empty": {
+      "title": "No articles yet",
+      "text": "The first articles are coming soon. Meanwhile, ask your question on WhatsApp.",
+      "reset": "See all articles"
+    },
+    "pager": {
+      "label": "Pages",
+      "prev": "Previous page",
+      "next": "Next page",
+      "current": "Page {page} of {total}"
+    },
+    "rss": "Follow by RSS",
+    "rssTitle": "Moubine Institut, the blog",
+    "post": {
+      "metaTitle": "{title} | Moubine Institut",
+      "by": "By <author>{name}</author>",
+      "reviewedBy": "reviewed by {reviewer}",
+      "published": "Published on {date}",
+      "updated": "Updated on {date}",
+      "toc": "In this article",
+      "answer": "The short answer",
+      "ctaTitle": "Find your level with a trial lesson",
+      "ask": "Ask a question",
+      "askMessage": "Hello, I have a question after reading the article: {title}",
+      "moreTitle": "Also worth reading"
+    }
+  },
+  "Resources": {
+    "metaTitle": "Free resources | Moubine Institut",
+    "metaDescription": "Free sheets, cards and progress trackers to learn the Quran and Arabic, to download with no account and no e-mail.",
+    "title": "Free resources",
+    "lead": "Sheets, cards and progress trackers to download, with no account and no e-mail needed.",
+    "types": {
+      "pdf": "PDF",
+      "cards": "Cards",
+      "tracker": "Progress tracker"
+    },
+    "open": "See the resource",
+    "empty": {
+      "title": "No resources yet",
+      "text": "The first resources are coming soon. Meanwhile, have a look at our courses."
+    },
+    "page": {
+      "metaTitle": "{title} | Resources | Moubine Institut",
+      "download": "Download",
+      "free": "Free, with no account and no e-mail.",
+      "type": "Format",
+      "subject": "Subject",
+      "level": "Level",
+      "back": "All resources",
+      "moreTitle": "More resources"
+    }
+  },
+  "Newsletter": {
+    "title": "Get new articles",
+    "text": "An e-mail when a new article or resource is published. You can unsubscribe at any time.",
+    "email": "Your e-mail address",
+    "mail": {
+      "subject": "Confirm your sign-up to the Moubine Institut newsletter",
+      "text": "Hello,\n\nTo receive the Moubine Institut newsletter, confirm your sign-up by opening this link:\n\n{link}\n\nThe link is valid for 7 days. If you did not ask for this, ignore this message: you will receive nothing.\n\nMoubine Institut"
+    },
+    "consent": "I agree to receive the Moubine Institut newsletter by e-mail. I can unsubscribe at any time.",
+    "submit": "Subscribe to the newsletter",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "errors": {
+      "email": "Check your e-mail address, for example name@example.com.",
+      "consent": "Tick the box to confirm that you want to receive the newsletter.",
+      "rate": "You have already asked for a confirmation message. Wait a few minutes and try again.",
+      "generic": "The sign-up did not go through. Please try again in a moment."
+    },
+    "success": {
+      "title": "Check your inbox",
+      "text": "We have just sent you a message. Click the link in it to confirm your sign-up. Without confirmation, you will receive nothing."
+    },
+    "confirm": {
+      "metaTitle": "Confirm your sign-up | Moubine Institut",
+      "title": "Confirm your sign-up",
+      "text": "Confirm that {email} should receive the newsletter.",
+      "button": "Confirm my sign-up",
+      "done": {
+        "title": "Sign-up confirmed",
+        "text": "Thank you. You will receive the newsletter at this address."
+      }
+    },
+    "unsubscribe": {
+      "metaTitle": "Unsubscribe | Moubine Institut",
+      "title": "Unsubscribe",
+      "text": "You will no longer receive the newsletter at {email}.",
+      "button": "Unsubscribe me",
+      "done": {
+        "title": "You are unsubscribed",
+        "text": "We will not send the newsletter to this address any more."
+      }
+    },
+    "invalid": {
+      "title": "Invalid or expired link",
+      "text": "This link is no longer valid. Sign up again to get a new confirmation link.",
+      "link": "Back to the blog"
+    },
+    "error": "The operation did not go through. Please try again in a moment."
   }
 }

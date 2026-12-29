@@ -576,3 +576,133 @@ test.describe('legal pages', () => {
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/en\/terms$/)
   })
 })
+
+// Expects the three starter articles of `pnpm seed`, in the three languages with their own slugs.
+test.describe('blog', () => {
+  const slug = 'comment-apprendre-a-lire-le-coran-quand-on-part-de-zero'
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('lists the articles as links, with topics and an RSS feed', async ({ page }) => {
+      await page.goto('/blog')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Blog.title)
+      const main = page.getByRole('main')
+      await expect(main.getByRole('link', { name: /apprendre à lire le Coran/i })).toBeVisible()
+      const filters = page.getByRole('navigation', { name: fr.Blog.filter.label })
+      await expect(filters.getByRole('link')).toHaveCount(5)
+      await expect(filters.getByRole('link', { name: fr.Blog.categories.method })).toHaveAttribute(
+        'rel',
+        /nofollow/,
+      )
+      await expect(page.locator('link[rel=alternate][type="application/rss+xml"]')).toHaveAttribute(
+        'href',
+        /\/blog\/rss\.xml$/,
+      )
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/blog$/)
+    })
+
+    test('keeps a topic out of the canonical, and a later page in it', async ({ page }) => {
+      await page.goto('/blog?categorie=method')
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/blog$/)
+      await page.goto('/blog?page=2')
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/blog\?page=2$/)
+      await expect(page.getByText(fr.Blog.empty.title)).toBeVisible()
+    })
+
+    test('shows an article: short answer first, a table of contents that works, the invitation', async ({
+      page,
+    }) => {
+      await page.goto(`/blog/${slug}`)
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('lire le Coran')
+      const main = page.getByRole('main')
+      await expect(main.locator('#short-answer')).toBeVisible()
+      const toc = page.getByRole('navigation', { name: fr.Blog.post.toc })
+      const targets = await toc
+        .getByRole('link')
+        .evaluateAll((links) =>
+          links.map((link) => (link as HTMLAnchorElement).getAttribute('href')!.slice(1)),
+        )
+      expect(targets.length).toBeGreaterThan(2)
+      for (const id of targets) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1)
+      await expect(main.getByRole('link', { name: fr.Shell.book }).first()).toBeVisible()
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+        'href',
+        new RegExp(`/blog/${slug}$`),
+      )
+      await expect(main.getByRole('textbox', { name: fr.Newsletter.email })).toBeVisible()
+    })
+  })
+
+  test("an article's address belongs to its language: another language's slug is a 404", async ({
+    page,
+  }) => {
+    const english = 'how-to-learn-to-read-the-quran-from-scratch'
+    for (const path of [`/ar/blog/${english}`, `/blog/${english}`, `/en/blog/${slug}`]) {
+      const response = await page.goto(path)
+      expect(response?.status(), path).toBe(404)
+    }
+    expect((await page.goto(`/en/blog/${english}`))?.status()).toBe(200)
+  })
+
+  test('has an RSS feed per language', async ({ request }) => {
+    const french = await request.get('/blog/rss.xml')
+    expect(french.headers()['content-type']).toContain('application/rss+xml')
+    const text = await french.text()
+    expect(text).toContain('<language>fr</language>')
+    expect(text).toContain(`/blog/${slug}`)
+    for (const locale of ['ar', 'en']) {
+      const other = await request.get(`/${locale}/blog/rss.xml`)
+      expect(other.status()).toBe(200)
+      expect(await other.text()).toContain(`<language>${locale}</language>`)
+    }
+  })
+
+  test('fits a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (const path of ['/blog', `/blog/${slug}`, '/ar/blog']) {
+      await page.goto(path)
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow, path).toBeLessThanOrEqual(0)
+    }
+  })
+})
+
+test.describe('resources and newsletter', () => {
+  test('the resources page lists them or says there are none yet, without asking for an e-mail', async ({
+    page,
+  }) => {
+    await page.goto('/ressources')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Resources.title)
+    const main = page.getByRole('main')
+    const items = main.getByRole('article')
+    if ((await items.count()) === 0)
+      await expect(main.getByText(fr.Resources.empty.title)).toBeVisible()
+  })
+
+  test('the sign-up asks for the box to be ticked, then asks to confirm by e-mail', async ({
+    page,
+  }) => {
+    await page.goto('/blog')
+    const email = page.getByLabel(fr.Newsletter.email)
+    await email.fill(`lecteur-${Date.now()}@example.com`)
+    await page.getByRole('button', { name: fr.Newsletter.submit }).click()
+    await expect(page.getByText(fr.Newsletter.errors.consent)).toBeVisible()
+    await expect(page.getByLabel(fr.Newsletter.consent)).not.toBeChecked()
+    await page.getByLabel(fr.Newsletter.consent).check()
+    await page.getByRole('button', { name: fr.Newsletter.submit }).click()
+    await expect(page.getByText(fr.Newsletter.success.title)).toBeVisible()
+  })
+
+  test('a confirmation link that is not valid says so and is kept out of search engines', async ({
+    page,
+  }) => {
+    await page.goto('/newsletter/confirm?token=nope')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Newsletter.invalid.title)
+    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
+    await page.goto('/newsletter/unsubscribe')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Newsletter.invalid.title)
+  })
+})

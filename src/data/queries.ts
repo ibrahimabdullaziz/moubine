@@ -127,7 +127,7 @@ type AllLocales = {
 /** A document's slug in each language it is published in, read once with `locale: 'all'`. */
 async function slugsOf(
   payload: Payload,
-  collection: 'courses' | 'subjects',
+  collection: 'courses' | 'subjects' | 'posts' | 'resources',
   id: string,
 ): Promise<Partial<Record<Locale, string>>> {
   const doc = (await payload
@@ -162,6 +162,16 @@ export async function findCourseSlugs(payload: Payload, id: string, subjectId: s
     if (slug && subjectSlug) segments[locale] = { subject: subjectSlug, slug }
   }
   return segments
+}
+
+/** An article's slug in each language where it is published, for hreflang and the language switcher. */
+export function findPostSlugs(payload: Payload, id: string) {
+  return slugsOf(payload, 'posts', id)
+}
+
+/** The same for a free resource. */
+export function findResourceSlugs(payload: Payload, id: string) {
+  return slugsOf(payload, 'resources', id)
 }
 
 const ACTIVE: Where = { active: { equals: true } }
