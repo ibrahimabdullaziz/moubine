@@ -603,7 +603,8 @@
         "tones": {
           "info": "Information",
           "tip": "Conseil",
-          "warning": "Attention"
+          "warning": "Attention",
+          "example": "Exemple"
         },
         "title": "Titre",
         "text": "Texte"
@@ -1005,6 +1006,24 @@
         "version": "Augmentez-la à chaque changement important. La commande garde le numéro de version que le client a accepté.",
         "updatedOn": "Date affichée sur la page.",
         "sections": "Les passages entre [crochets] sont à compléter avec les informations réelles de l’institut. Dans les conditions de vente, {hours} est remplacé par le délai de report des réglages."
+      }
+    },
+    "newsletterSubscribers": {
+      "singular": "Abonné à la lettre",
+      "plural": "Abonnés à la lettre",
+      "description": "Les inscriptions à la lettre d’information. Une adresse n’est active qu’après le clic sur le lien de confirmation reçu par e-mail. La date et le texte de l’accord sont conservés.",
+      "fields": {
+        "email": "E-mail",
+        "status": "Statut",
+        "language": "Langue du site",
+        "consentText": "Texte accepté",
+        "consentAt": "Accord donné le",
+        "confirmedAt": "Confirmé le"
+      },
+      "statuses": {
+        "pending": "En attente de confirmation",
+        "confirmed": "Confirmé",
+        "unsubscribed": "Désinscrit"
       }
     }
   },
@@ -1794,5 +1813,122 @@
         }
       ]
     }
+  },
+  "Blog": {
+    "metaTitle": "Blog | Moubine Institut",
+    "metaDescription": "Articles pour apprendre le Coran et l’arabe en ligne : lire, comprendre, accompagner un enfant. Écrits et relus par nos enseignants.",
+    "title": "Blog",
+    "lead": "Des réponses claires aux questions que l’on se pose avant et pendant l’apprentissage.",
+    "filter": {
+      "label": "Rubriques",
+      "all": "Toutes"
+    },
+    "categories": {
+      "quran": "Coran",
+      "arabic": "Langue arabe",
+      "kids": "Enfants",
+      "method": "Méthode"
+    },
+    "empty": {
+      "title": "Aucun article pour le moment",
+      "text": "Les premiers articles arrivent bientôt. En attendant, posez votre question sur WhatsApp.",
+      "reset": "Voir tous les articles"
+    },
+    "pager": {
+      "label": "Pages",
+      "prev": "Page précédente",
+      "next": "Page suivante",
+      "current": "Page {page} sur {total}"
+    },
+    "rss": "Suivre par RSS",
+    "rssTitle": "Moubine Institut, le blog",
+    "post": {
+      "metaTitle": "{title} | Moubine Institut",
+      "by": "Par <author>{name}</author>",
+      "reviewedBy": "relu par {reviewer}",
+      "published": "Publié le {date}",
+      "updated": "Mis à jour le {date}",
+      "toc": "Dans cet article",
+      "answer": "La réponse courte",
+      "ctaTitle": "Situez votre niveau avec un cours d’essai",
+      "ask": "Poser une question",
+      "askMessage": "Bonjour, j’ai une question après avoir lu l’article : {title}",
+      "moreTitle": "À lire aussi"
+    }
+  },
+  "Resources": {
+    "metaTitle": "Ressources gratuites | Moubine Institut",
+    "metaDescription": "Fiches, cartes et tableaux de suivi gratuits pour apprendre le Coran et l’arabe, à télécharger sans compte et sans e-mail.",
+    "title": "Ressources gratuites",
+    "lead": "Fiches, cartes et tableaux de suivi à télécharger, sans créer de compte et sans donner votre e-mail.",
+    "types": {
+      "pdf": "PDF",
+      "cards": "Fiches",
+      "tracker": "Tableau de suivi"
+    },
+    "open": "Voir la ressource",
+    "empty": {
+      "title": "Aucune ressource pour le moment",
+      "text": "Les premières ressources arrivent bientôt. En attendant, découvrez nos cours."
+    },
+    "page": {
+      "metaTitle": "{title} | Ressources | Moubine Institut",
+      "download": "Télécharger",
+      "free": "Gratuit, sans compte et sans e-mail.",
+      "type": "Format",
+      "subject": "Matière",
+      "level": "Niveau",
+      "back": "Toutes les ressources",
+      "moreTitle": "Autres ressources"
+    }
+  },
+  "Newsletter": {
+    "title": "Recevoir les nouveaux articles",
+    "text": "Un e-mail quand un nouvel article ou une nouvelle ressource est publié. Vous pouvez vous désinscrire à tout moment.",
+    "email": "Votre adresse e-mail",
+    "mail": {
+      "subject": "Confirmez votre inscription à la lettre de Moubine Institut",
+      "text": "Bonjour,\n\nPour recevoir la lettre d’information de Moubine Institut, confirmez votre inscription en ouvrant ce lien :\n\n{link}\n\nCe lien est valable 7 jours. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : vous ne recevrez rien.\n\nMoubine Institut"
+    },
+    "consent": "J’accepte de recevoir la lettre d’information de Moubine Institut par e-mail. Je peux me désinscrire à tout moment.",
+    "submit": "S’inscrire à la lettre",
+    "sending": "Envoi en cours…",
+    "honeypot": "Laissez ce champ vide",
+    "errors": {
+      "email": "Vérifiez votre adresse e-mail, par exemple nom@exemple.com.",
+      "consent": "Cochez la case pour confirmer que vous voulez recevoir la lettre.",
+      "rate": "Vous avez déjà demandé un message de confirmation. Patientez quelques minutes puis réessayez.",
+      "generic": "L’inscription n’a pas pu se faire. Réessayez dans un moment."
+    },
+    "success": {
+      "title": "Vérifiez votre boîte e-mail",
+      "text": "Nous venons de vous envoyer un message. Cliquez sur le lien qu’il contient pour confirmer votre inscription. Sans confirmation, vous ne recevrez rien."
+    },
+    "confirm": {
+      "metaTitle": "Confirmer l’inscription | Moubine Institut",
+      "title": "Confirmer votre inscription",
+      "text": "Confirmez que l’adresse {email} reçoive la lettre d’information.",
+      "button": "Confirmer mon inscription",
+      "done": {
+        "title": "Inscription confirmée",
+        "text": "Merci. Vous recevrez la lettre d’information à cette adresse."
+      }
+    },
+    "unsubscribe": {
+      "metaTitle": "Se désinscrire | Moubine Institut",
+      "title": "Se désinscrire",
+      "text": "Vous ne recevrez plus la lettre d’information à l’adresse {email}.",
+      "button": "Me désinscrire",
+      "done": {
+        "title": "Vous êtes désinscrit",
+        "text": "Nous n’enverrons plus la lettre d’information à cette adresse."
+      }
+    },
+    "invalid": {
+      "title": "Lien invalide ou expiré",
+      "text": "Ce lien n’est plus valable. Inscrivez-vous de nouveau pour recevoir un nouveau lien de confirmation.",
+      "link": "Retour au blog"
+    },
+    "error": "L’opération n’a pas pu se faire. Réessayez dans un moment."
   }
 }

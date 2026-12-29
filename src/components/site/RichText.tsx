@@ -12,10 +12,16 @@ import { WhatsAppLink } from '@/components/site/WhatsAppLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { cn } from '@/components/ui/cn'
 import { LessonText } from '@/components/ui/LessonText'
+import { headingsOf } from '@/domain/content/blog'
 import { localizedPath } from '@/i18n/alternates'
 import type { Locale } from '@/i18n/locales'
 
 import { courseHref } from './courses/links'
+
+function plainText(node: { text?: string; children?: unknown[] }): string {
+  if (typeof node.text === 'string') return node.text
+  return (node.children ?? []).map((child) => plainText(child as never)).join('')
+}
 
 /** The editor state as Payload stores it, without depending on Lexical's own types here. */
 export type RichTextData = { root: { children: unknown[] } } & Record<string, unknown>
@@ -126,9 +132,26 @@ async function WhatsAppButton({
 
 type Block = SerializedBlockNode<{ blockName?: string | null } & Record<string, unknown>>
 
-function converters(locale: Locale): JSXConvertersFunction<DefaultNodeTypes | Block> {
+type HeadingNode = {
+  tag: string
+  children?: unknown[]
+}
+
+function converters(
+  locale: Locale,
+  ids: Map<string, string[]>,
+): JSXConvertersFunction<DefaultNodeTypes | Block> {
   return ({ defaultConverters }) => ({
     ...defaultConverters,
+    // h2 and h3 carry the address the article's table of contents links to.
+    heading: ({ node, nodesToJSX }) => {
+      const heading = node as unknown as HeadingNode
+      const Tag = heading.tag as 'h2' | 'h3' | 'h4'
+      const children = nodesToJSX({ nodes: heading.children as never })
+      const text = plainText(heading)
+      const id = Tag === 'h4' ? undefined : ids.get(text)?.shift()
+      return <Tag id={id}>{children}</Tag>
+    },
     ...LinkJSXConverter({
       internalDocToHref: ({ linkNode }) => internalHref(linkNode.fields.doc as LinkDoc, locale),
     }),
@@ -152,7 +175,7 @@ function converters(locale: Locale): JSXConvertersFunction<DefaultNodeTypes | Bl
       ayah: ({ node }: { node: Block }) => <Ayah fields={node.fields as unknown as AyahFields} />,
       callout: ({ node }: { node: Block }) => {
         const { tone, title, text } = node.fields as unknown as {
-          tone: 'info' | 'tip' | 'warning'
+          tone: 'info' | 'tip' | 'example' | 'warning'
           title?: string | null
           text: string
         }
@@ -161,7 +184,7 @@ function converters(locale: Locale): JSXConvertersFunction<DefaultNodeTypes | Bl
             className={cn(
               'my-8 rounded-panel p-7',
               tone === 'info' && 'bg-mint',
-              tone === 'tip' && 'bg-gold-pale',
+              (tone === 'tip' || tone === 'example') && 'bg-gold-pale',
               tone === 'warning' && 'border-2 border-gold-dark',
             )}
           >
@@ -202,10 +225,15 @@ export function RichText({
   locale: Locale
   className?: string
 }) {
+  // The addresses of the headings, in order, are the table of contents' (see headingsOf).
+  const ids = new Map<string, string[]>()
+  for (const heading of headingsOf(data)) {
+    ids.set(heading.text, [...(ids.get(heading.text) ?? []), heading.id])
+  }
   return (
     <LexicalRichText
       data={data as never}
-      converters={converters(locale)}
+      converters={converters(locale, ids)}
       disableIndent
       disableTextAlign
       className={cn(
