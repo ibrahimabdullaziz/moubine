@@ -22,6 +22,7 @@ export const INTEGER_COLUMNS = [
   'delta_minutes',
   'capacity',
   'birth_year',
+  'year',
 ] as const
 
 export const integerColumns: SchemaHook = ({ adapter, schema }) => {

@@ -33,6 +33,7 @@ import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 import { integerColumns } from './db/integerColumns'
 import { env } from './env'
+import { About } from './globals/About'
 import { Home } from './globals/Home'
 import { Settings } from './globals/Settings'
 import { WhatsAppTemplates } from './globals/WhatsAppTemplates'
@@ -112,7 +113,7 @@ export default buildConfig({
     Redirects,
     AuditLog,
   ],
-  globals: [Home, Settings, WhatsAppTemplates],
+  globals: [Home, About, Settings, WhatsAppTemplates],
   editor: contentEditor,
   email: emailAdapter(),
   graphQL: { disable: true },

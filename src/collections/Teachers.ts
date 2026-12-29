@@ -1,18 +1,39 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, FieldHook, Validate } from 'payload'
 
-import { anyone, isStaff, isStaffField } from '@/access'
+import { anyone, isStaff, isStaffField, isStaffUser } from '@/access'
 import { richTextField } from '@/blocks/richText'
+import { integerField } from '@/fields/number'
 import { placeholderField } from '@/fields/placeholder'
 import { publishedLocalesField } from '@/fields/publishedLocales'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
 import { validateTimeZone } from '@/fields/validators'
 import { keepWhenReferenced } from '@/hooks/keepReferenced'
-import { t } from '@/i18n/admin'
+import { t, tIn } from '@/i18n/admin'
 import { LOCALES } from '@/i18n/locales'
 
 import { contentHooks } from './content'
 import { GENDERS } from './options'
+
+type Qualification = { verified?: boolean | null; proof?: unknown }
+
+/**
+ * A qualification shows on the site only after the staff saw its proof (plan 13). Visitors,
+ * including the local API without a user, get the verified rows only; staff see every row to
+ * review them.
+ */
+const onlyVerifiedForVisitors: FieldHook = ({ value, req }) => {
+  if (isStaffUser(req.user) || !Array.isArray(value)) return value
+  return (value as Qualification[])
+    .filter((row) => row.verified === true)
+    .map(({ proof: _proof, ...row }) => row)
+}
+
+/** "Verified" needs the proof attached: nobody ticks it on trust. */
+const verifiedNeedsProof: Validate<boolean | null | undefined> = (value, { req, siblingData }) =>
+  !value || (siblingData as Qualification | undefined)?.proof
+    ? true
+    : tIn(req.i18n?.language, 'errors.verifyNeedsProof')
 
 /**
  * A teacher's public profile. The login account is the separate `user` link: the page never
@@ -66,13 +87,62 @@ export const Teachers: CollectionConfig = {
     },
     richTextField('bio', t('fields.bio')),
     {
-      name: 'credentials',
+      name: 'qualifications',
       type: 'array',
-      localized: true,
       label: t('fields.credentials'),
       labels: { singular: t('fields.credential'), plural: t('fields.credentials') },
       admin: { description: t('descriptions.credentials') },
-      fields: [{ name: 'text', type: 'text', required: true, label: t('fields.text') }],
+      // The public sees only what the staff checked against a proof, and never the proof itself.
+      hooks: { afterRead: [onlyVerifiedForVisitors] },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'title',
+              type: 'text',
+              localized: true,
+              required: true,
+              label: t('fields.credentialTitle'),
+            },
+            {
+              name: 'institution',
+              type: 'text',
+              localized: true,
+              required: true,
+              label: t('fields.institution'),
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            integerField({
+              name: 'year',
+              required: true,
+              min: 1900,
+              max: 2100,
+              label: t('fields.year'),
+            }),
+            {
+              name: 'verified',
+              type: 'checkbox',
+              defaultValue: false,
+              label: t('fields.verified'),
+              validate: verifiedNeedsProof,
+              admin: { description: t('descriptions.verified') },
+            },
+          ],
+        },
+        {
+          name: 'proof',
+          type: 'relationship',
+          relationTo: 'private-files',
+          label: t('fields.proof'),
+          access: { read: isStaffField },
+          admin: { description: t('descriptions.credentialProof') },
+        },
+      ],
     },
     {
       type: 'row',

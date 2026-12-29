@@ -41,6 +41,7 @@ export const PrivateFiles: CollectionConfig = {
       options: [
         { value: 'receipt', label: t('privateFiles.kinds.receipt') },
         { value: 'paidFile', label: t('privateFiles.kinds.paidFile') },
+        { value: 'credentialProof', label: t('privateFiles.kinds.credentialProof') },
       ],
     },
     {

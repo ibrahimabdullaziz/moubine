@@ -141,11 +141,13 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'ar' | 'en') | ('fr' | 'ar' | 'en')[];
   globals: {
     home: Home;
+    about: About;
     settings: Setting;
     'whatsapp-templates': WhatsappTemplate;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
     'whatsapp-templates': WhatsappTemplatesSelect<false> | WhatsappTemplatesSelect<true>;
   };
@@ -261,11 +263,21 @@ export interface Teacher {
     [k: string]: unknown;
   } | null;
   /**
-   * Only real, verifiable qualifications and ijazas.
+   * Real degrees and ijazas only. A line shows on the site only once “Verified” is ticked, with the proof attached.
    */
-  credentials?:
+  qualifications?:
     | {
-        text: string;
+        title: string;
+        institution: string;
+        year: number;
+        /**
+         * Tick it after seeing the proof. Without it the line stays hidden on the site.
+         */
+        verified?: boolean | null;
+        /**
+         * A scan of the degree or ijaza. Kept private, never shown on the site.
+         */
+        proof?: (string | null) | PrivateFile;
         id?: string | null;
       }[]
     | null;
@@ -319,6 +331,80 @@ export interface Teacher {
   user?: (string | null) | User;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Never visible to the public. Every download goes through a temporary link.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files".
+ */
+export interface PrivateFile {
+  id: string;
+  kind: 'receipt' | 'paidFile' | 'credentialProof';
+  /**
+   * Only this student and the staff can open the file.
+   */
+  owner?: (string | null) | User;
+  note?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: string;
+  name: string;
+  /**
+   * Only the owner can change a role. An account created on the website is always “Student or parent”.
+   */
+  role: 'owner' | 'staff' | 'teacher' | 'customer';
+  /**
+   * A suspended account can no longer log in.
+   */
+  status: 'active' | 'suspended';
+  /**
+   * In international format, with the country code: +33612345678.
+   */
+  whatsapp?: string | null;
+  preferredLanguage: 'fr' | 'ar' | 'en';
+  /**
+   * Example: Europe/Paris. Times are shown in this time zone.
+   */
+  timezone: string;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  _verified?: boolean | null;
+  _verificationToken?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -444,52 +530,6 @@ export interface Media {
       filename?: string | null;
     };
   };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: string;
-  name: string;
-  /**
-   * Only the owner can change a role. An account created on the website is always “Student or parent”.
-   */
-  role: 'owner' | 'staff' | 'teacher' | 'customer';
-  /**
-   * A suspended account can no longer log in.
-   */
-  status: 'active' | 'suspended';
-  /**
-   * In international format, with the country code: +33612345678.
-   */
-  whatsapp?: string | null;
-  preferredLanguage: 'fr' | 'ar' | 'en';
-  /**
-   * Example: Europe/Paris. Times are shown in this time zone.
-   */
-  timezone: string;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  _verified?: boolean | null;
-  _verificationToken?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -866,34 +906,6 @@ export interface Package {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * Never visible to the public. Every download goes through a temporary link.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "private-files".
- */
-export interface PrivateFile {
-  id: string;
-  kind: 'receipt' | 'paidFile';
-  /**
-   * Only this student and the staff can open the file.
-   */
-  owner?: (string | null) | User;
-  note?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * The hours the teacher can teach, in the time zone on their profile. A range past midnight takes two rows.
@@ -1679,10 +1691,14 @@ export interface TeachersSelect<T extends boolean = true> {
   gender?: T;
   headline?: T;
   bio?: T;
-  credentials?:
+  qualifications?:
     | T
     | {
-        text?: T;
+        title?: T;
+        institution?: T;
+        year?: T;
+        verified?: T;
+        proof?: T;
         id?: T;
       };
   languages?: T;
@@ -2300,6 +2316,90 @@ export interface Home {
   createdAt?: string | null;
 }
 /**
+ * The texts of the “About” page, in the language chosen at the top. An empty field shows the original text.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: string;
+  hero?: {
+    title?: string | null;
+    lead?: string | null;
+  };
+  story?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  method?: {
+    title?: string | null;
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  forWhom?: {
+    title?: string | null;
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  notFor?: {
+    title?: string | null;
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  safeguarding?: {
+    title?: string | null;
+    text?: string | null;
+    /**
+     * The parent holds the account, can sit in, and stays the teacher’s contact. Change these points only if the rule really changes.
+     */
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
@@ -2461,6 +2561,84 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         title?: T;
         faqs?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+      };
+  story?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  method?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  forWhom?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  notFor?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  safeguarding?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
       };
   seo?:
     | T
