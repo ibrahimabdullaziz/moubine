@@ -159,6 +159,13 @@ export async function getPricing(locale: Locale) {
   return unstable_cache(read, ['pricing', locale], { tags: [contentTag('pricing', locale)] })()
 }
 
+export async function getLegal(locale: Locale) {
+  const payload = await payloadClient()
+  const read = () => payload.findGlobal({ slug: 'legal', ...siteRead(locale), depth: 0 })
+  if (await isDraft()) return read()
+  return unstable_cache(read, ['legal', locale], { tags: [contentTag('legal', locale)] })()
+}
+
 export async function getRingLetters(locale: Locale): Promise<Letter[]> {
   const letters = await getLetters(locale)
   return letters.map((letter) => ({

@@ -451,3 +451,128 @@ test.describe('pricing page', () => {
     })
   })
 })
+
+// Expects a WhatsApp number in the settings of the test database (the QR code needs it).
+test.describe('contact page', () => {
+  const messageOf = (href: string | null) =>
+    decodeURIComponent(new URL(href ?? '').searchParams.get('text') ?? '')
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('has the WhatsApp button, the number, the hours and the form', async ({ page }) => {
+      await page.goto('/contact')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Contact.title)
+      const main = page.getByRole('main')
+      const button = main.getByRole('link', { name: fr.Contact.whatsapp.button })
+      expect(messageOf(await button.getAttribute('href'))).toBe(fr.Contact.whatsapp.message)
+      await expect(main.getByText(fr.Contact.whatsapp.hoursLabel, { exact: true })).toBeVisible()
+      await expect(main.getByText(fr.Contact.whatsapp.replyLabel, { exact: true })).toBeVisible()
+      for (const name of ['name', 'email', 'message']) {
+        await expect(main.locator(`[name=${name}]`)).toBeVisible()
+      }
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/contact$/)
+    })
+
+    test('writes the Arabic message in Arabic, and shows the QR code on a computer', async ({
+      page,
+    }) => {
+      await page.goto('/ar/contact')
+      const link = page.getByRole('main').getByRole('link', { name: ar.Contact.whatsapp.button })
+      expect(messageOf(await link.getAttribute('href'))).toBe(ar.Contact.whatsapp.message)
+      await expect(page.getByRole('img', { name: ar.Contact.qr.alt })).toBeVisible()
+    })
+  })
+
+  test('hides the QR code on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/contact')
+    await expect(page.getByRole('img', { name: fr.Contact.qr.alt })).toBeHidden()
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(overflow).toBeLessThanOrEqual(0)
+  })
+
+  test('adds the page the visitor came from to the WhatsApp message', async ({ page }) => {
+    await page.goto('/contact?from=Cours%20de%20tajwid')
+    const link = page.getByRole('main').getByRole('link', { name: fr.Contact.whatsapp.button })
+    await expect
+      .poll(async () => messageOf(await link.getAttribute('href')))
+      .toBe(fr.Contact.whatsapp.messageFrom.replace('{page}', 'Cours de tajwid'))
+  })
+
+  test('shows each mistake under its field and keeps what was typed', async ({ page }) => {
+    await page.goto('/contact')
+    await page.getByLabel(fr.Contact.form.name).fill('Amina')
+    await page.getByLabel(fr.Contact.form.email).fill('pas-un-email')
+    await page.getByRole('button', { name: fr.Contact.form.submit }).click()
+    await expect(page.getByText(fr.Contact.form.errors.email)).toBeVisible()
+    await expect(page.getByText(fr.Contact.form.errors.message)).toBeVisible()
+    await expect(page.getByLabel(fr.Contact.form.name)).toHaveValue('Amina')
+    await expect(page.getByLabel(fr.Contact.form.email)).toHaveValue('pas-un-email')
+  })
+
+  test('confirms a sent message, then slows down a fourth one from the same address', async ({
+    page,
+  }) => {
+    const email = `contact-${Date.now()}@example.com`
+    const send = async (index: number) => {
+      await page.goto('/contact')
+      await page.getByLabel(fr.Contact.form.name).fill('Amina')
+      await page.getByLabel(fr.Contact.form.email).fill(email)
+      await page.getByLabel(fr.Contact.form.message).fill(`Bonjour, question numéro ${index}.`)
+      await page.getByRole('button', { name: fr.Contact.form.submit }).click()
+    }
+    for (const index of [1, 2, 3]) {
+      await send(index)
+      await expect(page.getByText(fr.Contact.form.success.title)).toBeVisible()
+    }
+    await send(4)
+    await expect(page.getByText(fr.Contact.form.errors.rate)).toBeVisible()
+    await expect(page.getByLabel(fr.Contact.form.message)).toHaveValue(
+      'Bonjour, question numéro 4.',
+    )
+  })
+})
+
+test.describe('legal pages', () => {
+  test.use({ javaScriptEnabled: false })
+
+  const pages = [
+    ['/mentions-legales', fr.Legal.legalNotice],
+    ['/conditions-de-vente', fr.Legal.terms],
+    ['/confidentialite', fr.Legal.privacy],
+  ] as const
+
+  for (const [path, content] of pages) {
+    test(`${path} shows its title, version and every section as text`, async ({ page }) => {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(content.title)
+      await expect(page.getByText('Version 1')).toBeVisible()
+      const titles = await page
+        .getByRole('main')
+        .getByRole('heading', { level: 2 })
+        .allTextContents()
+      expect(titles).toEqual(content.sections.map((section) => section.title))
+      await expect(page.getByRole('main').getByText('{hours}')).toHaveCount(0)
+    })
+  }
+
+  test('marks what only the client knows in brackets, and uses the rescheduling notice', async ({
+    page,
+  }) => {
+    await page.goto('/conditions-de-vente')
+    await expect(page.getByText('[raison sociale]').first()).toBeVisible()
+    await expect(page.getByText(/jusqu’à 24 heures avant/)).toBeVisible()
+  })
+
+  test('the Arabic and English pages have their own canonical and text', async ({ page }) => {
+    await page.goto('/ar/privacy')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar.Legal.privacy.title)
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    await page.goto('/en/terms')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.Legal.terms.title)
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/en\/terms$/)
+  })
+})

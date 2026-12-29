@@ -40,6 +40,8 @@ const schema = z
     RESEND_API_KEY: optional(z.string()),
     SMTP_HOST: optional(z.string()),
     SMTP_PORT: optional(z.coerce.number().int().positive()),
+    // Where contact-form messages are e-mailed. Empty: they are only saved in the admin panel.
+    CONTACT_INBOX_EMAIL: optional(z.email({ error: 'is not an email address' })),
 
     R2_ACCOUNT_ID: optional(z.string()),
     R2_ACCESS_KEY_ID: optional(z.string()),

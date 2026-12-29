@@ -225,7 +225,8 @@
         "familyDiscountEnabled": "Family discount",
         "familyDiscountPercent": "Family discount (%)",
         "familyDiscountFrom": "From how many students",
-        "couponsEnabled": "Accept promo codes"
+        "couponsEnabled": "Accept promo codes",
+        "replyTime": "Reply time"
       },
       "descriptions": {
         "whatsappNumber": "The institute’s number in international format: +33612345678. Every WhatsApp button on the site uses it.",
@@ -234,7 +235,8 @@
         "rescheduleNoticeHours": "Up to how many hours before the lesson the student can reschedule or cancel it.",
         "bankTransfer": "Shown only to the logged-in student, on their order page. Never sent on WhatsApp.",
         "familyDiscount": "Off by default. Once on, the pricing page announces it and the computation applies it.",
-        "couponsEnabled": "Off by default: without this box no code is accepted, even an active one."
+        "couponsEnabled": "Off by default: without this box no code is accepted, even an active one.",
+        "replyTime": "Shown on the Contact page. Example: we usually reply within 24 hours."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",
@@ -964,6 +966,46 @@
         "notIncluded": "What is not included",
         "policy": "Rescheduling and validity"
       }
+    },
+    "contactMessages": {
+      "singular": "Contact message",
+      "plural": "Contact messages",
+      "description": "Messages sent from the contact form. They are saved before the e-mail goes out, so none is lost.",
+      "fields": {
+        "email": "E-mail",
+        "message": "Message",
+        "language": "Site language",
+        "emailStatus": "E-mail to the institute"
+      },
+      "statuses": {
+        "pending": "In progress",
+        "sent": "Sent",
+        "failed": "Sending failed",
+        "notConfigured": "No receiving address"
+      },
+      "descriptions": {
+        "emailStatus": "On failure or with no address, the message is still here: reply from this page."
+      }
+    },
+    "legal": {
+      "label": "Legal pages",
+      "description": "Legal notice, terms of sale and privacy, in the language chosen at the top. The starting text is a draft: have a lawyer review it before the first sale.",
+      "tabs": {
+        "legalNotice": "Legal notice",
+        "terms": "Terms of sale",
+        "privacy": "Privacy"
+      },
+      "fields": {
+        "version": "Version",
+        "updatedOn": "Updated on",
+        "sections": "Sections",
+        "section": "Section"
+      },
+      "descriptions": {
+        "version": "Raise it with every important change. An order keeps the version number the customer accepted.",
+        "updatedOn": "The date shown on the page.",
+        "sections": "Anything in [square brackets] is for the institute to fill in with its real details. In the terms of sale, {hours} is replaced by the rescheduling notice from the settings."
+      }
     }
   },
   "Locale": {
@@ -1593,6 +1635,164 @@
     },
     "faq": {
       "title": "Questions about payment"
+    }
+  },
+  "Contact": {
+    "metaTitle": "Contact | Moubine Institut",
+    "metaDescription": "Ask Moubine Institut, online Quran and Arabic lessons, a question: write to us on WhatsApp or with the form, and we answer every message.",
+    "title": "Contact",
+    "lead": "A question before booking? The simplest way is to write to us on WhatsApp: the message is already typed, you only have to send it.",
+    "whatsapp": {
+      "title": "Write on WhatsApp",
+      "button": "Write on WhatsApp",
+      "numberLabel": "WhatsApp number",
+      "numberMissing": "[WhatsApp number]",
+      "hoursLabel": "Reply hours",
+      "hoursMissing": "[Reply hours]",
+      "replyLabel": "Reply time",
+      "replyMissing": "[Reply time]",
+      "message": "Hello, I have a question about Moubine Institut.",
+      "messageFrom": "Hello, I have a question about Moubine Institut, regarding: {page}"
+    },
+    "qr": {
+      "title": "From your computer",
+      "text": "Scan this code with your phone to open the same conversation on WhatsApp.",
+      "alt": "QR code that opens the WhatsApp conversation with the institute"
+    },
+    "form": {
+      "title": "Prefer to write a message?",
+      "text": "Leave your name, your e-mail address and your question. We answer by e-mail.",
+      "name": "Your name",
+      "email": "Your e-mail address",
+      "message": "Your message",
+      "submit": "Send the message",
+      "sending": "Sending…",
+      "honeypot": "Leave this field empty",
+      "errors": {
+        "name": "Enter your name, so we know who to answer.",
+        "email": "Check your e-mail address, for example name@example.com.",
+        "message": "Write your question in a few words (at least 10 characters).",
+        "rate": "You have sent several messages in a row. Please wait a little, or write to us on WhatsApp.",
+        "captcha": "The anti-spam check failed. Reload the page and try again.",
+        "generic": "Your message could not be sent. What you wrote is kept: try again, or write to us on WhatsApp."
+      },
+      "success": {
+        "title": "Message received",
+        "text": "Thank you. We will answer by e-mail as soon as we can."
+      }
+    }
+  },
+  "Legal": {
+    "version": "Version {version}",
+    "updated": "Updated on {date}",
+    "legalNotice": {
+      "metaTitle": "Legal notice | Moubine Institut",
+      "metaDescription": "Legal notice of Moubine Institut, online Quran and Arabic lessons: the site’s publisher, host and intellectual property.",
+      "title": "Legal notice",
+      "sections": [
+        {
+          "title": "Publisher of the site",
+          "text": "Moubine Institut is published by [company name or publisher’s name], [legal form], [full address].\nE-mail: [contact e-mail address].\n[Registration number, if applicable]"
+        },
+        {
+          "title": "Publication director",
+          "text": "[Name of the publication director]"
+        },
+        {
+          "title": "Hosting",
+          "text": "The site is hosted by [name of the host], [address of the host]."
+        },
+        {
+          "title": "Intellectual property",
+          "text": "The texts, images, logo and course materials of this site belong to the publisher unless stated otherwise. Any reproduction without prior written agreement is forbidden."
+        },
+        {
+          "title": "Contact us",
+          "text": "For any question about the site, write to us from the Contact page."
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Terms of sale | Moubine Institut",
+      "metaDescription": "Terms of sale of Moubine Institut: prices, payment, rescheduling and cancelling a lesson, package validity and the right of withdrawal.",
+      "title": "Terms of sale",
+      "sections": [
+        {
+          "title": "Purpose",
+          "text": "These terms cover the sale of online Quran and Arabic lessons by Moubine Institut ([company name]) to individuals. Lessons take place in a video call on WhatsApp, with a teacher."
+        },
+        {
+          "title": "Prices",
+          "text": "Prices are in euros, [tax included, or a VAT-not-applicable mention: to be confirmed], on the Pricing page. The price shown when you order is the price charged."
+        },
+        {
+          "title": "Ordering and payment",
+          "text": "An order is confirmed when payment is received by [payment methods to be confirmed]. A summary is sent by e-mail."
+        },
+        {
+          "title": "Package validity",
+          "text": "A package is valid for [validity period to be confirmed] from [starting point to be confirmed]. Minutes not used by the end of the validity: [rule to be confirmed]."
+        },
+        {
+          "title": "Rescheduling and cancelling a lesson",
+          "text": "A lesson can be moved or cancelled up to {hours} hours before it starts. After that: [rule to be confirmed]."
+        },
+        {
+          "title": "Right of withdrawal",
+          "text": "A consumer normally has 14 days to withdraw from a contract made at a distance. For lessons that start before the end of that period at the consumer’s express request: [terms to be checked by a lawyer]. To use this right, write to [e-mail address]."
+        },
+        {
+          "title": "Refunds",
+          "text": "[Refund policy to be confirmed with the institute.]"
+        },
+        {
+          "title": "Complaints and mediation",
+          "text": "If something goes wrong, write to us first: we look for a solution. A consumer can then use a consumer mediator free of charge: [name and details of the mediator]."
+        },
+        {
+          "title": "Applicable law",
+          "text": "[Applicable law and competent court to be confirmed.]"
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Privacy policy | Moubine Institut",
+      "metaDescription": "How Moubine Institut uses your data: what we collect, why, for how long, who can see it, and your rights.",
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "title": "Who is responsible for your data",
+          "text": "The data controller is [company name or name], [address], [contact e-mail address]."
+        },
+        {
+          "title": "What we collect",
+          "text": "Account: your name, your e-mail address, a protected password and your WhatsApp number.\nStudents: first name, level and goals and, for a child, their age and the parent’s account.\nBookings: lessons, packages and payments.\nMessages: those you send through the contact form."
+        },
+        {
+          "title": "Why",
+          "text": "To create your account, organise lessons, manage your minutes balance and payments, answer your messages and meet our legal obligations."
+        },
+        {
+          "title": "For how long",
+          "text": "[Retention periods to be confirmed.]"
+        },
+        {
+          "title": "Who can see it",
+          "text": "The institute and the student’s teacher. Our technical providers [hosting, e-mail, payment: list to be confirmed] process it on our behalf. Lessons take place on WhatsApp, which has its own terms. We do not sell your data."
+        },
+        {
+          "title": "Children",
+          "text": "A child is registered by a parent or guardian, who manages their account."
+        },
+        {
+          "title": "Your rights",
+          "text": "You can ask for access to your data, to have it corrected or deleted, or object to its use, by writing to [e-mail address]. You can also contact the data protection authority of your country (in France: the CNIL)."
+        },
+        {
+          "title": "Cookies and audience measurement",
+          "text": "The site uses one cookie needed to sign in. It uses no advertising or tracking cookie. [Audience measurement tool: to be confirmed.]"
+        }
+      ]
     }
   }
 }

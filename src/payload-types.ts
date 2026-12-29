@@ -77,6 +77,7 @@ export interface Config {
     subjects: Subject;
     teachers: Teacher;
     coupons: Coupon;
+    'contact-messages': ContactMessage;
     posts: Post;
     pages: Page;
     faqs: Faq;
@@ -113,6 +114,7 @@ export interface Config {
     subjects: SubjectsSelect<false> | SubjectsSelect<true>;
     teachers: TeachersSelect<false> | TeachersSelect<true>;
     coupons: CouponsSelect<false> | CouponsSelect<true>;
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
@@ -145,6 +147,7 @@ export interface Config {
     home: Home;
     about: About;
     pricing: Pricing;
+    legal: Legal;
     settings: Setting;
     'whatsapp-templates': WhatsappTemplate;
   };
@@ -152,6 +155,7 @@ export interface Config {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     pricing: PricingSelect<false> | PricingSelect<true>;
+    legal: LegalSelect<false> | LegalSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
     'whatsapp-templates': WhatsappTemplatesSelect<false> | WhatsappTemplatesSelect<true>;
   };
@@ -1011,6 +1015,25 @@ export interface Coupon {
   createdAt: string;
 }
 /**
+ * Messages sent from the contact form. They are saved before the e-mail goes out, so none is lost.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  language: 'fr' | 'ar' | 'en';
+  /**
+   * On failure or with no address, the message is still here: reply from this page.
+   */
+  emailStatus: 'pending' | 'sent' | 'failed' | 'notConfigured';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -1425,6 +1448,10 @@ export interface PayloadLockedDocument {
         value: string | Coupon;
       } | null)
     | ({
+        relationTo: 'contact-messages';
+        value: string | ContactMessage;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: string | Post;
       } | null)
@@ -1773,6 +1800,19 @@ export interface CouponsSelect<T extends boolean = true> {
   maxUses?: T;
   oncePerAccount?: T;
   active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  message?: T;
+  language?: T;
+  emailStatus?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2518,6 +2558,143 @@ export interface Pricing {
   createdAt?: string | null;
 }
 /**
+ * Legal notice, terms of sale and privacy, in the language chosen at the top. The starting text is a draft: have a lawyer review it before the first sale.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal".
+ */
+export interface Legal {
+  id: string;
+  legalNotice?: {
+    title?: string | null;
+    /**
+     * Raise it with every important change. An order keeps the version number the customer accepted.
+     */
+    version?: number | null;
+    /**
+     * The date shown on the page.
+     */
+    updatedOn?: string | null;
+    /**
+     * Optional. When empty, Google gets the page’s title, summary and image.
+     */
+    seo?: {
+      /**
+       * At most 70 characters. The institute’s name is added automatically.
+       */
+      title?: string | null;
+      /**
+       * At most 170 characters.
+       */
+      description?: string | null;
+      /**
+       * Shown when the link is shared on WhatsApp or Facebook.
+       */
+      ogImage?: (string | null) | Media;
+      /**
+       * The page stays on the site but does not show in search results.
+       */
+      noindex?: boolean | null;
+    };
+    /**
+     * Anything in [square brackets] is for the institute to fill in with its real details. In the terms of sale, {hours} is replaced by the rescheduling notice from the settings.
+     */
+    sections?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  terms?: {
+    title?: string | null;
+    /**
+     * Raise it with every important change. An order keeps the version number the customer accepted.
+     */
+    version?: number | null;
+    /**
+     * The date shown on the page.
+     */
+    updatedOn?: string | null;
+    /**
+     * Optional. When empty, Google gets the page’s title, summary and image.
+     */
+    seo?: {
+      /**
+       * At most 70 characters. The institute’s name is added automatically.
+       */
+      title?: string | null;
+      /**
+       * At most 170 characters.
+       */
+      description?: string | null;
+      /**
+       * Shown when the link is shared on WhatsApp or Facebook.
+       */
+      ogImage?: (string | null) | Media;
+      /**
+       * The page stays on the site but does not show in search results.
+       */
+      noindex?: boolean | null;
+    };
+    /**
+     * Anything in [square brackets] is for the institute to fill in with its real details. In the terms of sale, {hours} is replaced by the rescheduling notice from the settings.
+     */
+    sections?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  privacy?: {
+    title?: string | null;
+    /**
+     * Raise it with every important change. An order keeps the version number the customer accepted.
+     */
+    version?: number | null;
+    /**
+     * The date shown on the page.
+     */
+    updatedOn?: string | null;
+    /**
+     * Optional. When empty, Google gets the page’s title, summary and image.
+     */
+    seo?: {
+      /**
+       * At most 70 characters. The institute’s name is added automatically.
+       */
+      title?: string | null;
+      /**
+       * At most 170 characters.
+       */
+      description?: string | null;
+      /**
+       * Shown when the link is shared on WhatsApp or Facebook.
+       */
+      ogImage?: (string | null) | Media;
+      /**
+       * The page stays on the site but does not show in search results.
+       */
+      noindex?: boolean | null;
+    };
+    /**
+     * Anything in [square brackets] is for the institute to fill in with its real details. In the terms of sale, {hours} is replaced by the rescheduling notice from the settings.
+     */
+    sections?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
@@ -2533,6 +2710,10 @@ export interface Setting {
    * Example: Monday to Saturday, 9 am to 7 pm, Paris time.
    */
   whatsappHours?: string | null;
+  /**
+   * Shown on the Contact page. Example: we usually reply within 24 hours.
+   */
+  replyTime?: string | null;
   social?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -2842,6 +3023,81 @@ export interface PricingSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal_select".
+ */
+export interface LegalSelect<T extends boolean = true> {
+  legalNotice?:
+    | T
+    | {
+        title?: T;
+        version?: T;
+        updatedOn?: T;
+        seo?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              ogImage?: T;
+              noindex?: T;
+            };
+        sections?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  terms?:
+    | T
+    | {
+        title?: T;
+        version?: T;
+        updatedOn?: T;
+        seo?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              ogImage?: T;
+              noindex?: T;
+            };
+        sections?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  privacy?:
+    | T
+    | {
+        title?: T;
+        version?: T;
+        updatedOn?: T;
+        seo?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              ogImage?: T;
+              noindex?: T;
+            };
+        sections?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
@@ -2849,6 +3105,7 @@ export interface SettingsSelect<T extends boolean = true> {
   logo?: T;
   whatsappNumber?: T;
   whatsappHours?: T;
+  replyTime?: T;
   social?:
     | T
     | {
