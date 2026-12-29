@@ -11,6 +11,7 @@ import { directionOf, LOCALES } from '@/i18n/locales'
 import { Link } from '@/i18n/navigation'
 
 const LEGAL = [
+  ['about', '/about'],
   ['contact', '/contact'],
   ['legal', '/legal-notice'],
   ['terms', '/terms'],

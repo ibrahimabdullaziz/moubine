@@ -143,6 +143,14 @@ export async function getHome(locale: Locale) {
   return unstable_cache(read, ['home', locale], { tags: [contentTag('home', locale)] })()
 }
 
+/** The "À propos" page texts in one language (plan 13). Empty fields stay empty, like the home's. */
+export async function getAbout(locale: Locale) {
+  const payload = await payloadClient()
+  const read = () => payload.findGlobal({ slug: 'about', ...siteRead(locale), depth: 0 })
+  if (await isDraft()) return read()
+  return unstable_cache(read, ['about', locale], { tags: [contentTag('about', locale)] })()
+}
+
 export async function getRingLetters(locale: Locale): Promise<Letter[]> {
   const letters = await getLetters(locale)
   return letters.map((letter) => ({

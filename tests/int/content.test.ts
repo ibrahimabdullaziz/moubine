@@ -247,6 +247,78 @@ describe('public reads', () => {
   })
 })
 
+describe('teacher qualifications', () => {
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAHnOcQAAAAABJRU5ErkJggg==',
+    'base64',
+  )
+
+  async function teacher(qualifications: unknown[]) {
+    const doc = await payload.create({
+      collection: 'teachers',
+      locale: 'fr',
+      data: {
+        name: `Enseignant ${run}`,
+        gender: 'female',
+        headline: 'Présentation',
+        timezone: 'Europe/Paris',
+        publishedLocales: ['fr'],
+        qualifications,
+      } as never,
+    })
+    created.push({ collection: 'teachers', id: doc.id })
+    return doc
+  }
+
+  async function proof() {
+    const doc = await payload.create({
+      collection: 'private-files',
+      data: { kind: 'credentialProof' },
+      file: { data: png, mimetype: 'image/png', name: `proof-${run}.png`, size: png.length },
+    })
+    created.push({ collection: 'private-files', id: doc.id })
+    return doc
+  }
+
+  it('cannot be ticked verified without a proof', async () => {
+    await expect(
+      teacher([{ title: 'Ijaza', institution: 'Université', year: 2015, verified: true }]),
+    ).rejects.toThrow()
+  })
+
+  it('show to visitors only once verified, and never with their proof', async () => {
+    const file = await proof()
+    const doc = await teacher([
+      {
+        title: 'Ijaza vérifiée',
+        institution: 'Université',
+        year: 2015,
+        verified: true,
+        proof: file.id,
+      },
+      { title: 'Pas encore vue', institution: 'Ailleurs', year: 2020, verified: false },
+    ])
+
+    const visitor = await payload.findByID({
+      collection: 'teachers',
+      id: doc.id,
+      locale: 'fr',
+      overrideAccess: false,
+    })
+    expect(visitor.qualifications?.map((row) => row.title)).toEqual(['Ijaza vérifiée'])
+    expect(visitor.qualifications?.[0]).not.toHaveProperty('proof')
+
+    const reviewer = await payload.findByID({
+      collection: 'teachers',
+      id: doc.id,
+      locale: 'fr',
+      user: staff,
+      overrideAccess: false,
+    })
+    expect(reviewer.qualifications).toHaveLength(2)
+  })
+})
+
 describe('redirects on slug change', () => {
   it('send the old address to the new one, without chains or loops', async () => {
     const parent = await subject(tag('redir'))

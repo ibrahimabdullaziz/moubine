@@ -175,7 +175,8 @@
       },
       "kinds": {
         "receipt": "Transfer receipt",
-        "paidFile": "Paid file"
+        "paidFile": "Paid file",
+        "credentialProof": "Proof of a degree"
       }
     },
     "auditLog": {
@@ -280,7 +281,8 @@
       "ledgerAppendOnly": "A ledger line is never changed or deleted. Add a line the other way to correct it.",
       "sessionTimes": "The end must be after the start, and the block cannot end before the session.",
       "slotTaken": "This time was just booked. Please choose another one.",
-      "statusTransition": "This status change is not allowed."
+      "statusTransition": "This status change is not allowed.",
+      "verifyNeedsProof": "Attach the proof before ticking “Verified”."
     },
     "subjects": {
       "singular": "Subject",
@@ -480,7 +482,11 @@
       "tagline": "Line under the price",
       "archText": "Letters in the arch",
       "stageGlyph": "Arabic letter or word",
-      "subjectBody": "Page text"
+      "subjectBody": "Page text",
+      "credentialTitle": "Degree or ijaza",
+      "institution": "Institution",
+      "year": "Year",
+      "verified": "Verified"
     },
     "descriptions": {
       "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
@@ -492,7 +498,7 @@
       "archived": "An archived course leaves the site but keeps its history. A course with bookings cannot be deleted, only archived.",
       "gender": "Some families prefer a male or female teacher.",
       "headline": "One line under the name, such as the speciality.",
-      "credentials": "Only real, verifiable qualifications and ijazas.",
+      "credentials": "Real degrees and ijazas only. A line shows on the site only once “Verified” is ticked, with the proof attached.",
       "timezone": "Example: Europe/Paris. Availability is entered in this time zone.",
       "teacherActive": "An inactive teacher no longer shows on the site or takes bookings.",
       "teacherUser": "The account with the “Teacher” role that signs in to the teacher area. Never shown on the site.",
@@ -540,7 +546,9 @@
       "tagline": "Under the price, for example “One a week”.",
       "archText": "The Arabic letters in the arch at the top of the course page. For example ا ب ت. Empty, the subject’s word.",
       "stageGlyph": "Shown large next to the stage, for example ب. Optional.",
-      "subjectBody": "The text of this subject, under its course list: who it is for, how you progress, what makes it different."
+      "subjectBody": "The text of this subject, under its course list: who it is for, how you progress, what makes it different.",
+      "verified": "Tick it after seeing the proof. Without it the line stays hidden on the site.",
+      "credentialProof": "A scan of the degree or ijaza. Kept private, never shown on the site."
     },
     "seo": {
       "label": "Search engines",
@@ -892,6 +900,25 @@
         "institute": "The institute",
         "visitor": "The student"
       }
+    },
+    "about": {
+      "label": "About page",
+      "description": "The texts of the “About” page, in the language chosen at the top. An empty field shows the original text.",
+      "tabs": {
+        "hero": "Top of the page",
+        "story": "Our story",
+        "method": "How we teach",
+        "forWhom": "Who we work with",
+        "notFor": "Who our lessons are not for",
+        "safeguarding": "Protecting children"
+      },
+      "fields": {
+        "items": "Points",
+        "item": "Point"
+      },
+      "descriptions": {
+        "safeguarding": "The parent holds the account, can sit in, and stays the teacher’s contact. Change these points only if the rule really changes."
+      }
     }
   },
   "Locale": {
@@ -1197,7 +1224,8 @@
       "teacher": "Teacher",
       "pricing": "Pricing",
       "blog": "Blog",
-      "account": "My account"
+      "account": "My account",
+      "teachers": "Teachers"
     },
     "book": "Book a trial lesson",
     "bookShort": "Book",
@@ -1218,7 +1246,8 @@
       "contact": "Contact",
       "legal": "Legal notice",
       "terms": "Terms of sale",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "about": "About"
     },
     "breadcrumb": {
       "label": "Breadcrumb",
@@ -1321,5 +1350,135 @@
   "RichText": {
     "ayahOne": "Surah {surah}, verse {from}",
     "ayahRange": "Surah {surah}, verses {from} to {to}"
+  },
+  "About": {
+    "metaTitle": "About Moubine Institut: online Quran and Arabic lessons",
+    "metaDescription": "How Moubine Institut teaches the Quran and Arabic online: a live teacher, WhatsApp video calls, and the parent at the centre of every child’s follow-up.",
+    "title": "About Moubine Institut",
+    "lead": "Moubine Institut teaches the Quran and the Arabic language online to French speakers, live, by video call on WhatsApp.",
+    "story": {
+      "title": "Our story",
+      "text": "[Our story: how the institute began, who founded it and why. To write with the founder.]"
+    },
+    "method": {
+      "title": "How we teach",
+      "items": [
+        {
+          "title": "Live, with a teacher",
+          "text": "At the time you booked, the teacher calls you by WhatsApp video. You need no other app."
+        },
+        {
+          "title": "Always the same person",
+          "text": "The teacher follows your progress from one lesson to the next. They know what you find hard, and when to move on."
+        },
+        {
+          "title": "One step at a time",
+          "text": "The programme is split into steps. The teacher moves on only when the previous one is secure."
+        },
+        {
+          "title": "Explained in French",
+          "text": "Explanations are in French; reading is in Arabic."
+        }
+      ]
+    },
+    "forWhom": {
+      "title": "Who we work with",
+      "items": [
+        {
+          "title": "Adults, even complete beginners",
+          "text": "You can’t read Arabic yet? The course starts with the letters, at your pace."
+        },
+        {
+          "title": "Those who already read",
+          "text": "Tajwid, correcting your recitation, memorising: the teacher places your level during the trial lesson."
+        },
+        {
+          "title": "Children and teenagers",
+          "text": "With a parent nearby. The parent stays the teacher’s contact (see protecting children below)."
+        }
+      ]
+    },
+    "notFor": {
+      "title": "Who our lessons are not for",
+      "items": [
+        {
+          "title": "You are looking for videos to watch alone",
+          "text": "Our lessons are always live with a teacher."
+        },
+        {
+          "title": "You don’t use WhatsApp",
+          "text": "A lesson is a WhatsApp video call: without WhatsApp you can’t take part."
+        },
+        {
+          "title": "[To complete]",
+          "text": "[To complete with the institute: other situations where our lessons do not fit.]"
+        }
+      ]
+    },
+    "safeguarding": {
+      "title": "Protecting children",
+      "text": "When the student is a child, the parent stays in charge of everything.",
+      "items": [
+        {
+          "title": "The account is the parent’s",
+          "text": "The booking, the WhatsApp number and the messages are in the parent’s name. For the child we only ask the first name."
+        },
+        {
+          "title": "The parent can sit in on the lesson",
+          "text": "They can stay next to the child for the whole call."
+        },
+        {
+          "title": "Communication goes through the parent",
+          "text": "The teacher doesn’t contact the child directly; they write to the parent."
+        }
+      ]
+    },
+    "meet": {
+      "title": "Who teaches",
+      "textOne": "Meet the teacher, their background and their verified qualifications.",
+      "textMany": "Meet the teachers, their background and their verified qualifications.",
+      "linkOne": "Meet the teacher",
+      "linkMany": "Meet the teachers"
+    }
+  },
+  "Teachers": {
+    "role": {
+      "male": "Teacher",
+      "female": "Teacher"
+    },
+    "photoAlt": "Photo of {name}",
+    "list": {
+      "metaTitle": "Our teachers | Moubine Institut",
+      "metaDescription": "Moubine Institut’s teachers: their verified qualifications, their subjects, and how to ask them a question.",
+      "title": "Our teachers",
+      "lead": "Every lesson is a live WhatsApp video call with one of them.",
+      "filter": {
+        "label": "Filter teachers",
+        "all": "All",
+        "male": "Male teachers",
+        "female": "Female teachers"
+      },
+      "empty": {
+        "title": "No teacher for this choice",
+        "text": "Book the trial lesson: we point you to the right person.",
+        "reset": "See all teachers"
+      },
+      "none": {
+        "title": "Our teachers are coming soon",
+        "text": "The teachers for this language are not online yet. Meanwhile, the trial lesson points you the right way."
+      },
+      "view": "View profile"
+    },
+    "page": {
+      "metaTitle": "{name}, Quran and Arabic {role} | Moubine Institut",
+      "metaDescription": "{name}, {role} at Moubine Institut: background, verified qualifications and subjects taught.",
+      "bioTitle": "About {name}",
+      "qualificationsTitle": "Degrees and ijazas",
+      "qualificationsNote": "Only degrees whose proof the institute has seen are shown.",
+      "languagesTitle": "Languages",
+      "subjectsTitle": "Subjects",
+      "ask": "Ask a question",
+      "askMessage": "Hello, I have a question for {name}."
+    }
   }
 }
