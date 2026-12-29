@@ -391,3 +391,63 @@ test.describe('teacher and about pages', () => {
     })
   })
 })
+
+// Expects the starter packages of `pnpm seed` (4, 8 and 12 lessons, the 8 highlighted).
+test.describe('pricing page', () => {
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('shows the trial lesson first, then each package with its facts as text', async ({
+      page,
+    }) => {
+      await page.goto('/tarifs')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Pricing.title)
+      const titles = await page.getByRole('heading', { level: 2 }).allTextContents()
+      expect(titles.slice(0, 2)).toEqual([fr.Pricing.trial.title, fr.Pricing.plans.title])
+      const plans = page.getByRole('heading', { level: 3 })
+      await expect(plans.first()).toBeVisible()
+      const main = page.getByRole('main')
+      for (const label of [
+        fr.Pricing.plan.lessons,
+        fr.Pricing.plan.perLesson,
+        fr.Pricing.plan.validity,
+      ]) {
+        await expect(main.getByText(label).first()).toBeVisible()
+      }
+      // Starter packages have no price yet: the placeholder says so, never a 0.
+      await expect(main.locator('[data-placeholder]').first()).toBeVisible()
+      await expect(main.getByText(/0,00\s*€/)).toHaveCount(0)
+    })
+
+    test('has the included lists, the rescheduling rule and the payment questions', async ({
+      page,
+    }) => {
+      await page.goto('/ar/pricing')
+      const titles = await page.getByRole('heading', { level: 2 }).allTextContents()
+      for (const title of [
+        ar.Pricing.included.title,
+        ar.Pricing.notIncluded.title,
+        ar.Pricing.policy.title,
+        ar.Pricing.faq.title,
+      ]) {
+        expect(titles).toContain(title)
+      }
+      await expect(page.locator('details').first()).toHaveAttribute('open', '')
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/ar\/pricing$/)
+    })
+  })
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 800 } })
+
+    test('never scrolls sideways', async ({ page }) => {
+      for (const path of ['/tarifs', '/ar/pricing', '/en/pricing']) {
+        await page.goto(path)
+        const extra = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(extra, path).toBeLessThanOrEqual(0)
+      }
+    })
+  })
+})
