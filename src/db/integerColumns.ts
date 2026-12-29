@@ -27,6 +27,9 @@ export const INTEGER_COLUMNS = [
   'discount_value',
   'pricing_family_discount_percent',
   'pricing_family_discount_from',
+  'legal_notice_version',
+  'terms_version',
+  'privacy_version',
 ] as const
 
 export const integerColumns: SchemaHook = ({ adapter, schema }) => {

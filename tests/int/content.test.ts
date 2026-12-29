@@ -367,6 +367,87 @@ describe('coupons', () => {
   })
 })
 
+describe('contact messages', () => {
+  const data = {
+    name: 'Amina',
+    email: `amina-${run}@example.com`,
+    message: 'Bonjour, une question sur les cours.',
+    language: 'fr' as const,
+    emailStatus: 'pending' as const,
+  }
+
+  it('cannot be created or read through the public API, only staff read them', async () => {
+    await expect(
+      payload.create({ collection: 'contact-messages', data, overrideAccess: false }),
+    ).rejects.toThrow()
+    await expect(
+      payload.create({ collection: 'contact-messages', data, user: staff, overrideAccess: false }),
+    ).rejects.toThrow()
+
+    const doc = await payload.create({ collection: 'contact-messages', data })
+    created.push({ collection: 'contact-messages', id: doc.id })
+
+    await expect(
+      payload.find({ collection: 'contact-messages', overrideAccess: false }),
+    ).rejects.toThrow()
+    const staffRead = await payload.find({
+      collection: 'contact-messages',
+      where: { id: { equals: doc.id } },
+      user: staff,
+      overrideAccess: false,
+    })
+    expect(staffRead.docs).toHaveLength(1)
+  })
+
+  it('cannot be changed by anyone through the API, so the log of messages stays true', async () => {
+    const doc = await payload.create({ collection: 'contact-messages', data })
+    created.push({ collection: 'contact-messages', id: doc.id })
+    await expect(
+      payload.update({
+        collection: 'contact-messages',
+        id: doc.id,
+        data: { message: 'changé' },
+        user: staff,
+        overrideAccess: false,
+      }),
+    ).rejects.toThrow()
+  })
+})
+
+describe('legal pages', () => {
+  it('start from the draft text of each language, with a version number', async () => {
+    for (const locale of ['fr', 'ar', 'en'] as const) {
+      const legal = await payload.findGlobal({ slug: 'legal', locale, fallbackLocale: false })
+      expect(legal.terms?.version).toBe(1)
+      expect(legal.terms?.sections?.length).toBeGreaterThan(5)
+      expect(legal.privacy?.title).toBeTruthy()
+    }
+  })
+
+  it('are readable by visitors and changeable by staff only', async () => {
+    const read = await payload.findGlobal({ slug: 'legal', overrideAccess: false })
+    expect(read.privacy?.title).toBeTruthy()
+    await expect(
+      payload.updateGlobal({
+        slug: 'legal',
+        data: { terms: { version: 2 } },
+        overrideAccess: false,
+      }),
+    ).rejects.toThrow()
+  })
+
+  it('refuse a version that is not a whole number', async () => {
+    await expect(
+      payload.updateGlobal({
+        slug: 'legal',
+        data: { terms: { version: 1.5 } },
+        user: staff,
+        overrideAccess: false,
+      }),
+    ).rejects.toThrow()
+  })
+})
+
 describe('redirects on slug change', () => {
   it('send the old address to the new one, without chains or loops', async () => {
     const parent = await subject(tag('redir'))

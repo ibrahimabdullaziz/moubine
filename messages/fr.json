@@ -225,7 +225,8 @@
         "familyDiscountEnabled": "Réduction famille",
         "familyDiscountPercent": "Réduction famille (%)",
         "familyDiscountFrom": "À partir de combien d’élèves",
-        "couponsEnabled": "Accepter les codes promo"
+        "couponsEnabled": "Accepter les codes promo",
+        "replyTime": "Délai de réponse"
       },
       "descriptions": {
         "whatsappNumber": "Le numéro de l’institut, au format international : +33612345678. Tous les boutons WhatsApp du site l’utilisent.",
@@ -234,7 +235,8 @@
         "rescheduleNoticeHours": "Jusqu’à combien d’heures avant le cours l’élève peut le déplacer ou l’annuler.",
         "bankTransfer": "Visible seulement par l’élève connecté, sur la page de sa commande. Jamais envoyé sur WhatsApp.",
         "familyDiscount": "Désactivée par défaut. Une fois activée, la page des tarifs l’annonce et le calcul la applique.",
-        "couponsEnabled": "Désactivé par défaut : sans cette case, aucun code n’est accepté, même actif."
+        "couponsEnabled": "Désactivé par défaut : sans cette case, aucun code n’est accepté, même actif.",
+        "replyTime": "Affiché sur la page Contact. Exemple : nous répondons en général sous 24 heures."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",
@@ -964,6 +966,46 @@
         "notIncluded": "Ce qui n’est pas inclus",
         "policy": "Report et validité"
       }
+    },
+    "contactMessages": {
+      "singular": "Message de contact",
+      "plural": "Messages de contact",
+      "description": "Les messages envoyés depuis le formulaire de contact. Ils sont enregistrés avant l’envoi de l’e-mail : aucun ne se perd.",
+      "fields": {
+        "email": "E-mail",
+        "message": "Message",
+        "language": "Langue du site",
+        "emailStatus": "E-mail à l’institut"
+      },
+      "statuses": {
+        "pending": "En cours",
+        "sent": "Envoyé",
+        "failed": "Échec de l’envoi",
+        "notConfigured": "Pas d’adresse de réception"
+      },
+      "descriptions": {
+        "emailStatus": "Échec ou pas d’adresse : le message est quand même ici, répondez depuis cette page."
+      }
+    },
+    "legal": {
+      "label": "Pages légales",
+      "description": "Mentions légales, conditions de vente et confidentialité, dans la langue choisie en haut. Le texte d’origine est un brouillon : faites-le relire par un juriste avant la première vente.",
+      "tabs": {
+        "legalNotice": "Mentions légales",
+        "terms": "Conditions de vente",
+        "privacy": "Confidentialité"
+      },
+      "fields": {
+        "version": "Version",
+        "updatedOn": "Mis à jour le",
+        "sections": "Sections",
+        "section": "Section"
+      },
+      "descriptions": {
+        "version": "Augmentez-la à chaque changement important. La commande garde le numéro de version que le client a accepté.",
+        "updatedOn": "Date affichée sur la page.",
+        "sections": "Les passages entre [crochets] sont à compléter avec les informations réelles de l’institut. Dans les conditions de vente, {hours} est remplacé par le délai de report des réglages."
+      }
     }
   },
   "Locale": {
@@ -1593,6 +1635,164 @@
     },
     "faq": {
       "title": "Questions sur les paiements"
+    }
+  },
+  "Contact": {
+    "metaTitle": "Contact | Moubine Institut",
+    "metaDescription": "Posez votre question à Moubine Institut, cours de Coran et d’arabe en ligne : écrivez-nous sur WhatsApp ou par le formulaire, nous répondons à chaque message.",
+    "title": "Contact",
+    "lead": "Une question avant de réserver ? Le plus simple est de nous écrire sur WhatsApp : le message est déjà prêt, il ne reste qu’à l’envoyer.",
+    "whatsapp": {
+      "title": "Écrire sur WhatsApp",
+      "button": "Écrire sur WhatsApp",
+      "numberLabel": "Numéro WhatsApp",
+      "numberMissing": "[Numéro WhatsApp]",
+      "hoursLabel": "Heures de réponse",
+      "hoursMissing": "[Heures de réponse]",
+      "replyLabel": "Délai de réponse",
+      "replyMissing": "[Délai de réponse]",
+      "message": "Bonjour, j’ai une question sur Moubine Institut.",
+      "messageFrom": "Bonjour, j’ai une question sur Moubine Institut, à propos de : {page}"
+    },
+    "qr": {
+      "title": "Depuis votre ordinateur",
+      "text": "Scannez ce code avec votre téléphone pour ouvrir la même conversation sur WhatsApp.",
+      "alt": "Code QR qui ouvre la conversation WhatsApp avec l’institut"
+    },
+    "form": {
+      "title": "Vous préférez écrire un message ?",
+      "text": "Laissez votre nom, votre adresse e-mail et votre question. Nous répondons par e-mail.",
+      "name": "Votre nom",
+      "email": "Votre adresse e-mail",
+      "message": "Votre message",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours…",
+      "honeypot": "Laissez ce champ vide",
+      "errors": {
+        "name": "Indiquez votre nom, pour que nous sachions à qui répondre.",
+        "email": "Vérifiez votre adresse e-mail, par exemple nom@exemple.com.",
+        "message": "Écrivez votre question en quelques mots (10 caractères au moins).",
+        "rate": "Vous avez envoyé plusieurs messages à la suite. Patientez un peu, ou écrivez-nous sur WhatsApp.",
+        "captcha": "La vérification anti-spam a échoué. Rechargez la page et réessayez.",
+        "generic": "Votre message n’a pas pu être envoyé. Ce que vous avez écrit est conservé : réessayez, ou écrivez-nous sur WhatsApp."
+      },
+      "success": {
+        "title": "Message reçu",
+        "text": "Merci. Nous vous répondons par e-mail dès que possible."
+      }
+    }
+  },
+  "Legal": {
+    "version": "Version {version}",
+    "updated": "Mise à jour le {date}",
+    "legalNotice": {
+      "metaTitle": "Mentions légales | Moubine Institut",
+      "metaDescription": "Mentions légales de Moubine Institut, cours de Coran et d’arabe en ligne : éditeur du site, hébergeur et propriété intellectuelle.",
+      "title": "Mentions légales",
+      "sections": [
+        {
+          "title": "Éditeur du site",
+          "text": "Moubine Institut est édité par [raison sociale ou nom de l’éditeur], [forme juridique], [adresse complète].\nAdresse e-mail : [adresse e-mail de contact].\n[Numéro d’immatriculation, si applicable]"
+        },
+        {
+          "title": "Directeur de la publication",
+          "text": "[Nom du directeur de la publication]"
+        },
+        {
+          "title": "Hébergement",
+          "text": "Le site est hébergé par [nom de l’hébergeur], [adresse de l’hébergeur]."
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "text": "Les textes, images, logo et supports de cours de ce site appartiennent à l’éditeur, sauf mention contraire. Toute reproduction sans accord écrit préalable est interdite."
+        },
+        {
+          "title": "Nous contacter",
+          "text": "Pour toute question sur le site, écrivez-nous depuis la page Contact."
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Conditions de vente | Moubine Institut",
+      "metaDescription": "Conditions de vente de Moubine Institut : prix, paiement, report et annulation d’une séance, validité des forfaits, droit de rétractation.",
+      "title": "Conditions de vente",
+      "sections": [
+        {
+          "title": "Objet",
+          "text": "Ces conditions encadrent la vente de cours de Coran et d’arabe en ligne par Moubine Institut ([raison sociale]) aux particuliers. Les séances se déroulent en appel vidéo sur WhatsApp, avec un enseignant."
+        },
+        {
+          "title": "Prix",
+          "text": "Les prix sont indiqués en euros, [toutes taxes comprises, ou mention de TVA non applicable : à confirmer], sur la page Tarifs. Le prix affiché au moment de la commande est le prix facturé."
+        },
+        {
+          "title": "Commande et paiement",
+          "text": "La commande est confirmée à la réception du paiement par [moyens de paiement à confirmer]. Un récapitulatif est envoyé par e-mail."
+        },
+        {
+          "title": "Validité des forfaits",
+          "text": "Un forfait est valable [durée de validité à confirmer] à compter de [point de départ à confirmer]. Les minutes non utilisées à la fin de la validité : [règle à confirmer]."
+        },
+        {
+          "title": "Report et annulation d’une séance",
+          "text": "Une séance peut être déplacée ou annulée jusqu’à {hours} heures avant son début. Passé ce délai : [règle à confirmer]."
+        },
+        {
+          "title": "Droit de rétractation",
+          "text": "Le consommateur dispose en principe de 14 jours pour se rétracter d’un contrat conclu à distance. Pour des séances qui commencent avant la fin de ce délai à sa demande expresse : [modalités à faire valider par un juriste]. Pour exercer ce droit, écrivez à [adresse e-mail]."
+        },
+        {
+          "title": "Remboursement",
+          "text": "[Politique de remboursement à confirmer avec l’institut.]"
+        },
+        {
+          "title": "Réclamations et médiation",
+          "text": "En cas de difficulté, écrivez-nous d’abord : nous cherchons une solution. Le consommateur peut ensuite recourir gratuitement à un médiateur de la consommation : [nom et coordonnées du médiateur]."
+        },
+        {
+          "title": "Droit applicable",
+          "text": "[Droit applicable et juridiction compétente à confirmer.]"
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Politique de confidentialité | Moubine Institut",
+      "metaDescription": "Comment Moubine Institut utilise vos données : ce que nous collectons, pourquoi, combien de temps, qui y a accès, et vos droits.",
+      "title": "Politique de confidentialité",
+      "sections": [
+        {
+          "title": "Qui est responsable de vos données",
+          "text": "Le responsable du traitement est [raison sociale ou nom], [adresse], [adresse e-mail de contact]."
+        },
+        {
+          "title": "Ce que nous collectons",
+          "text": "Compte : votre nom, votre adresse e-mail, un mot de passe protégé et votre numéro WhatsApp.\nÉlèves : le prénom, le niveau et les objectifs et, pour un enfant, son âge et le compte du parent.\nRéservations : les séances, les forfaits et les paiements.\nMessages : ceux que vous envoyez par le formulaire de contact."
+        },
+        {
+          "title": "Pourquoi",
+          "text": "Pour créer votre compte, organiser les séances, gérer votre solde de minutes et vos paiements, répondre à vos messages et respecter nos obligations légales."
+        },
+        {
+          "title": "Combien de temps",
+          "text": "[Durées de conservation à confirmer.]"
+        },
+        {
+          "title": "Qui y a accès",
+          "text": "L’institut et l’enseignant de l’élève. Nos prestataires techniques [hébergement, e-mail, paiement : liste à confirmer] les traitent pour notre compte. Les séances ont lieu sur WhatsApp, qui a ses propres conditions. Nous ne vendons pas vos données."
+        },
+        {
+          "title": "Les enfants",
+          "text": "L’inscription d’un enfant est faite par un parent ou un tuteur, qui gère son compte."
+        },
+        {
+          "title": "Vos droits",
+          "text": "Vous pouvez demander l’accès à vos données, leur correction ou leur suppression, ou vous opposer à leur traitement, en écrivant à [adresse e-mail]. Vous pouvez aussi saisir l’autorité de protection des données de votre pays (en France : la CNIL)."
+        },
+        {
+          "title": "Cookies et mesure d’audience",
+          "text": "Le site utilise un cookie nécessaire à la connexion. Il n’utilise ni cookie publicitaire ni cookie de suivi. [Outil de mesure d’audience : à confirmer.]"
+        }
+      ]
     }
   }
 }

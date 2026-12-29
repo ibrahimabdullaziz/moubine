@@ -52,6 +52,13 @@ export const Settings: GlobalConfig = {
       admin: { description: t('settings.descriptions.whatsappHours') },
     },
     {
+      name: 'replyTime',
+      type: 'text',
+      localized: true,
+      label: t('settings.fields.replyTime'),
+      admin: { description: t('settings.descriptions.replyTime') },
+    },
+    {
       name: 'social',
       type: 'group',
       label: t('settings.fields.social'),
