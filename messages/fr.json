@@ -220,14 +220,21 @@
         "bankName": "Banque",
         "iban": "IBAN",
         "bic": "BIC",
-        "transferNote": "Instructions de virement"
+        "transferNote": "Instructions de virement",
+        "pricing": "Tarifs et réductions",
+        "familyDiscountEnabled": "Réduction famille",
+        "familyDiscountPercent": "Réduction famille (%)",
+        "familyDiscountFrom": "À partir de combien d’élèves",
+        "couponsEnabled": "Accepter les codes promo"
       },
       "descriptions": {
         "whatsappNumber": "Le numéro de l’institut, au format international : +33612345678. Tous les boutons WhatsApp du site l’utilisent.",
         "whatsappHours": "Exemple : du lundi au samedi, de 9 h à 19 h, heure de Paris.",
         "bookingMode": "WhatsApp : les élèves demandent un créneau sur WhatsApp. En ligne : ils réservent eux-mêmes sur le site.",
         "rescheduleNoticeHours": "Jusqu’à combien d’heures avant le cours l’élève peut le déplacer ou l’annuler.",
-        "bankTransfer": "Visible seulement par l’élève connecté, sur la page de sa commande. Jamais envoyé sur WhatsApp."
+        "bankTransfer": "Visible seulement par l’élève connecté, sur la page de sa commande. Jamais envoyé sur WhatsApp.",
+        "familyDiscount": "Désactivée par défaut. Une fois activée, la page des tarifs l’annonce et le calcul la applique.",
+        "couponsEnabled": "Désactivé par défaut : sans cette case, aucun code n’est accepté, même actif."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",
@@ -282,7 +289,9 @@
       "sessionTimes": "La fin doit être après le début, et le blocage ne peut pas finir avant la séance.",
       "slotTaken": "Ce créneau vient d’être réservé. Choisissez-en un autre.",
       "statusTransition": "Ce changement de statut n’est pas permis.",
-      "verifyNeedsProof": "Joignez le justificatif avant de cocher « Vérifié »."
+      "verifyNeedsProof": "Joignez le justificatif avant de cocher « Vérifié ».",
+      "couponPercent": "Un pourcentage va de 1 à 100.",
+      "couponDates": "La fin doit être après le début."
     },
     "subjects": {
       "singular": "Matière",
@@ -919,6 +928,42 @@
       "descriptions": {
         "safeguarding": "Le parent est titulaire du compte, peut assister à la séance, et reste le contact de l’enseignant. Modifiez ces points seulement si la règle change vraiment."
       }
+    },
+    "coupons": {
+      "singular": "Code promo",
+      "plural": "Codes promo",
+      "description": "Désactivés par défaut. Le calcul se fait toujours sur le serveur, jamais dans le navigateur.",
+      "fields": {
+        "code": "Code",
+        "kind": "Type",
+        "value": "Valeur",
+        "startsAt": "Début",
+        "endsAt": "Fin",
+        "maxUses": "Utilisations maximum",
+        "oncePerAccount": "Une fois par compte",
+        "active": "Actif"
+      },
+      "descriptions": {
+        "code": "Lettres et chiffres sans espaces. Écrit en majuscules automatiquement.",
+        "value": "Pourcentage de 1 à 100, ou montant en centimes (500 = 5,00 €).",
+        "maxUses": "Vide : sans limite.",
+        "active": "Un code reste inactif tant que vous ne cochez pas cette case."
+      },
+      "kinds": {
+        "percent": "Pourcentage",
+        "fixed": "Montant fixe"
+      }
+    },
+    "pricing": {
+      "label": "Page Tarifs",
+      "description": "Les textes de la page des tarifs, dans la langue choisie en haut. Les prix viennent des forfaits. Un champ vide affiche le texte d’origine.",
+      "tabs": {
+        "hero": "Haut de page",
+        "trial": "Cours d’essai",
+        "included": "Ce qui est inclus",
+        "notIncluded": "Ce qui n’est pas inclus",
+        "policy": "Report et validité"
+      }
     }
   },
   "Locale": {
@@ -1479,6 +1524,75 @@
       "subjectsTitle": "Matières",
       "ask": "Poser une question",
       "askMessage": "Bonjour, j’ai une question pour {name}."
+    }
+  },
+  "Pricing": {
+    "metaTitle": "Tarifs : forfaits de cours de Coran et d’arabe | Moubine Institut",
+    "metaDescription": "Les forfaits de séances de Moubine Institut : nombre de séances, durée, prix de chaque séance et validité, affichés clairement.",
+    "title": "Les tarifs",
+    "lead": "Vous achetez un nombre de séances et vous les placez quand vous voulez. Le prix de chaque séance est calculé à partir du forfait.",
+    "trial": {
+      "title": "Commencez par un cours d’essai",
+      "text": "Avant de choisir un forfait, essayez : l’enseignant vous appelle sur WhatsApp, situe votre niveau et vous propose un rythme. Durée et prix : [à confirmer]."
+    },
+    "plans": {
+      "title": "Les forfaits",
+      "empty": {
+        "title": "Les forfaits arrivent bientôt",
+        "text": "En attendant, le cours d’essai vous oriente."
+      }
+    },
+    "plan": {
+      "lessons": "Séances",
+      "lessonLength": "Durée d’une séance",
+      "perLesson": "Prix par séance",
+      "validity": "Valable",
+      "minutes": "{minutes} min",
+      "days": "{days, plural, one {# jour} other {# jours}}",
+      "perLessonMissing": "[PRIX] €"
+    },
+    "included": {
+      "title": "Ce qui est inclus",
+      "items": [
+        {
+          "title": "Des séances en direct",
+          "text": "Chaque séance est un appel vidéo WhatsApp avec l’enseignant."
+        },
+        {
+          "title": "Le même enseignant",
+          "text": "Il suit votre progression d’une séance à l’autre."
+        },
+        {
+          "title": "Vos horaires",
+          "text": "Vous placez vos séances sur les créneaux libres, pendant la durée de validité du forfait."
+        }
+      ]
+    },
+    "notIncluded": {
+      "title": "Ce qui n’est pas inclus",
+      "items": [
+        {
+          "title": "Les séances enregistrées",
+          "text": "Il n’y en a pas : toutes les séances sont en direct."
+        },
+        {
+          "title": "[À compléter]",
+          "text": "[À compléter avec l’institut : supports, frais ou services non compris.]"
+        }
+      ]
+    },
+    "policy": {
+      "title": "Report et validité",
+      "text": "Vous pouvez déplacer une séance jusqu’à {hours} h avant l’heure prévue. Un forfait est valable pendant la durée indiquée sur sa fiche. [Règles pour les séances non utilisées : à confirmer avec l’institut.]",
+      "textNoHours": "Un forfait est valable pendant la durée indiquée sur sa fiche. [Règles de report et pour les séances non utilisées : à confirmer avec l’institut.]",
+      "link": "Lire les conditions de vente"
+    },
+    "family": {
+      "title": "Réduction famille",
+      "text": "{percent} % de réduction dès {members} élèves de la même famille."
+    },
+    "faq": {
+      "title": "Questions sur les paiements"
     }
   }
 }

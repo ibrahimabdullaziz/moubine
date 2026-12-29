@@ -220,14 +220,21 @@
         "bankName": "Bank",
         "iban": "IBAN",
         "bic": "BIC",
-        "transferNote": "Transfer instructions"
+        "transferNote": "Transfer instructions",
+        "pricing": "Prices and discounts",
+        "familyDiscountEnabled": "Family discount",
+        "familyDiscountPercent": "Family discount (%)",
+        "familyDiscountFrom": "From how many students",
+        "couponsEnabled": "Accept promo codes"
       },
       "descriptions": {
         "whatsappNumber": "The institute’s number in international format: +33612345678. Every WhatsApp button on the site uses it.",
         "whatsappHours": "Example: Monday to Saturday, 9 am to 7 pm, Paris time.",
         "bookingMode": "WhatsApp: students ask for a slot on WhatsApp. Online: they book a slot themselves on the site.",
         "rescheduleNoticeHours": "Up to how many hours before the lesson the student can reschedule or cancel it.",
-        "bankTransfer": "Shown only to the logged-in student, on their order page. Never sent on WhatsApp."
+        "bankTransfer": "Shown only to the logged-in student, on their order page. Never sent on WhatsApp.",
+        "familyDiscount": "Off by default. Once on, the pricing page announces it and the computation applies it.",
+        "couponsEnabled": "Off by default: without this box no code is accepted, even an active one."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",
@@ -282,7 +289,9 @@
       "sessionTimes": "The end must be after the start, and the block cannot end before the session.",
       "slotTaken": "This time was just booked. Please choose another one.",
       "statusTransition": "This status change is not allowed.",
-      "verifyNeedsProof": "Attach the proof before ticking “Verified”."
+      "verifyNeedsProof": "Attach the proof before ticking “Verified”.",
+      "couponPercent": "A percentage goes from 1 to 100.",
+      "couponDates": "The end must be after the start."
     },
     "subjects": {
       "singular": "Subject",
@@ -919,6 +928,42 @@
       "descriptions": {
         "safeguarding": "The parent holds the account, can sit in, and stays the teacher’s contact. Change these points only if the rule really changes."
       }
+    },
+    "coupons": {
+      "singular": "Promo code",
+      "plural": "Promo codes",
+      "description": "Off by default. The discount is always computed on the server, never in the browser.",
+      "fields": {
+        "code": "Code",
+        "kind": "Type",
+        "value": "Value",
+        "startsAt": "Starts",
+        "endsAt": "Ends",
+        "maxUses": "Maximum uses",
+        "oncePerAccount": "Once per account",
+        "active": "Active"
+      },
+      "descriptions": {
+        "code": "Letters and digits, no spaces. Turned into capitals automatically.",
+        "value": "A percentage from 1 to 100, or an amount in cents (500 = €5.00).",
+        "maxUses": "Empty: no limit.",
+        "active": "A code stays off until you tick this box."
+      },
+      "kinds": {
+        "percent": "Percentage",
+        "fixed": "Fixed amount"
+      }
+    },
+    "pricing": {
+      "label": "Pricing page",
+      "description": "The pricing page texts, in the language chosen at the top. Prices come from the packages. An empty field shows the original text.",
+      "tabs": {
+        "hero": "Top of the page",
+        "trial": "Trial lesson",
+        "included": "What is included",
+        "notIncluded": "What is not included",
+        "policy": "Rescheduling and validity"
+      }
     }
   },
   "Locale": {
@@ -1479,6 +1524,75 @@
       "subjectsTitle": "Subjects",
       "ask": "Ask a question",
       "askMessage": "Hello, I have a question for {name}."
+    }
+  },
+  "Pricing": {
+    "metaTitle": "Prices: Quran and Arabic lesson packages | Moubine Institut",
+    "metaDescription": "Moubine Institut’s lesson packages: number of lessons, length, price per lesson and validity, shown plainly.",
+    "title": "Prices",
+    "lead": "You buy a number of lessons and place them when you like. The price of each lesson is computed from the package.",
+    "trial": {
+      "title": "Start with a trial lesson",
+      "text": "Before choosing a package, try one: the teacher calls you on WhatsApp, places your level and suggests a pace. Length and price: [to be confirmed]."
+    },
+    "plans": {
+      "title": "The packages",
+      "empty": {
+        "title": "Packages are coming soon",
+        "text": "Meanwhile, the trial lesson points you the right way."
+      }
+    },
+    "plan": {
+      "lessons": "Lessons",
+      "lessonLength": "Lesson length",
+      "perLesson": "Price per lesson",
+      "validity": "Valid for",
+      "minutes": "{minutes} min",
+      "days": "{days, plural, one {# day} other {# days}}",
+      "perLessonMissing": "[PRICE] €"
+    },
+    "included": {
+      "title": "What is included",
+      "items": [
+        {
+          "title": "Live lessons",
+          "text": "Every lesson is a WhatsApp video call with the teacher."
+        },
+        {
+          "title": "The same teacher",
+          "text": "They follow your progress from one lesson to the next."
+        },
+        {
+          "title": "Your own times",
+          "text": "You place your lessons on the free times, during the package’s validity."
+        }
+      ]
+    },
+    "notIncluded": {
+      "title": "What is not included",
+      "items": [
+        {
+          "title": "Recorded lessons",
+          "text": "There are none: every lesson is live."
+        },
+        {
+          "title": "[To complete]",
+          "text": "[To complete with the institute: materials, fees or services not included.]"
+        }
+      ]
+    },
+    "policy": {
+      "title": "Rescheduling and validity",
+      "text": "You can move a lesson up to {hours} h before it starts. A package is valid for the time shown on its card. [Rules for unused lessons: to be confirmed with the institute.]",
+      "textNoHours": "A package is valid for the time shown on its card. [Rules for rescheduling and unused lessons: to be confirmed with the institute.]",
+      "link": "Read the terms of sale"
+    },
+    "family": {
+      "title": "Family discount",
+      "text": "{percent}% off from {members} students in the same family."
+    },
+    "faq": {
+      "title": "Questions about payment"
     }
   }
 }

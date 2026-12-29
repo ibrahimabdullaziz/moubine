@@ -1,4 +1,4 @@
-import type { Field, GlobalConfig } from 'payload'
+import type { GlobalConfig } from 'payload'
 
 import ar from '../../messages/ar.json'
 import en from '../../messages/en.json'
@@ -8,48 +8,12 @@ import { anyone, isStaff } from '@/access'
 import { seoField } from '@/fields/seo'
 import { revalidateLocalizedGlobal } from '@/hooks/revalidate'
 import { t } from '@/i18n/admin'
-import { DEFAULT_LOCALE, isLocale } from '@/i18n/locales'
+
+import { messageFields } from './messageFields'
 
 type AboutMessages = typeof fr.About
-type Pick = (about: AboutMessages) => string | readonly object[]
 
-const DEFAULTS: Record<string, AboutMessages> = { fr: fr.About, ar: ar.About, en: en.About }
-
-/**
- * A field's starting text in the language being edited, from messages/{locale}.json "About": the
- * panel shows what the site shows, and the site falls back to the same text for an empty field.
- */
-function fromMessages(pick: Pick) {
-  return ({ locale }: { locale?: string }) =>
-    structuredClone(pick(DEFAULTS[isLocale(locale) ? locale : DEFAULT_LOCALE]!)) as never
-}
-
-function text(name: 'title' | 'lead' | 'text', pick: Pick, long = false): Field {
-  const base = {
-    name,
-    localized: true,
-    label: t(`home.fields.${name}`),
-    defaultValue: fromMessages(pick),
-  }
-  return long ? { ...base, type: 'textarea' } : { ...base, type: 'text' }
-}
-
-function items(pick: Pick, description?: ReturnType<typeof t>): Field {
-  return {
-    name: 'items',
-    type: 'array',
-    localized: true,
-    maxRows: 8,
-    label: t('about.fields.items'),
-    labels: { singular: t('about.fields.item'), plural: t('about.fields.items') },
-    defaultValue: fromMessages(pick),
-    admin: description ? { description } : undefined,
-    fields: [
-      { name: 'title', type: 'text', required: true, label: t('home.fields.title') },
-      { name: 'text', type: 'textarea', required: true, label: t('home.fields.text') },
-    ],
-  }
-}
+const { text, items } = messageFields<AboutMessages>({ fr: fr.About, ar: ar.About, en: en.About })
 
 /**
  * The "À propos" page's own texts (plan 13), section by section, in each language. Every field

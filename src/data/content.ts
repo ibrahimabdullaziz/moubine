@@ -151,6 +151,14 @@ export async function getAbout(locale: Locale) {
   return unstable_cache(read, ['about', locale], { tags: [contentTag('about', locale)] })()
 }
 
+/** The pricing page texts in one language (plan 14); the prices come from the packages. */
+export async function getPricing(locale: Locale) {
+  const payload = await payloadClient()
+  const read = () => payload.findGlobal({ slug: 'pricing', ...siteRead(locale), depth: 0 })
+  if (await isDraft()) return read()
+  return unstable_cache(read, ['pricing', locale], { tags: [contentTag('pricing', locale)] })()
+}
+
 export async function getRingLetters(locale: Locale): Promise<Letter[]> {
   const letters = await getLetters(locale)
   return letters.map((letter) => ({

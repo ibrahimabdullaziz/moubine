@@ -8,6 +8,7 @@ import * as migration_20261225_201857_placeholders from './20261225_201857_place
 import * as migration_20261225_213222_home_page from './20261225_213222_home_page';
 import * as migration_20261225_221830_courses_pages from './20261225_221830_courses_pages';
 import * as migration_20261229_185505_teachers_about from './20261229_185505_teachers_about';
+import * as migration_20261229_193150_pricing_coupons from './20261229_193150_pricing_coupons';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261229_185505_teachers_about.up,
     down: migration_20261229_185505_teachers_about.down,
-    name: '20261229_185505_teachers_about'
+    name: '20261229_185505_teachers_about',
+  },
+  {
+    up: migration_20261229_193150_pricing_coupons.up,
+    down: migration_20261229_193150_pricing_coupons.down,
+    name: '20261229_193150_pricing_coupons'
   },
 ];

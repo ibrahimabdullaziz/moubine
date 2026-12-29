@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, isLoggedInField, isOwner } from '@/access'
+import { integerField } from '@/fields/number'
 import { validateHttpsUrl, validatePhone } from '@/fields/validators'
 import { revalidateSharedGlobal } from '@/hooks/revalidate'
 import { t, type AdminKey } from '@/i18n/admin'
@@ -113,6 +114,46 @@ export const Settings: GlobalConfig = {
           max: 120,
           label: t('settings.fields.trialMinutes'),
           admin: { condition: (_, siblingData) => Boolean(siblingData?.trialEnabled) },
+        },
+      ],
+    },
+    {
+      name: 'pricing',
+      type: 'group',
+      label: t('settings.fields.pricing'),
+      fields: [
+        {
+          name: 'familyDiscountEnabled',
+          type: 'checkbox',
+          defaultValue: false,
+          label: t('settings.fields.familyDiscountEnabled'),
+          admin: { description: t('settings.descriptions.familyDiscount') },
+        },
+        {
+          type: 'row',
+          fields: [
+            integerField({
+              name: 'familyDiscountPercent',
+              defaultValue: 10,
+              min: 1,
+              max: 100,
+              label: t('settings.fields.familyDiscountPercent'),
+            }),
+            integerField({
+              name: 'familyDiscountFrom',
+              defaultValue: 2,
+              min: 2,
+              max: 10,
+              label: t('settings.fields.familyDiscountFrom'),
+            }),
+          ],
+        },
+        {
+          name: 'couponsEnabled',
+          type: 'checkbox',
+          defaultValue: false,
+          label: t('settings.fields.couponsEnabled'),
+          admin: { description: t('settings.descriptions.couponsEnabled') },
         },
       ],
     },

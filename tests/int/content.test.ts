@@ -319,6 +319,54 @@ describe('teacher qualifications', () => {
   })
 })
 
+describe('coupons', () => {
+  it('start switched off, are written in capitals, and are invisible to visitors', async () => {
+    const doc = await payload.create({
+      collection: 'coupons',
+      data: { code: ` bienvenue${run} `, kind: 'percent', discountValue: 10 },
+    })
+    created.push({ collection: 'coupons', id: doc.id })
+    expect(doc.code).toBe(`BIENVENUE${run}`)
+    expect(doc.active).toBe(false)
+
+    await expect(
+      payload.find({
+        collection: 'coupons',
+        where: { id: { equals: doc.id } },
+        overrideAccess: false,
+      }),
+    ).rejects.toThrow()
+    const staffRead = await payload.find({
+      collection: 'coupons',
+      where: { id: { equals: doc.id } },
+      user: staff,
+      overrideAccess: false,
+    })
+    expect(staffRead.docs).toHaveLength(1)
+  })
+
+  it('refuse a percentage above 100 and an end before the start', async () => {
+    await expect(
+      payload.create({
+        collection: 'coupons',
+        data: { code: `TROP${run}`, kind: 'percent', discountValue: 150 },
+      }),
+    ).rejects.toThrow()
+    await expect(
+      payload.create({
+        collection: 'coupons',
+        data: {
+          code: `DATES${run}`,
+          kind: 'fixed',
+          discountValue: 500,
+          startsAt: '2027-03-10T00:00:00Z',
+          endsAt: '2027-03-01T00:00:00Z',
+        },
+      }),
+    ).rejects.toThrow()
+  })
+})
+
 describe('redirects on slug change', () => {
   it('send the old address to the new one, without chains or loops', async () => {
     const parent = await subject(tag('redir'))

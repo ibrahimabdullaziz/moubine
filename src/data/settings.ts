@@ -19,6 +19,12 @@ export const getPublicSettings = cache(
         whatsappNumber: settings.whatsappNumber || null,
         sessionMinutes: settings.booking?.sessionMinutes ?? null,
         rescheduleNoticeHours: settings.booking?.rescheduleNoticeHours ?? null,
+        trialEnabled: settings.booking?.trialEnabled ?? true,
+        familyDiscount: {
+          enabled: Boolean(settings.pricing?.familyDiscountEnabled),
+          percent: settings.pricing?.familyDiscountPercent ?? 0,
+          from: settings.pricing?.familyDiscountFrom ?? 2,
+        },
       }
     },
     ['public-settings'],
