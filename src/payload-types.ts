@@ -76,6 +76,7 @@ export interface Config {
     courses: Course;
     subjects: Subject;
     teachers: Teacher;
+    coupons: Coupon;
     posts: Post;
     pages: Page;
     faqs: Faq;
@@ -111,6 +112,7 @@ export interface Config {
     courses: CoursesSelect<false> | CoursesSelect<true>;
     subjects: SubjectsSelect<false> | SubjectsSelect<true>;
     teachers: TeachersSelect<false> | TeachersSelect<true>;
+    coupons: CouponsSelect<false> | CouponsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
@@ -142,12 +144,14 @@ export interface Config {
   globals: {
     home: Home;
     about: About;
+    pricing: Pricing;
     settings: Setting;
     'whatsapp-templates': WhatsappTemplate;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
+    pricing: PricingSelect<false> | PricingSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
     'whatsapp-templates': WhatsappTemplatesSelect<false> | WhatsappTemplatesSelect<true>;
   };
@@ -976,6 +980,37 @@ export interface MessageLog {
   createdAt: string;
 }
 /**
+ * Off by default. The discount is always computed on the server, never in the browser.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons".
+ */
+export interface Coupon {
+  id: string;
+  /**
+   * Letters and digits, no spaces. Turned into capitals automatically.
+   */
+  code: string;
+  kind: 'percent' | 'fixed';
+  /**
+   * A percentage from 1 to 100, or an amount in cents (500 = €5.00).
+   */
+  discountValue: number;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  /**
+   * Empty: no limit.
+   */
+  maxUses?: number | null;
+  oncePerAccount?: boolean | null;
+  /**
+   * A code stays off until you tick this box.
+   */
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -1386,6 +1421,10 @@ export interface PayloadLockedDocument {
         value: string | Teacher;
       } | null)
     | ({
+        relationTo: 'coupons';
+        value: string | Coupon;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: string | Post;
       } | null)
@@ -1718,6 +1757,22 @@ export interface TeachersSelect<T extends boolean = true> {
   isPlaceholder?: T;
   active?: T;
   user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons_select".
+ */
+export interface CouponsSelect<T extends boolean = true> {
+  code?: T;
+  kind?: T;
+  discountValue?: T;
+  startsAt?: T;
+  endsAt?: T;
+  maxUses?: T;
+  oncePerAccount?: T;
+  active?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2400,6 +2455,69 @@ export interface About {
   createdAt?: string | null;
 }
 /**
+ * The pricing page texts, in the language chosen at the top. Prices come from the packages. An empty field shows the original text.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing".
+ */
+export interface Pricing {
+  id: string;
+  hero?: {
+    title?: string | null;
+    lead?: string | null;
+  };
+  trial?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  included?: {
+    title?: string | null;
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  notIncluded?: {
+    title?: string | null;
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  policy?: {
+    title?: string | null;
+  };
+  /**
+   * Optional. When empty, Google gets the page’s title, summary and image.
+   */
+  seo?: {
+    /**
+     * At most 70 characters. The institute’s name is added automatically.
+     */
+    title?: string | null;
+    /**
+     * At most 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared on WhatsApp or Facebook.
+     */
+    ogImage?: (string | null) | Media;
+    /**
+     * The page stays on the site but does not show in search results.
+     */
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
@@ -2433,6 +2551,18 @@ export interface Setting {
     rescheduleNoticeHours: number;
     trialEnabled?: boolean | null;
     trialMinutes?: number | null;
+  };
+  pricing?: {
+    /**
+     * Off by default. Once on, the pricing page announces it and the computation applies it.
+     */
+    familyDiscountEnabled?: boolean | null;
+    familyDiscountPercent?: number | null;
+    familyDiscountFrom?: number | null;
+    /**
+     * Off by default: without this box no code is accepted, even an active one.
+     */
+    couponsEnabled?: boolean | null;
   };
   /**
    * Shown only to the logged-in student, on their order page. Never sent on WhatsApp.
@@ -2654,6 +2784,64 @@ export interface AboutSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing_select".
+ */
+export interface PricingSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+      };
+  trial?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  included?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  notIncluded?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  policy?:
+    | T
+    | {
+        title?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
@@ -2677,6 +2865,14 @@ export interface SettingsSelect<T extends boolean = true> {
         rescheduleNoticeHours?: T;
         trialEnabled?: T;
         trialMinutes?: T;
+      };
+  pricing?:
+    | T
+    | {
+        familyDiscountEnabled?: T;
+        familyDiscountPercent?: T;
+        familyDiscountFrom?: T;
+        couponsEnabled?: T;
       };
   bankTransfer?:
     | T

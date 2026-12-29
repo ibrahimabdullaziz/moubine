@@ -28,6 +28,7 @@ import { PrivateFiles } from './collections/PrivateFiles'
 import { Redirects } from './collections/Redirects'
 import { Resources } from './collections/Resources'
 import { Subjects } from './collections/Subjects'
+import { Coupons } from './collections/Coupons'
 import { Teachers } from './collections/Teachers'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
@@ -35,6 +36,7 @@ import { integerColumns } from './db/integerColumns'
 import { env } from './env'
 import { About } from './globals/About'
 import { Home } from './globals/Home'
+import { Pricing } from './globals/Pricing'
 import { Settings } from './globals/Settings'
 import { WhatsAppTemplates } from './globals/WhatsAppTemplates'
 import { contentEditor } from './blocks/richText'
@@ -93,6 +95,7 @@ export default buildConfig({
     Courses,
     Subjects,
     Teachers,
+    Coupons,
     Posts,
     Pages,
     Faqs,
@@ -113,7 +116,7 @@ export default buildConfig({
     Redirects,
     AuditLog,
   ],
-  globals: [Home, About, Settings, WhatsAppTemplates],
+  globals: [Home, About, Pricing, Settings, WhatsAppTemplates],
   editor: contentEditor,
   email: emailAdapter(),
   graphQL: { disable: true },
