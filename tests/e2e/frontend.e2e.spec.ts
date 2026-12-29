@@ -324,3 +324,70 @@ test.describe('course pages', () => {
     })
   })
 })
+
+// Expects the starter content of `pnpm seed`: one placeholder teacher.
+test.describe('teacher and about pages', () => {
+  test('with one teacher, the list address leads to their page with a temporary redirect', async ({
+    request,
+  }) => {
+    const moved = await request.get('/enseignants', { maxRedirects: 0 })
+    expect(moved.status()).toBe(307)
+    expect(moved.headers().location).toMatch(/\/enseignants\/[a-z0-9-]+$/)
+    expect((await request.get('/enseignants/inconnu')).status()).toBe(404)
+  })
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('a teacher page has one title, both buttons, and the same address in each language', async ({
+      page,
+    }) => {
+      await page.goto('/enseignants')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+      await expect(page.locator('a[data-main-action]')).toHaveAttribute('href', '/reserver')
+      const ask = page.getByRole('link', { name: fr.Teachers.page.ask })
+      await expect(ask).toHaveAttribute('href', /^https:\/\/wa\.me\/|^\/contact|wa\.me/)
+      await expect(page.locator('link[rel=alternate][hreflang=ar]')).toHaveAttribute(
+        'href',
+        /\/ar\/teachers\/[a-z0-9-]+$/,
+      )
+    })
+
+    test('the About page has its sections, the child protection one linkable, and a footer link', async ({
+      page,
+    }) => {
+      await page.goto('/a-propos')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.About.title)
+      const titles = await page.getByRole('heading', { level: 2 }).allTextContents()
+      for (const title of [
+        fr.About.story.title,
+        fr.About.method.title,
+        fr.About.forWhom.title,
+        fr.About.notFor.title,
+        fr.About.safeguarding.title,
+      ]) {
+        expect(titles).toContain(title)
+      }
+      await expect(page.locator('section#protection')).toBeVisible()
+      await expect(
+        page.getByRole('contentinfo').getByRole('link', { name: fr.Shell.footer.about }),
+      ).toHaveAttribute('href', '/a-propos')
+      await page.goto('/ar/about')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar.About.title)
+    })
+  })
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 800 } })
+
+    test('they never scroll sideways', async ({ page }) => {
+      for (const path of ['/enseignants/nom-de-lenseignant', '/a-propos', '/ar/about']) {
+        await page.goto(path)
+        const extra = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(extra, path).toBeLessThanOrEqual(0)
+      }
+    })
+  })
+})
