@@ -175,7 +175,8 @@
       },
       "kinds": {
         "receipt": "Reçu de virement",
-        "paidFile": "Fichier payant"
+        "paidFile": "Fichier payant",
+        "credentialProof": "Justificatif de diplôme"
       }
     },
     "auditLog": {
@@ -280,7 +281,8 @@
       "ledgerAppendOnly": "Un mouvement de solde ne se modifie ni ne se supprime. Ajoutez une ligne inverse pour corriger.",
       "sessionTimes": "La fin doit être après le début, et le blocage ne peut pas finir avant la séance.",
       "slotTaken": "Ce créneau vient d’être réservé. Choisissez-en un autre.",
-      "statusTransition": "Ce changement de statut n’est pas permis."
+      "statusTransition": "Ce changement de statut n’est pas permis.",
+      "verifyNeedsProof": "Joignez le justificatif avant de cocher « Vérifié »."
     },
     "subjects": {
       "singular": "Matière",
@@ -480,7 +482,11 @@
       "tagline": "Phrase sous le prix",
       "archText": "Lettres dans l’arche",
       "stageGlyph": "Lettre ou mot arabe",
-      "subjectBody": "Texte de la page"
+      "subjectBody": "Texte de la page",
+      "credentialTitle": "Diplôme ou ijaza",
+      "institution": "Établissement",
+      "year": "Année",
+      "verified": "Vérifié"
     },
     "descriptions": {
       "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
@@ -492,7 +498,7 @@
       "archived": "Un cours archivé disparaît du site mais garde son historique. Un cours avec des réservations ne peut pas être supprimé, seulement archivé.",
       "gender": "Certaines familles préfèrent un enseignant ou une enseignante.",
       "headline": "Une ligne sous le nom, par exemple la spécialité.",
-      "credentials": "Uniquement des diplômes et ijazas réels et vérifiables.",
+      "credentials": "Uniquement des diplômes et ijazas réels. Une ligne n’apparaît sur le site qu’une fois « Vérifié » coché, avec le justificatif joint.",
       "timezone": "Exemple : Europe/Paris. Les disponibilités sont saisies dans ce fuseau.",
       "teacherActive": "Un enseignant inactif n’apparaît plus sur le site et ne reçoit plus de réservations.",
       "teacherUser": "Le compte avec le rôle « Enseignant » qui se connecte à l’espace enseignant. Jamais affiché sur le site.",
@@ -540,7 +546,9 @@
       "tagline": "Sous le prix, par exemple « Une par semaine ».",
       "archText": "Les lettres arabes dans l’arche, en haut de la page du cours. Par exemple ا ب ت. Vide, le mot de la matière.",
       "stageGlyph": "Affiché en grand à côté de l’étape, par exemple ب. Facultatif.",
-      "subjectBody": "Le texte propre à cette matière, sous la liste des cours. Pour qui, comment on avance, ce qui la rend différente."
+      "subjectBody": "Le texte propre à cette matière, sous la liste des cours. Pour qui, comment on avance, ce qui la rend différente.",
+      "verified": "À cocher après avoir vu le justificatif. Sans cette case, la ligne reste invisible sur le site.",
+      "credentialProof": "Scan du diplôme ou de l’ijaza. Gardé en privé, jamais affiché sur le site."
     },
     "seo": {
       "label": "Référencement",
@@ -892,6 +900,25 @@
         "institute": "L’institut",
         "visitor": "L’élève"
       }
+    },
+    "about": {
+      "label": "Page À propos",
+      "description": "Les textes de la page « À propos », dans la langue choisie en haut. Un champ vide affiche le texte d’origine.",
+      "tabs": {
+        "hero": "Haut de page",
+        "story": "Notre histoire",
+        "method": "Notre façon d’enseigner",
+        "forWhom": "Avec qui nous travaillons",
+        "notFor": "À qui nos cours ne conviennent pas",
+        "safeguarding": "Protection des enfants"
+      },
+      "fields": {
+        "items": "Points",
+        "item": "Point"
+      },
+      "descriptions": {
+        "safeguarding": "Le parent est titulaire du compte, peut assister à la séance, et reste le contact de l’enseignant. Modifiez ces points seulement si la règle change vraiment."
+      }
     }
   },
   "Locale": {
@@ -1197,7 +1224,8 @@
       "teacher": "Enseignant",
       "pricing": "Tarifs",
       "blog": "Blog",
-      "account": "Mon espace"
+      "account": "Mon espace",
+      "teachers": "Enseignants"
     },
     "book": "Réserver un cours d’essai",
     "bookShort": "Réserver",
@@ -1218,7 +1246,8 @@
       "contact": "Contact",
       "legal": "Mentions légales",
       "terms": "Conditions de vente",
-      "privacy": "Confidentialité"
+      "privacy": "Confidentialité",
+      "about": "À propos"
     },
     "breadcrumb": {
       "label": "Fil d’Ariane",
@@ -1321,5 +1350,135 @@
   "RichText": {
     "ayahOne": "Sourate {surah}, verset {from}",
     "ayahRange": "Sourate {surah}, versets {from} à {to}"
+  },
+  "About": {
+    "metaTitle": "À propos de Moubine Institut : cours de Coran et d’arabe en ligne",
+    "metaDescription": "Comment Moubine Institut enseigne le Coran et l’arabe en ligne : un enseignant en direct, des appels vidéo WhatsApp, et le parent au centre du suivi des enfants.",
+    "title": "À propos de Moubine Institut",
+    "lead": "Moubine Institut enseigne le Coran et la langue arabe en ligne aux francophones, en direct, en appel vidéo sur WhatsApp.",
+    "story": {
+      "title": "Notre histoire",
+      "text": "[Notre histoire : comment l’institut est né, qui l’a fondé et pourquoi. À écrire avec le fondateur.]"
+    },
+    "method": {
+      "title": "Notre façon d’enseigner",
+      "items": [
+        {
+          "title": "En direct, avec un enseignant",
+          "text": "À l’heure réservée, l’enseignant vous appelle en vidéo sur WhatsApp. Vous n’avez besoin d’aucune autre application."
+        },
+        {
+          "title": "Toujours la même personne",
+          "text": "L’enseignant suit votre progression d’un cours à l’autre. Il connaît vos difficultés et sait quand passer à la suite."
+        },
+        {
+          "title": "Une étape à la fois",
+          "text": "Le programme est découpé en étapes. L’enseignant ne passe à la suivante que lorsque la précédente est acquise."
+        },
+        {
+          "title": "Expliqué en français",
+          "text": "Les explications sont en français, et la lecture se fait en arabe."
+        }
+      ]
+    },
+    "forWhom": {
+      "title": "Avec qui nous travaillons",
+      "items": [
+        {
+          "title": "Les adultes, même débutants",
+          "text": "Vous ne lisez pas encore l’arabe ? Le cours commence par les lettres, à votre rythme."
+        },
+        {
+          "title": "Ceux qui lisent déjà",
+          "text": "Tajwid, correction de la récitation, mémorisation : l’enseignant situe votre niveau pendant le cours d’essai."
+        },
+        {
+          "title": "Les enfants et les adolescents",
+          "text": "Avec un parent à proximité. Le parent reste le contact de l’enseignant (voir la protection des enfants plus bas)."
+        }
+      ]
+    },
+    "notFor": {
+      "title": "À qui nos cours ne conviennent pas",
+      "items": [
+        {
+          "title": "Vous cherchez des vidéos à suivre seul",
+          "text": "Nos séances sont toujours en direct avec un enseignant."
+        },
+        {
+          "title": "Vous n’utilisez pas WhatsApp",
+          "text": "La séance est un appel vidéo WhatsApp : sans WhatsApp, vous ne pourrez pas la suivre."
+        },
+        {
+          "title": "[À compléter]",
+          "text": "[À compléter avec l’institut : d’autres situations où nos cours ne conviennent pas.]"
+        }
+      ]
+    },
+    "safeguarding": {
+      "title": "La protection des enfants",
+      "text": "Quand l’élève est un enfant, le parent garde la main sur tout.",
+      "items": [
+        {
+          "title": "Le compte est celui du parent",
+          "text": "La réservation, le numéro WhatsApp et les messages sont au nom du parent. Pour l’enfant, nous demandons seulement son prénom."
+        },
+        {
+          "title": "Le parent peut assister à la séance",
+          "text": "Il peut rester à côté de l’enfant pendant tout l’appel."
+        },
+        {
+          "title": "La communication passe par le parent",
+          "text": "L’enseignant ne contacte pas l’enfant directement : il s’adresse au parent."
+        }
+      ]
+    },
+    "meet": {
+      "title": "Qui enseigne",
+      "textOne": "Découvrez l’enseignant, son parcours et ses diplômes vérifiés.",
+      "textMany": "Découvrez les enseignants, leur parcours et leurs diplômes vérifiés.",
+      "linkOne": "Voir l’enseignant",
+      "linkMany": "Voir les enseignants"
+    }
+  },
+  "Teachers": {
+    "role": {
+      "male": "Enseignant",
+      "female": "Enseignante"
+    },
+    "photoAlt": "Photo de {name}",
+    "list": {
+      "metaTitle": "Les enseignants | Moubine Institut",
+      "metaDescription": "Les enseignants de Moubine Institut : leurs diplômes vérifiés, leurs matières et comment leur poser une question.",
+      "title": "Les enseignants",
+      "lead": "Chaque séance est un appel vidéo WhatsApp en direct avec l’un d’eux.",
+      "filter": {
+        "label": "Filtrer les enseignants",
+        "all": "Tous",
+        "male": "Enseignants",
+        "female": "Enseignantes"
+      },
+      "empty": {
+        "title": "Aucun enseignant pour ce choix",
+        "text": "Réservez le cours d’essai : nous vous orientons vers la bonne personne.",
+        "reset": "Voir tous les enseignants"
+      },
+      "none": {
+        "title": "Les enseignants arrivent bientôt",
+        "text": "Les enseignants de cette langue ne sont pas encore en ligne. En attendant, le cours d’essai vous oriente."
+      },
+      "view": "Voir le profil"
+    },
+    "page": {
+      "metaTitle": "{name}, {role} de Coran et d’arabe | Moubine Institut",
+      "metaDescription": "{name}, {role} à Moubine Institut : parcours, diplômes vérifiés et matières enseignées.",
+      "bioTitle": "À propos de {name}",
+      "qualificationsTitle": "Diplômes et ijazas",
+      "qualificationsNote": "Seuls les diplômes dont l’institut a vu le justificatif sont affichés.",
+      "languagesTitle": "Langues",
+      "subjectsTitle": "Matières",
+      "ask": "Poser une question",
+      "askMessage": "Bonjour, j’ai une question pour {name}."
+    }
   }
 }

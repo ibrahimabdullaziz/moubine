@@ -5,6 +5,7 @@ import { track } from '@/components/site/track'
 import { buttonClasses } from '@/components/ui/Button'
 import { cn } from '@/components/ui/cn'
 import { Icon } from '@/components/ui/Icon'
+import { getTeachers } from '@/data/content'
 import { getPublicSettings } from '@/data/settings'
 import { buildWhatsAppUrl } from '@/domain/messages/whatsapp'
 import { switcherLinks, type LocalizedPage } from '@/i18n/alternates'
@@ -48,6 +49,9 @@ export async function SiteHeader({
   const tLocale = await getTranslations('Locale')
   const tSite = await getTranslations('Site')
   const { whatsappNumber } = await getPublicSettings()
+  const teachers = await getTeachers(locale)
+  const manyTeachers = teachers.length > 1
+  const onlyTeacher = teachers.length === 1 ? teachers[0]?.slug : null
   const whatsappHref = buildWhatsAppUrl(whatsappNumber)
   const languageLinks = switcherLinks(page)
   const other = HEADER_LANGUAGE[locale]
@@ -55,8 +59,13 @@ export async function SiteHeader({
   const latin = locale !== 'ar'
 
   const items: NavItem[] = NAV_SECTIONS.map(([key, href]) => ({
-    label: t(`nav.${key}`),
-    href,
+    // "Enseignant" until a second teacher joins (plan 13).
+    label: t(key === 'teacher' && manyTeachers ? 'nav.teachers' : `nav.${key}`),
+    key,
+    href:
+      key === 'teacher' && onlyTeacher
+        ? { pathname: '/teachers/[slug]', params: { slug: onlyTeacher } }
+        : href,
     current: currentIn(page.pathname, href),
   }))
 
@@ -94,7 +103,7 @@ export async function SiteHeader({
         <nav aria-label={t('nav.label')} className="max-lg:hidden">
           <ul className="flex items-center gap-[clamp(20px,2.2vw,34px)] text-[17px]">
             {items.map((item) => (
-              <li key={item.href}>
+              <li key={item.key}>
                 <Link href={item.href} aria-current={item.current} className="block py-3">
                   {item.label}
                 </Link>

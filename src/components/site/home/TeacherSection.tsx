@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { TeacherCard } from '@/components/site/Cards'
 import { track } from '@/components/site/track'
 import { WhatsAppLink } from '@/components/site/WhatsAppLink'
+import { qualificationLine, shownQualifications } from '@/domain/content/teacherPage'
 import type { Home, Teacher } from '@/payload-types'
 
 import { teacherPhotoUrl } from './pick'
@@ -10,14 +11,14 @@ import { filled, withName } from './text'
 
 /**
  * Section 6, "Toujours la même personne en face de vous": the teacher's photo in the arch, the
- * text with their name, their credentials as entered in the panel (never invented), and a button
+ * text with their name, their qualifications once verified in the panel (never invented), and a button
  * to ask them a question on WhatsApp.
  */
 export async function TeacherSection({ home, teacher }: { home: Home; teacher: Teacher | null }) {
   const t = await getTranslations('Home')
   const section = home.teacher
   const name = teacher?.name ?? ''
-  const credentials = (teacher?.credentials ?? []).map((item) => item.text).filter(Boolean)
+  const credentials = shownQualifications(teacher?.qualifications).map(qualificationLine)
 
   return (
     <section className="bg-gold-pale">

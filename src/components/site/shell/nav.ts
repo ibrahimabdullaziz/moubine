@@ -12,7 +12,10 @@ export type NavSection = (typeof NAV_SECTIONS)[number][0]
 
 export type NavItem = {
   label: string
-  href: (typeof NAV_SECTIONS)[number][1]
+  /** The section's page; "Enseignant" goes straight to the one teacher's page (plan 13). */
+  href:
+    (typeof NAV_SECTIONS)[number][1] | { pathname: '/teachers/[slug]'; params: { slug: string } }
+  key: string
   /**
    * `page` on the section's own page, `true` on a page under it (`/courses/[subject]`). Read by
    * screen readers only: the design gives the current section no look of its own.

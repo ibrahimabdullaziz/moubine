@@ -59,7 +59,7 @@ export function MobileMenu({
         <nav aria-label={texts.navLabel}>
           <ul className="flex flex-col">
             {items.map((item) => (
-              <li key={item.href}>
+              <li key={item.key}>
                 <SheetClose asChild>
                   <Link
                     href={item.href}
