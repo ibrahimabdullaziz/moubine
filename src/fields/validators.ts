@@ -34,12 +34,12 @@ export const LOCAL_DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
 export const validateClockTime: Validate = (value, { req }) =>
   !value || CLOCK_TIME.test(value) ? true : tIn(req.i18n?.language, 'errors.invalidClockTime')
 
-/** An end time after the row's `startTime` (a range past midnight is two rows). */
+/** An end time after the row's `startTime`; `24:00` ends the day (a range past midnight is two rows). */
 export const validateEndTime = (
   value: string | null | undefined,
   { req, siblingData }: { req: PayloadRequest; siblingData?: Record<string, unknown> },
 ): string | true => {
-  const valid = validateClockTime(value, { req })
+  const valid = value === '24:00' ? true : validateClockTime(value, { req })
   if (valid !== true || !value) return valid
   const start = siblingData?.startTime
   if (typeof start === 'string' && CLOCK_TIME.test(start) && value <= start)

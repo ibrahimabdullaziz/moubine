@@ -236,7 +236,11 @@
         "familyDiscountPercent": "Family discount (%)",
         "familyDiscountFrom": "From how many students",
         "couponsEnabled": "Accept promo codes",
-        "replyTime": "Reply time"
+        "replyTime": "Reply time",
+        "stepMinutes": "Step between two times (minutes)",
+        "bufferMinutes": "Rest after a lesson (minutes)",
+        "minNoticeHours": "Minimum notice before a lesson (hours)",
+        "horizonDays": "Booking open up to (days)"
       },
       "descriptions": {
         "whatsappNumber": "The institute’s number in international format: +33612345678. Every WhatsApp button on the site uses it.",
@@ -246,7 +250,11 @@
         "bankTransfer": "Shown only to the logged-in student, on their order page. Never sent on WhatsApp.",
         "familyDiscount": "Off by default. Once on, the pricing page announces it and the computation applies it.",
         "couponsEnabled": "Off by default: without this box no code is accepted, even an active one.",
-        "replyTime": "Shown on the Contact page. Example: we usually reply within 24 hours."
+        "replyTime": "Shown on the Contact page. Example: we usually reply within 24 hours.",
+        "stepMinutes": "Times are offered at this step, counted from the start of the teacher’s hours.",
+        "bufferMinutes": "Free time kept after each lesson: no time that cuts into it is offered.",
+        "minNoticeHours": "A time closer than this is no longer offered.",
+        "horizonDays": "How far ahead a lesson can be booked. 90 days at most."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",

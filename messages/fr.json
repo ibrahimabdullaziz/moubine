@@ -236,7 +236,11 @@
         "familyDiscountPercent": "Réduction famille (%)",
         "familyDiscountFrom": "À partir de combien d’élèves",
         "couponsEnabled": "Accepter les codes promo",
-        "replyTime": "Délai de réponse"
+        "replyTime": "Délai de réponse",
+        "stepMinutes": "Pas entre deux horaires (minutes)",
+        "bufferMinutes": "Repos après une séance (minutes)",
+        "minNoticeHours": "Délai minimum avant une séance (heures)",
+        "horizonDays": "Réservation ouverte jusqu’à (jours)"
       },
       "descriptions": {
         "whatsappNumber": "Le numéro de l’institut, au format international : +33612345678. Tous les boutons WhatsApp du site l’utilisent.",
@@ -246,7 +250,11 @@
         "bankTransfer": "Visible seulement par l’élève connecté, sur la page de sa commande. Jamais envoyé sur WhatsApp.",
         "familyDiscount": "Désactivée par défaut. Une fois activée, la page des tarifs l’annonce et le calcul la applique.",
         "couponsEnabled": "Désactivé par défaut : sans cette case, aucun code n’est accepté, même actif.",
-        "replyTime": "Affiché sur la page Contact. Exemple : nous répondons en général sous 24 heures."
+        "replyTime": "Affiché sur la page Contact. Exemple : nous répondons en général sous 24 heures.",
+        "stepMinutes": "Les horaires proposés se suivent de ce pas, à partir du début des heures de l’enseignant.",
+        "bufferMinutes": "Temps libre gardé après chaque séance : aucun horaire n’est proposé qui le coupe.",
+        "minNoticeHours": "Un horaire plus proche que ça n’est plus proposé.",
+        "horizonDays": "Jusqu’où dans l’avenir on peut réserver. 90 jours au plus."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",
