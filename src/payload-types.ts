@@ -2795,6 +2795,22 @@ export interface Setting {
      * Up to how many hours before the lesson the student can reschedule or cancel it.
      */
     rescheduleNoticeHours: number;
+    /**
+     * Times are offered at this step, counted from the start of the teacher’s hours.
+     */
+    stepMinutes: number;
+    /**
+     * Free time kept after each lesson: no time that cuts into it is offered.
+     */
+    bufferMinutes: number;
+    /**
+     * A time closer than this is no longer offered.
+     */
+    minNoticeHours: number;
+    /**
+     * How far ahead a lesson can be booked. 90 days at most.
+     */
+    horizonDays: number;
     trialEnabled?: boolean | null;
     trialMinutes?: number | null;
   };
@@ -3185,6 +3201,10 @@ export interface SettingsSelect<T extends boolean = true> {
         bookingMode?: T;
         sessionMinutes?: T;
         rescheduleNoticeHours?: T;
+        stepMinutes?: T;
+        bufferMinutes?: T;
+        minNoticeHours?: T;
+        horizonDays?: T;
         trialEnabled?: T;
         trialMinutes?: T;
       };

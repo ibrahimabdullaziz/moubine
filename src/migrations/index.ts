@@ -12,6 +12,7 @@ import * as migration_20261229_193150_pricing_coupons from './20261229_193150_pr
 import * as migration_20261229_213939_contact_legal from './20261229_213939_contact_legal';
 import * as migration_20261229_220659_blog_newsletter from './20261229_220659_blog_newsletter';
 import * as migration_20270101_214425_accounts from './20270101_214425_accounts';
+import * as migration_20270101_220121_booking_settings from './20270101_220121_booking_settings';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20270101_214425_accounts.up,
     down: migration_20270101_214425_accounts.down,
-    name: '20270101_214425_accounts'
+    name: '20270101_214425_accounts',
+  },
+  {
+    up: migration_20270101_220121_booking_settings.up,
+    down: migration_20270101_220121_booking_settings.down,
+    name: '20270101_220121_booking_settings'
   },
 ];
