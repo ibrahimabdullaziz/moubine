@@ -111,6 +111,49 @@ export const Orders: CollectionConfig = {
       ],
     },
     {
+      // A copy taken when the order is made: what was sold, at what price, for how long. A later
+      // change to the package never touches an order that exists.
+      type: 'row',
+      fields: [
+        {
+          name: 'packageName',
+          type: 'text',
+          label: t('fields.packageName'),
+          admin: { readOnly: true },
+        },
+        integerField({
+          name: 'minutes',
+          min: 1,
+          label: t('fields.minutes'),
+          admin: { readOnly: true },
+        }),
+        integerField({
+          name: 'validityDays',
+          min: 1,
+          label: t('fields.validityDays'),
+          admin: { readOnly: true },
+        }),
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        integerField({
+          name: 'listPriceCents',
+          min: 0,
+          label: t('fields.listPriceCents'),
+          admin: { readOnly: true },
+        }),
+        integerField({
+          name: 'discountCents',
+          min: 0,
+          defaultValue: 0,
+          label: t('fields.discountCents'),
+          admin: { readOnly: true },
+        }),
+      ],
+    },
+    {
       type: 'row',
       fields: [
         {
@@ -131,6 +174,12 @@ export const Orders: CollectionConfig = {
     {
       type: 'row',
       fields: [
+        {
+          name: 'proofReceivedBy',
+          type: 'relationship',
+          relationTo: 'users',
+          label: t('fields.proofReceivedBy'),
+        },
         { name: 'paidAt', type: 'date', label: t('fields.paidAt'), admin: DATE_TIME },
         {
           name: 'confirmedBy',
@@ -140,6 +189,33 @@ export const Orders: CollectionConfig = {
         },
       ],
     },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'transactionRef',
+          type: 'text',
+          label: t('fields.transactionRef'),
+          admin: { description: t('descriptions.transactionRef') },
+        },
+        {
+          name: 'receiptNumber',
+          type: 'text',
+          unique: true,
+          label: t('fields.receiptNumber'),
+          admin: { readOnly: true, description: t('descriptions.receiptNumber') },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'cancelledAt', type: 'date', label: t('fields.cancelledAt'), admin: DATE_TIME },
+        { name: 'refundedAt', type: 'date', label: t('fields.refundedAt'), admin: DATE_TIME },
+        integerField({ name: 'refundedCents', min: 0, label: t('fields.refundedCents') }),
+      ],
+    },
+    { name: 'refundReason', type: 'text', label: t('fields.refundReason') },
   ],
 }
 

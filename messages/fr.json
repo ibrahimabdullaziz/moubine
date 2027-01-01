@@ -207,7 +207,10 @@
       },
       "actions": {
         "userRoleChanged": "Rôle modifié",
-        "creditAdjusted": "Solde ajusté à la main"
+        "creditAdjusted": "Solde ajusté à la main",
+        "transferChanged": "Coordonnées de virement modifiées",
+        "orderPaid": "Paiement confirmé",
+        "orderRefunded": "Commande remboursée"
       }
     },
     "settings": {
@@ -459,7 +462,7 @@
       "booking": "Réservation",
       "bookingSource": "Origine",
       "cancelReason": "Motif d’annulation",
-      "cancelledAt": "Annulée le",
+      "cancelledAt": "Annulé le",
       "capacity": "Places",
       "channel": "Canal",
       "cohort": "Groupe",
@@ -523,7 +526,16 @@
       "credentialTitle": "Diplôme ou ijaza",
       "institution": "Établissement",
       "year": "Année",
-      "verified": "Vérifié"
+      "verified": "Vérifié",
+      "packageName": "Nom du forfait",
+      "listPriceCents": "Prix avant remise (centimes)",
+      "discountCents": "Remise (centimes)",
+      "proofReceivedBy": "Justificatif reçu par",
+      "transactionRef": "Référence du virement",
+      "receiptNumber": "Numéro de reçu",
+      "refundedAt": "Remboursé le",
+      "refundedCents": "Montant remboursé (centimes)",
+      "refundReason": "Motif du remboursement"
     },
     "descriptions": {
       "slug": "La fin de l’adresse de la page, en lettres latines. Laissez vide pour la créer à partir du titre.",
@@ -585,7 +597,9 @@
       "stageGlyph": "Affiché en grand à côté de l’étape, par exemple ب. Facultatif.",
       "subjectBody": "Le texte propre à cette matière, sous la liste des cours. Pour qui, comment on avance, ce qui la rend différente.",
       "verified": "À cocher après avoir vu le justificatif. Sans cette case, la ligne reste invisible sur le site.",
-      "credentialProof": "Scan du diplôme ou de l’ijaza. Gardé en privé, jamais affiché sur le site."
+      "credentialProof": "Scan du diplôme ou de l’ijaza. Gardé en privé, jamais affiché sur le site.",
+      "transactionRef": "Saisie à la confirmation, telle qu’elle apparaît sur le relevé bancaire.",
+      "receiptNumber": "Donné automatiquement au paiement. Un reçu n’est pas une facture."
     },
     "seo": {
       "label": "Référencement",
@@ -1054,6 +1068,10 @@
         "confirmed": "Confirmé",
         "unsubscribed": "Désinscrit"
       }
+    },
+    "transferAlert": {
+      "subject": "Moubine Institut : les coordonnées de virement ont changé",
+      "text": "Les coordonnées bancaires affichées sur les commandes viennent d’être modifiées. Si ce n’est pas vous, changez votre mot de passe et vérifiez le journal d’audit."
     }
   },
   "Locale": {
@@ -2230,6 +2248,86 @@
       "adjustment_plus": "Ajustement : +{minutes} minutes ({note})",
       "adjustment_minus": "Ajustement : −{minutes} minutes ({note})",
       "order_refund": "Remboursement du forfait : −{minutes} minutes"
+    }
+  },
+  "Orders": {
+    "new": {
+      "metaTitle": "Commander un forfait",
+      "title": "Commander un forfait",
+      "lead": "Vous réglez par virement bancaire. Une fois la commande passée, vous voyez les coordonnées et le numéro à indiquer.",
+      "choose": "Choisissez un forfait",
+      "none": "Aucun forfait n’est en vente pour le moment. Écrivez-nous sur WhatsApp.",
+      "pick": "Choisir ce forfait",
+      "summary": "{minutes} minutes, à utiliser dans les {days} jours qui suivent le paiement.",
+      "listPrice": "Prix",
+      "discount": "Remise famille",
+      "total": "Total à payer",
+      "student": "Pour quel élève ?",
+      "noStudent": "Ajoutez d’abord un profil d’élève : le forfait est attaché à un élève.",
+      "addStudent": "Ajouter un élève",
+      "submit": "Commander",
+      "unavailable": "Ce forfait n’est pas en vente pour le moment.",
+      "errors": {
+        "package": "Ce forfait n’est pas en vente pour le moment.",
+        "student": "Choisissez un élève de votre compte.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "order": {
+      "metaTitle": "Ma commande",
+      "title": "Commande {number}",
+      "back": "Mon espace",
+      "status": {
+        "awaiting_payment": "En attente de votre virement",
+        "under_review": "Virement en cours de vérification",
+        "paid": "Payée",
+        "cancelled": "Annulée",
+        "refunded": "Remboursée"
+      },
+      "package": "Forfait",
+      "minutes": "Durée",
+      "minutesValue": "{minutes} minutes",
+      "validity": "Validité",
+      "validityValue": "{days} jours à partir du paiement",
+      "listPrice": "Prix",
+      "discount": "Remise famille",
+      "total": "Total",
+      "transfer": {
+        "title": "Votre virement",
+        "intro": "Faites un virement du montant exact, avec le motif indiqué, puis envoyez-nous le justificatif sur WhatsApp.",
+        "holder": "Titulaire du compte",
+        "bank": "Banque",
+        "iban": "IBAN",
+        "bic": "BIC",
+        "amount": "Montant",
+        "reference": "Motif du virement",
+        "copy": "Copier",
+        "copied": "Copié",
+        "notSet": "Les coordonnées bancaires ne sont pas encore renseignées. Écrivez-nous sur WhatsApp.",
+        "warning": "Fiez-vous uniquement aux coordonnées affichées sur cette page. Nous ne les envoyons jamais par WhatsApp.",
+        "whatsapp": "Envoyer sur WhatsApp",
+        "whatsappMessage": "Bonjour, j’ai fait le virement de la commande {number} ({amount}). Voici le justificatif.",
+        "attach": "WhatsApp ne permet pas d’ajouter une image depuis un lien : joignez vous-même le justificatif dans la conversation.",
+        "expires": "Sans virement, la commande est annulée au bout de {days} jours (le {date})."
+      },
+      "notes": {
+        "under_review": "Nous avons reçu votre justificatif et nous vérifions le virement sur notre compte. Cela peut prendre quelques heures.",
+        "paid": "Paiement confirmé. Vos minutes sont disponibles jusqu’au {date}.",
+        "cancelled": "Cette commande a été annulée. Vous pouvez en passer une nouvelle.",
+        "refunded": "Cette commande a été remboursée."
+      },
+      "receipt": "Voir le reçu",
+      "newOrder": "Commander un forfait"
+    },
+    "receipt": {
+      "metaTitle": "Reçu de paiement",
+      "title": "Reçu de paiement",
+      "number": "Reçu n° {number}",
+      "date": "Date du paiement",
+      "order": "Commande",
+      "reference": "Référence du virement",
+      "notInvoice": "Ce document est un reçu de paiement, pas une facture.",
+      "print": "Imprimer ou enregistrer en PDF"
     }
   }
 }

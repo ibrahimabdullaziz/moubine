@@ -78,6 +78,21 @@ export const routing = defineRouting({
       ar: '/account/settings',
       en: '/account/settings',
     },
+    '/account/orders/new': {
+      fr: '/compte/commandes/nouvelle',
+      ar: '/account/orders/new',
+      en: '/account/orders/new',
+    },
+    '/account/orders/[number]': {
+      fr: '/compte/commandes/[number]',
+      ar: '/account/orders/[number]',
+      en: '/account/orders/[number]',
+    },
+    '/account/orders/[number]/receipt': {
+      fr: '/compte/commandes/[number]/recu',
+      ar: '/account/orders/[number]/receipt',
+      en: '/account/orders/[number]/receipt',
+    },
     // Linked from every footer; the pages themselves come in plan 15.
     '/contact': '/contact',
     '/legal-notice': { fr: '/mentions-legales', ar: '/legal-notice', en: '/legal-notice' },
