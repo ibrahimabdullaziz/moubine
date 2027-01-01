@@ -783,3 +783,68 @@ test.describe('search engine files', () => {
     expect(block).toMatch(/href="[^"]*\/ar\/pricing"/)
   })
 })
+
+test.describe('structured data', () => {
+  test.use({ javaScriptEnabled: false })
+
+  /** Every JSON-LD block of a page, parsed. A block that is not valid JSON fails the test. */
+  async function blocks(page: import('@playwright/test').Page, path: string) {
+    expect((await page.goto(path))?.status()).toBe(200)
+    const texts = await page.locator('script[type="application/ld+json"]').allTextContents()
+    return texts.map((text) => JSON.parse(text) as Record<string, unknown>)
+  }
+
+  const types = (nodes: Record<string, unknown>[]) =>
+    nodes.flatMap((node) =>
+      node['@graph']
+        ? (node['@graph'] as { '@type': string }[]).map((n) => n['@type'])
+        : node['@type'],
+    )
+
+  test('every page names the institute and the site, in its language', async ({ page }) => {
+    for (const [path, lang] of [
+      ['/', 'fr'],
+      ['/ar', 'ar'],
+      ['/en', 'en'],
+    ] as const) {
+      const nodes = await blocks(page, path)
+      expect(types(nodes)).toEqual(expect.arrayContaining(['EducationalOrganization', 'WebSite']))
+      const graph = nodes[0]!['@graph'] as Record<string, unknown>[]
+      expect(graph[1]!.inLanguage).toBe(lang)
+      expect(JSON.stringify(nodes)).not.toContain('AggregateRating')
+    }
+  })
+
+  test('a course has its Course node and a breadcrumb that ends without an address', async ({
+    page,
+  }) => {
+    const nodes = await blocks(page, '/cours/coran/apprendre-a-lire-le-coran-depuis-zero')
+    expect(types(nodes)).toEqual(expect.arrayContaining(['Course', 'BreadcrumbList']))
+    const crumbs = nodes.find((node) => node['@type'] === 'BreadcrumbList')!
+      .itemListElement as Record<string, unknown>[]
+    expect(crumbs.map((crumb) => crumb.position)).toEqual([1, 2, 3, 4])
+    expect(crumbs.at(-1)).not.toHaveProperty('item')
+    expect(crumbs[1]!.item).toMatch(/\/cours$/)
+    // The course name in the data is the h1 of the page.
+    const course = nodes.find((node) => node['@type'] === 'Course')!
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(String(course.name))
+  })
+
+  test('an article carries its author, its dates and the language, and the course list its items', async ({
+    page,
+  }) => {
+    const nodes = await blocks(
+      page,
+      '/blog/comment-apprendre-a-lire-le-coran-quand-on-part-de-zero',
+    )
+    const post = nodes.find((node) => node['@type'] === 'BlogPosting')!
+    expect(post.inLanguage).toBe('fr')
+    expect(post.datePublished).toBeTruthy()
+    expect(post.dateModified).toBeTruthy()
+    const list = (await blocks(page, '/cours')).find((node) => node['@type'] === 'ItemList')!
+    expect((list.itemListElement as unknown[]).length).toBeGreaterThan(0)
+    // A filtered list is the same list: no second one for it.
+    const filtered = await blocks(page, '/cours?niveau=debutant')
+    expect(types(filtered)).not.toContain('ItemList')
+  })
+})

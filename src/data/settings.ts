@@ -17,6 +17,7 @@ export const getPublicSettings = cache(
       const settings = await payload.findGlobal({ slug: 'settings', depth: 0 })
       return {
         whatsappNumber: settings.whatsappNumber || null,
+        social: Object.values(settings.social ?? {}).filter((url): url is string => Boolean(url)),
         sessionMinutes: settings.booking?.sessionMinutes ?? null,
         rescheduleNoticeHours: settings.booking?.rescheduleNoticeHours ?? null,
         trialEnabled: settings.booking?.trialEnabled ?? true,

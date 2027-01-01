@@ -4,6 +4,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { AUDIENCES, LEVELS } from '@/collections/options'
 import { CourseFilters } from '@/components/site/courses/CourseFilters'
 import { CourseGrid } from '@/components/site/courses/CourseGrid'
+import { courseHref } from '@/components/site/courses/links'
+import { JsonLd } from '@/components/site/seo/JsonLd'
 import { Breadcrumb } from '@/components/site/shell/Breadcrumb'
 import { SiteShell } from '@/components/site/shell/SiteShell'
 import { EmptyState } from '@/components/site/States'
@@ -11,9 +13,11 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Link } from '@/components/ui/Link'
 import { getCourses, getSubjects } from '@/data/content'
 import { filterCourses, isFiltered, parseCourseFilter } from '@/domain/content/courseFilters'
+import { itemList } from '@/domain/content/schema'
 import { env } from '@/env'
 import { hreflangLinks, localizedPath, type LocalizedPage } from '@/i18n/alternates'
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/i18n/locales'
+import { getPathname } from '@/i18n/navigation'
 
 const page: LocalizedPage = { pathname: '/courses' }
 
@@ -63,6 +67,16 @@ export default async function CoursesPage({ searchParams }: PageProps<'/[locale]
   const present = (key: 'audience' | 'level', value: string) =>
     courses.some((course) => course[key] === value)
 
+  // The list as the page shows it with no filter; a filtered address is not a different list.
+  const list = itemList(
+    courses.flatMap((course) => {
+      const href = courseHref(course)
+      return href
+        ? [{ name: course.title, url: env.NEXT_PUBLIC_SITE_URL + getPathname({ href, locale }) }]
+        : []
+    }),
+  )
+
   return (
     <SiteShell page={page} tone="light">
       <section className="mx-auto max-w-[1248px] px-page pt-[clamp(20px,3vw,44px)] pb-[clamp(40px,5vw,72px)]">
@@ -91,6 +105,7 @@ export default async function CoursesPage({ searchParams }: PageProps<'/[locale]
       </section>
       <section className="mx-auto max-w-[1248px] px-page pb-section">
         <p className="mb-4 text-muted">{t('count', { count: shown.length })}</p>
+        {shown.length && !isFiltered(filter) ? <JsonLd data={list} /> : null}
         {shown.length ? (
           <CourseGrid courses={shown} headingLevel={2} />
         ) : (

@@ -8,6 +8,7 @@ import { CourseRelated } from '@/components/site/courses/CourseRelated'
 import { filled } from '@/components/site/home/text'
 import { NewsletterSection } from '@/components/site/newsletter/NewsletterSection'
 import { hasRichText, RichText } from '@/components/site/RichText'
+import { JsonLd } from '@/components/site/seo/JsonLd'
 import { Breadcrumb } from '@/components/site/shell/Breadcrumb'
 import { SiteShell } from '@/components/site/shell/SiteShell'
 import { teacherHref } from '@/components/site/teachers/links'
@@ -17,9 +18,11 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Link } from '@/components/ui/Link'
 import { getCourses, getPost, getPosts, getPostSlugs, getRedirect } from '@/data/content'
 import { blogQuery, headingsOf, revisedOn } from '@/domain/content/blog'
+import { blogPosting } from '@/domain/content/schema'
 import { env } from '@/env'
 import { hreflangLinks, localizedPath, type LocalizedPage } from '@/i18n/alternates'
 import { isLocale, type Locale } from '@/i18n/locales'
+import { getPathname } from '@/i18n/navigation'
 import type { Media, Post, Teacher } from '@/payload-types'
 
 type Params = PageProps<'/[locale]/blog/[slug]'>['params']
@@ -99,8 +102,33 @@ export default async function PostPage({ params }: { params: Params }) {
   const relatedCourses = (related.length ? related : courses).slice(0, 2)
   const more = siblings.docs.filter((other) => other.id !== post.id && other.slug).slice(0, 2)
 
+  const site = env.NEXT_PUBLIC_SITE_URL
+  const personRef = (who: Teacher | null) =>
+    who
+      ? {
+          name: who.name,
+          url: teacherHref(who)
+            ? site + getPathname({ href: teacherHref(who)!, locale })
+            : undefined,
+        }
+      : null
+
   return (
     <SiteShell page={page} tone="light">
+      <JsonLd
+        data={blogPosting({
+          siteUrl: site,
+          url: site + localizedPath('/blog/[slug]', locale, post.slug!),
+          locale,
+          title: post.title,
+          description: post.excerpt,
+          imageUrl: cover?.url ? site + cover.url : null,
+          publishedAt: post.publishedAt,
+          modifiedAt: revised ?? post.publishedAt,
+          author: personRef(author),
+          reviewer: personRef(reviewer),
+        })}
+      />
       <header className="mx-auto max-w-[1248px] px-page pt-[clamp(20px,3vw,44px)] pb-[clamp(32px,4vw,56px)]">
         <Breadcrumb
           items={[{ label: t('title'), href: '/blog' }, { label: post.title }]}

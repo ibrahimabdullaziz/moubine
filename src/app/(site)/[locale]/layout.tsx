@@ -4,7 +4,10 @@ import * as rootParams from 'next/root-params'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 
+import { JsonLd } from '@/components/site/seo/JsonLd'
 import { hasPublishedPlaceholders } from '@/data/content'
+import { getPublicSettings } from '@/data/settings'
+import { organizationGraph } from '@/domain/content/schema'
 import { COLORS } from '@/design/colors'
 import { siteFontVariables } from '@/design/fonts'
 import { env } from '@/env'
@@ -54,10 +57,23 @@ export default async function SiteLayout({ children }: LayoutProps<'/[locale]'>)
   if (!isLocale(locale)) notFound()
   const t = await getTranslations('Shell')
   const { ServerError } = await getMessages()
+  const site = await getTranslations('Site')
+  const settings = await getPublicSettings()
 
   return (
     <html lang={locale} dir={directionOf(locale)} className={siteFontVariables}>
       <body>
+        <JsonLd
+          data={organizationGraph({
+            siteUrl: env.NEXT_PUBLIC_SITE_URL,
+            locale,
+            name: site('fullName'),
+            description: site('description'),
+            logoUrl: `${env.NEXT_PUBLIC_SITE_URL}/apple-touch-icon.png`,
+            whatsappNumber: settings.whatsappNumber,
+            sameAs: settings.social,
+          })}
+        />
         {/* First stop of the keyboard on every page; the target is SiteShell's <main>. */}
         <a
           href="#main"
