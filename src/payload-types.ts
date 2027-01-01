@@ -389,6 +389,20 @@ export interface User {
    * In international format, with the country code: +33612345678.
    */
   whatsapp?: string | null;
+  /**
+   * Tick it once the first message from this number has reached WhatsApp. No SMS code is sent.
+   */
+  whatsappVerified?: boolean | null;
+  /**
+   * Filled at sign-up, never edited by hand.
+   */
+  consents?: {
+    whatsappConsentAt?: string | null;
+    whatsappConsentText?: string | null;
+    marketingConsentAt?: string | null;
+    marketingConsentText?: string | null;
+    adultConfirmedAt?: string | null;
+  };
   preferredLanguage: 'fr' | 'ar' | 'en';
   /**
    * Example: Europe/Paris. Times are shown in this time zone.
@@ -806,6 +820,8 @@ export interface Student {
   birthYear?: number | null;
   level?: ('beginner' | 'intermediate' | 'advanced') | null;
   teacherGenderPreference?: ('none' | 'male' | 'female') | null;
+  guardianConfirmedAt?: string | null;
+  archived?: boolean | null;
   /**
    * Seen by the team only.
    */
@@ -2178,6 +2194,8 @@ export interface StudentsSelect<T extends boolean = true> {
   birthYear?: T;
   level?: T;
   teacherGenderPreference?: T;
+  guardianConfirmedAt?: T;
+  archived?: T;
   notes?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2240,6 +2258,16 @@ export interface UsersSelect<T extends boolean = true> {
   role?: T;
   status?: T;
   whatsapp?: T;
+  whatsappVerified?: T;
+  consents?:
+    | T
+    | {
+        whatsappConsentAt?: T;
+        whatsappConsentText?: T;
+        marketingConsentAt?: T;
+        marketingConsentText?: T;
+        adultConfirmedAt?: T;
+      };
   preferredLanguage?: T;
   timezone?: T;
   updatedAt?: T;

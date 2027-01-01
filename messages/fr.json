@@ -133,13 +133,22 @@
         "preferredLanguage": "Langue préférée",
         "timezone": "Fuseau horaire",
         "whatsapp": "WhatsApp",
-        "status": "Statut du compte"
+        "status": "Statut du compte",
+        "whatsappVerified": "Numéro WhatsApp confirmé",
+        "consents": "Accords",
+        "whatsappConsentAt": "Accord WhatsApp, le",
+        "whatsappConsentText": "Texte accepté pour WhatsApp",
+        "marketingConsentAt": "Accord marketing, le",
+        "marketingConsentText": "Texte accepté pour le marketing",
+        "adultConfirmedAt": "Majorité confirmée, le"
       },
       "descriptions": {
         "role": "Seul le propriétaire peut changer un rôle. Un compte créé depuis le site est toujours « Élève ou parent ».",
         "timezone": "Exemple : Europe/Paris. Les horaires s’affichent dans ce fuseau.",
         "whatsapp": "Au format international, avec l’indicatif du pays : +33612345678.",
-        "status": "Un compte suspendu ne peut plus se connecter."
+        "status": "Un compte suspendu ne peut plus se connecter.",
+        "whatsappVerified": "Cochez-le quand le premier message de ce numéro est arrivé sur WhatsApp. Aucun code SMS n’est envoyé.",
+        "consents": "Remplis à l’inscription, jamais modifiés à la main."
       },
       "roles": {
         "owner": "Propriétaire",
@@ -294,7 +303,10 @@
       "statusTransition": "Ce changement de statut n’est pas permis.",
       "verifyNeedsProof": "Joignez le justificatif avant de cocher « Vérifié ».",
       "couponPercent": "Un pourcentage va de 1 à 100.",
-      "couponDates": "La fin doit être après le début."
+      "couponDates": "La fin doit être après le début.",
+      "passwordShort": "Le mot de passe doit avoir au moins 10 caractères.",
+      "passwordCommon": "Ce mot de passe est trop courant. Choisissez-en un autre.",
+      "passwordEmail": "Le mot de passe ne peut pas être l’adresse e-mail."
     },
     "subjects": {
       "singular": "Matière",
@@ -810,7 +822,8 @@
     },
     "students": {
       "singular": "Élève",
-      "plural": "Élèves"
+      "plural": "Élèves",
+      "guardianConfirmedAt": "Responsabilité confirmée, le"
     },
     "studentLetters": {
       "singular": "Lettre suivie",
@@ -1931,5 +1944,198 @@
       "link": "Retour au blog"
     },
     "error": "L’opération n’a pas pu se faire. Réessayez dans un moment."
+  },
+  "Account": {
+    "login": {
+      "metaTitle": "Connexion",
+      "title": "Connexion",
+      "lead": "Retrouvez vos élèves, vos réservations et votre solde.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Me connecter",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "register": "Créer un compte",
+      "errors": {
+        "credentials": "Adresse e-mail ou mot de passe incorrect. Vérifiez-les, ou réinitialisez votre mot de passe.",
+        "locked": "Trop d’essais. Réessayez dans 15 minutes, ou réinitialisez votre mot de passe.",
+        "suspended": "Ce compte est suspendu. Écrivez-nous sur WhatsApp.",
+        "unverified": "Votre adresse n’est pas encore confirmée. Ouvrez le lien reçu par e-mail.",
+        "rate": "Trop d’essais depuis cet appareil. Réessayez dans quelques minutes.",
+        "generic": "Une erreur est survenue. Réessayez dans un instant."
+      }
+    },
+    "register": {
+      "metaTitle": "Créer un compte",
+      "title": "Créer un compte",
+      "lead": "Un compte pour vous, ou pour gérer les cours de vos enfants. Une minute suffit.",
+      "name": "Votre nom",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "passwordHint": "10 caractères au moins.",
+      "whatsapp": "Votre numéro WhatsApp",
+      "whatsappHint": "Avec l’indicatif du pays, par exemple +33 6 12 34 56 78. Les cours ont lieu par appel WhatsApp.",
+      "adult": "Je confirme avoir 18 ans ou plus.",
+      "consent": "J’accepte d’être contacté sur WhatsApp au sujet de mes cours (réservations, rappels, changements).",
+      "marketing": "Je souhaite aussi recevoir des nouvelles et des conseils de l’institut (facultatif).",
+      "submit": "Créer mon compte",
+      "haveAccount": "Déjà un compte ?",
+      "login": "Me connecter",
+      "errors": {
+        "name": "Indiquez votre nom.",
+        "email": "Indiquez une adresse e-mail valide, comme prenom@exemple.fr.",
+        "whatsapp": "Numéro au format international, avec le +, par exemple +33612345678.",
+        "adult": "Cochez cette case pour continuer : le compte est réservé aux adultes.",
+        "consent": "Cochez cette case pour continuer : nous ne pouvons pas confirmer vos cours autrement.",
+        "short": "Au moins 10 caractères.",
+        "common": "Ce mot de passe est trop courant. Choisissez-en un autre.",
+        "same": "Le mot de passe ne peut pas être votre adresse e-mail.",
+        "rate": "Trop d’essais depuis cet appareil. Réessayez dans quelques minutes.",
+        "generic": "Une erreur est survenue. Vos réponses sont conservées : réessayez."
+      },
+      "done": {
+        "title": "Vérifiez votre boîte e-mail",
+        "text": "Si cette adresse peut créer un compte, vous allez recevoir un lien pour la confirmer. Pensez à regarder les courriers indésirables."
+      },
+      "countryLabel": "Indicatif du pays",
+      "honeypot": "Ne pas remplir ce champ"
+    },
+    "forgot": {
+      "metaTitle": "Mot de passe oublié",
+      "title": "Mot de passe oublié",
+      "lead": "Indiquez votre adresse e-mail : si un compte existe, nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+      "email": "Adresse e-mail",
+      "submit": "Envoyer le lien",
+      "back": "Retour à la connexion",
+      "done": {
+        "title": "Vérifiez votre boîte e-mail",
+        "text": "Si un compte existe avec cette adresse, un lien vient de partir. Il est valable 1 heure."
+      },
+      "errors": {
+        "email": "Indiquez une adresse e-mail valide.",
+        "rate": "Trop d’essais depuis cet appareil. Réessayez dans quelques minutes.",
+        "generic": "Une erreur est survenue. Réessayez dans un instant."
+      }
+    },
+    "reset": {
+      "metaTitle": "Nouveau mot de passe",
+      "title": "Choisir un nouveau mot de passe",
+      "lead": "10 caractères au moins.",
+      "password": "Nouveau mot de passe",
+      "submit": "Enregistrer le mot de passe",
+      "bad": {
+        "title": "Ce lien ne fonctionne plus",
+        "text": "Il a expiré ou a déjà servi. Demandez-en un nouveau.",
+        "action": "Demander un nouveau lien"
+      },
+      "done": {
+        "title": "Mot de passe changé",
+        "text": "Vous pouvez vous connecter avec votre nouveau mot de passe."
+      },
+      "errors": {
+        "short": "Au moins 10 caractères.",
+        "common": "Ce mot de passe est trop courant. Choisissez-en un autre.",
+        "same": "Le mot de passe ne peut pas être votre adresse e-mail.",
+        "generic": "Une erreur est survenue. Réessayez dans un instant."
+      }
+    },
+    "verify": {
+      "metaTitle": "Confirmation de l’adresse e-mail",
+      "ok": {
+        "title": "Adresse confirmée",
+        "text": "Votre compte est prêt. Connectez-vous pour continuer."
+      },
+      "bad": {
+        "title": "Ce lien ne fonctionne plus",
+        "text": "Il a expiré ou a déjà servi. Si vous pouvez vous connecter, votre adresse est déjà confirmée.",
+        "action": "Essayer de me connecter"
+      },
+      "login": "Me connecter",
+      "lead": "Une dernière étape : confirmez que cette adresse est bien la vôtre.",
+      "button": "Confirmer mon adresse"
+    },
+    "home": {
+      "metaTitle": "Mon espace",
+      "title": "Mon espace",
+      "hello": "Bonjour {name}",
+      "first": {
+        "title": "Pour qui sont les cours ?",
+        "text": "Ajoutez votre premier profil : le vôtre, ou celui d’un enfant. Vous pourrez en ajouter d’autres ensuite."
+      },
+      "students": "Profils d’élèves",
+      "empty": "Aucun profil pour le moment. Ajoutez-en un pour réserver.",
+      "child": "Enfant, né en {year}",
+      "self": "Pour moi",
+      "level": "Niveau : {level}",
+      "archived": "Archivé",
+      "book": "Réserver une séance",
+      "settings": "Réglages du compte",
+      "logout": "Me déconnecter",
+      "teacher": "Professeur : {preference}"
+    },
+    "student": {
+      "add": "Ajouter un profil",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "archive": "Archiver ce profil",
+      "restore": "Réactiver ce profil",
+      "who": "Ce profil est pour",
+      "whoSelf": "Moi-même",
+      "whoChild": "Un enfant",
+      "displayName": "Prénom ou surnom",
+      "birthYear": "Année de naissance de l’enfant",
+      "level": "Niveau (facultatif)",
+      "levelNone": "Je ne sais pas",
+      "levels": {
+        "beginner": "Débutant",
+        "intermediate": "Intermédiaire",
+        "advanced": "Avancé"
+      },
+      "teacher": "Préférence pour le professeur",
+      "teacherNone": "Pas de préférence",
+      "teacherMale": "Un professeur",
+      "teacherFemale": "Une professeure",
+      "guardian": "Je suis un adulte responsable de cet enfant et je l’inscris en son nom.",
+      "childHint": "Nous ne gardons que son prénom ou surnom et son année de naissance.",
+      "errors": {
+        "displayName": "Indiquez un prénom ou un surnom (60 caractères au plus).",
+        "birthYear": "Indiquez une année de naissance valide : l’enfant a moins de 18 ans.",
+        "guardian": "Cochez cette case pour inscrire un enfant.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "settings": {
+      "metaTitle": "Réglages du compte",
+      "title": "Réglages du compte",
+      "language": "Langue des e-mails et des messages",
+      "timezone": "Fuseau horaire des horaires affichés",
+      "whatsapp": "Numéro WhatsApp",
+      "whatsappHint": "Pour changer de numéro, écrivez-nous sur WhatsApp.",
+      "email": "Adresse e-mail",
+      "save": "Enregistrer",
+      "saved": "Réglages enregistrés.",
+      "logoutAll": "Me déconnecter de tous les appareils",
+      "errors": {
+        "timezone": "Fuseau horaire inconnu. Exemple : Europe/Paris.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "back": "Retour à mon espace",
+    "mail": {
+      "verify": {
+        "subject": "Confirmez votre adresse e-mail",
+        "title": "Bienvenue chez Moubine Institut",
+        "intro": "Confirmez votre adresse e-mail pour activer votre compte.",
+        "button": "Confirmer mon adresse",
+        "ignore": "Si vous n’êtes pas à l’origine de cette inscription, ignorez ce message : rien ne se passera."
+      },
+      "reset": {
+        "subject": "Choisissez un nouveau mot de passe",
+        "title": "Nouveau mot de passe",
+        "intro": "Vous avez demandé à changer de mot de passe. Le lien ci-dessous est valable 1 heure.",
+        "button": "Choisir un mot de passe",
+        "ignore": "Si vous n’avez rien demandé, ignorez ce message : votre mot de passe reste le même."
+      }
+    }
   }
 }

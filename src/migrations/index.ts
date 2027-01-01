@@ -11,6 +11,7 @@ import * as migration_20261229_185505_teachers_about from './20261229_185505_tea
 import * as migration_20261229_193150_pricing_coupons from './20261229_193150_pricing_coupons';
 import * as migration_20261229_213939_contact_legal from './20261229_213939_contact_legal';
 import * as migration_20261229_220659_blog_newsletter from './20261229_220659_blog_newsletter';
+import * as migration_20270101_214425_accounts from './20270101_214425_accounts';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261229_220659_blog_newsletter.up,
     down: migration_20261229_220659_blog_newsletter.down,
-    name: '20261229_220659_blog_newsletter'
+    name: '20261229_220659_blog_newsletter',
+  },
+  {
+    up: migration_20270101_214425_accounts.up,
+    down: migration_20270101_214425_accounts.down,
+    name: '20270101_214425_accounts'
   },
 ];

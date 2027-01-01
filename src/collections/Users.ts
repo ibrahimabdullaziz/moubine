@@ -2,8 +2,11 @@ import {
   APIError,
   type Access,
   type CollectionBeforeChangeHook,
+  type CollectionBeforeOperationHook,
+  type CollectionBeforeValidateHook,
   type CollectionBeforeDeleteHook,
   type CollectionConfig,
+  type Field,
   type PayloadRequest,
 } from 'payload'
 
@@ -20,9 +23,11 @@ import {
   type Role,
 } from '@/access'
 import { writeAudit } from '@/audit/writeAudit'
+import { passwordProblem } from '@/domain/people/account'
 import { normalizePhone } from '@/domain/people/contact'
+import { accountMail } from '@/emails/accountMail'
 import { validatePhone, validateTimeZone } from '@/fields/validators'
-import { t, tIn } from '@/i18n/admin'
+import { t, tIn, type AdminKey } from '@/i18n/admin'
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
 
 const DAY_IN_SECONDS = 60 * 60 * 24
@@ -57,6 +62,38 @@ async function countOwners(req: PayloadRequest): Promise<number> {
 const lastOwnerError = (req: PayloadRequest) =>
   new APIError(tIn(req.i18n?.language, 'errors.lastOwner'), 400, undefined, true)
 
+/** A password of 10 characters or more that is not one of the usual ones, on every way in: the
+ * sign-up page, the API and the admin panel. */
+const strongPassword: CollectionBeforeValidateHook = ({ data, req }) => {
+  if (typeof data?.password !== 'string') return data
+  const problem = passwordProblem(data.password, data.email)
+  if (problem) {
+    const key = {
+      short: 'errors.passwordShort',
+      common: 'errors.passwordCommon',
+      email: 'errors.passwordEmail',
+    } as const
+    throw new APIError(tIn(req.i18n?.language, key[problem]), 400, undefined, true)
+  }
+  return data
+}
+
+/** The reset link sets the password without going through the update hooks: check it here. */
+const strongPasswordOnReset: CollectionBeforeOperationHook = ({ args, operation, req }) => {
+  if (operation !== 'resetPassword') return args
+  const password = (args as { data?: { password?: unknown } }).data?.password
+  const problem = typeof password === 'string' ? passwordProblem(password) : 'short'
+  if (problem) {
+    const key = {
+      short: 'errors.passwordShort',
+      common: 'errors.passwordCommon',
+      email: 'errors.passwordEmail',
+    } as const
+    throw new APIError(tIn(req.i18n?.language, key[problem]), 400, undefined, true)
+  }
+  return args
+}
+
 /**
  * The first account ever created owns the site: it is the one made on /admin/create-first-user.
  * Every later public sign-up stays a customer, because only the owner can write `role`.
@@ -81,6 +118,17 @@ const keepAnOwnerOnDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
   if (doc.role === 'owner' && (await countOwners(req)) <= 1) throw lastOwnerError(req)
 }
 
+/** A consent field: filled at sign-up by the server, read-only everywhere else. */
+function consentField(name: string, type: 'date' | 'text'): Field {
+  return {
+    name,
+    type,
+    label: t(`users.fields.${name}` as AdminKey),
+    access: { create: () => false, update: () => false },
+    admin: { readOnly: true },
+  } as Field
+}
+
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: t('users.singular'), plural: t('users.plural') },
@@ -90,7 +138,15 @@ export const Users: CollectionConfig = {
     defaultColumns: ['name', 'email', 'role', 'status'],
   },
   auth: {
-    verify: true,
+    // The links in both e-mails open pages of the site, in the language the person chose.
+    verify: {
+      generateEmailSubject: ({ user }) => accountMail('verify', user).subject,
+      generateEmailHTML: ({ token, user }) => accountMail('verify', user, token).html,
+    },
+    forgotPassword: {
+      generateEmailSubject: (args) => accountMail('reset', args?.user).subject,
+      generateEmailHTML: (args) => accountMail('reset', args?.user, args?.token).html,
+    },
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
     tokenExpiration: 7 * DAY_IN_SECONDS,
@@ -106,6 +162,8 @@ export const Users: CollectionConfig = {
     unlock: isStaff,
   },
   hooks: {
+    beforeOperation: [strongPasswordOnReset],
+    beforeValidate: [strongPassword],
     beforeChange: [firstUserIsOwner, keepAnOwner],
     beforeDelete: [keepAnOwnerOnDelete],
     afterChange: [
@@ -175,6 +233,29 @@ export const Users: CollectionConfig = {
         ],
       },
       admin: { description: t('users.descriptions.whatsapp') },
+    },
+    {
+      name: 'whatsappVerified',
+      type: 'checkbox',
+      defaultValue: false,
+      label: t('users.fields.whatsappVerified'),
+      access: { create: isStaffField, update: isStaffField },
+      admin: { position: 'sidebar', description: t('users.descriptions.whatsappVerified') },
+    },
+    {
+      // What the person agreed to at sign-up, with the words they saw and the time. Written by
+      // the sign-up page only: nobody edits it, not even through the API.
+      name: 'consents',
+      type: 'group',
+      label: t('users.fields.consents'),
+      admin: { description: t('users.descriptions.consents') },
+      fields: [
+        consentField('whatsappConsentAt', 'date'),
+        consentField('whatsappConsentText', 'text'),
+        consentField('marketingConsentAt', 'date'),
+        consentField('marketingConsentText', 'text'),
+        consentField('adultConfirmedAt', 'date'),
+      ],
     },
     {
       name: 'preferredLanguage',
