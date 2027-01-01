@@ -70,3 +70,12 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Seed
+        run: pnpm seed
+
+      - name: Page weight budget
+        run: |
+          pnpm start -p 3000 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 1; done
+          node scripts/perf-budget.mjs http://localhost:3000
