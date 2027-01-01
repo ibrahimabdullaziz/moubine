@@ -41,7 +41,8 @@ async function clean() {
 async function pickFirstTime(page: Page) {
   await page.goto(`/reserver?course=${course}`)
   const time = page.getByRole('radio', { name: /^\d{2}:\d{2}$/ }).first()
-  await expect(time).toBeAttached()
+  // The times come from the database on the first request: a cold server needs more than 5 seconds.
+  await expect(time).toBeAttached({ timeout: 20_000 })
   await time.check({ force: true })
 }
 

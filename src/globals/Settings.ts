@@ -142,6 +142,15 @@ export const Settings: GlobalConfig = {
           label: t('settings.fields.horizonDays'),
           admin: { description: t('settings.descriptions.horizonDays') },
         }),
+        integerField({
+          name: 'refundGraceDays',
+          required: true,
+          defaultValue: 14,
+          min: 0,
+          max: 90,
+          label: t('settings.fields.refundGraceDays'),
+          admin: { description: t('settings.descriptions.refundGraceDays') },
+        }),
         {
           name: 'trialEnabled',
           type: 'checkbox',

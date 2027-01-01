@@ -206,7 +206,8 @@
         "collection": "Lecture seule. Rempli automatiquement, rien ne peut y être modifié ni supprimé."
       },
       "actions": {
-        "userRoleChanged": "Rôle modifié"
+        "userRoleChanged": "Rôle modifié",
+        "creditAdjusted": "Solde ajusté à la main"
       }
     },
     "settings": {
@@ -242,7 +243,8 @@
         "stepMinutes": "Pas entre deux horaires (minutes)",
         "bufferMinutes": "Repos après une séance (minutes)",
         "minNoticeHours": "Délai minimum avant une séance (heures)",
-        "horizonDays": "Réservation ouverte jusqu’à (jours)"
+        "horizonDays": "Réservation ouverte jusqu’à (jours)",
+        "refundGraceDays": "Délai après expiration pour une annulation (jours)"
       },
       "descriptions": {
         "whatsappNumber": "Le numéro de l’institut, au format international : +33612345678. Tous les boutons WhatsApp du site l’utilisent.",
@@ -256,7 +258,8 @@
         "stepMinutes": "Les horaires proposés se suivent de ce pas, à partir du début des heures de l’enseignant.",
         "bufferMinutes": "Temps libre gardé après chaque séance : aucun horaire n’est proposé qui le coupe.",
         "minNoticeHours": "Un horaire plus proche que ça n’est plus proposé.",
-        "horizonDays": "Jusqu’où dans l’avenir on peut réserver. 90 jours au plus."
+        "horizonDays": "Jusqu’où dans l’avenir on peut réserver. 90 jours au plus.",
+        "refundGraceDays": "Si un cours est annulé à temps mais que le forfait a expiré entre-temps, les minutes reviennent dans un forfait de ce nombre de jours."
       },
       "bookingModes": {
         "whatsapp": "WhatsApp",
@@ -2216,6 +2219,17 @@
         "button": "Choisir un mot de passe",
         "ignore": "Si vous n’avez rien demandé, ignorez ce message : votre mot de passe reste le même."
       }
+    }
+  },
+  "Credit": {
+    "history": {
+      "purchase": "Achat du forfait : +{minutes} minutes",
+      "booking": "Réservation : −{minutes} minutes, séance du {date}",
+      "cancel_refund": "Annulation à temps : +{minutes} minutes",
+      "expiry": "Forfait expiré : −{minutes} minutes",
+      "adjustment_plus": "Ajustement : +{minutes} minutes ({note})",
+      "adjustment_minus": "Ajustement : −{minutes} minutes ({note})",
+      "order_refund": "Remboursement du forfait : −{minutes} minutes"
     }
   }
 }
