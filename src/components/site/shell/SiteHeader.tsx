@@ -118,7 +118,7 @@ export async function SiteHeader({
             hrefLang={other}
             lang={other}
             dir={directionOf(other)}
-            className={cn('block py-3', 'max-lg:[html[data-past-booking]_&]:hidden')}
+            className={cn('block py-3 leading-6', 'max-lg:[html[data-past-booking]_&]:hidden')}
           >
             {tLocale(`names.${other}`)}
           </a>

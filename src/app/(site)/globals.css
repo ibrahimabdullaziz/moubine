@@ -155,8 +155,8 @@
 
 /* Fonts come from next/font (src/design/fonts.ts), which sets these variables on <html>. */
 @theme inline {
-  --font-display: var(--font-el-messiri), sans-serif;
-  --font-body: var(--font-readex-pro), system-ui, sans-serif;
+  --font-display: var(--font-el-messiri), var(--font-el-messiri-arabic), sans-serif;
+  --font-body: var(--font-readex-pro), var(--font-readex-pro-arabic), system-ui, sans-serif;
   --font-lesson: var(--font-scheherazade-new), serif;
 
   /*
