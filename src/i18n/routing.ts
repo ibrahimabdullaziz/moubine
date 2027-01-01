@@ -50,6 +50,33 @@ export const routing = defineRouting({
     '/newsletter/unsubscribe': '/newsletter/unsubscribe',
     '/blog/[slug]': '/blog/[slug]',
     '/account': { fr: '/compte', ar: '/account', en: '/account' },
+    // The account pages (plan 17): dynamic, never indexed.
+    '/account/login': { fr: '/compte/connexion', ar: '/account/login', en: '/account/login' },
+    '/account/register': {
+      fr: '/compte/inscription',
+      ar: '/account/register',
+      en: '/account/register',
+    },
+    '/account/forgot': {
+      fr: '/compte/mot-de-passe-oublie',
+      ar: '/account/forgot',
+      en: '/account/forgot',
+    },
+    '/account/reset': {
+      fr: '/compte/nouveau-mot-de-passe',
+      ar: '/account/reset',
+      en: '/account/reset',
+    },
+    '/account/verify': {
+      fr: '/compte/verification',
+      ar: '/account/verify',
+      en: '/account/verify',
+    },
+    '/account/settings': {
+      fr: '/compte/reglages',
+      ar: '/account/settings',
+      en: '/account/settings',
+    },
     // Linked from every footer; the pages themselves come in plan 15.
     '/contact': '/contact',
     '/legal-notice': { fr: '/mentions-legales', ar: '/legal-notice', en: '/legal-notice' },

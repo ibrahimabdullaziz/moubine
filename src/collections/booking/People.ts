@@ -85,6 +85,20 @@ export const Students: CollectionConfig = {
       ],
     },
     {
+      name: 'guardianConfirmedAt',
+      type: 'date',
+      label: t('students.guardianConfirmedAt'),
+      access: { create: () => false, update: () => false },
+      admin: { readOnly: true, condition: (_, sibling) => Boolean(sibling?.isChild) },
+    },
+    {
+      name: 'archived',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      label: t('fields.archived'),
+    },
+    {
       name: 'notes',
       type: 'textarea',
       label: t('fields.notes'),

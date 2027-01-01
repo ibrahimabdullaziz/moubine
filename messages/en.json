@@ -133,13 +133,22 @@
         "preferredLanguage": "Preferred language",
         "timezone": "Time zone",
         "whatsapp": "WhatsApp",
-        "status": "Account status"
+        "status": "Account status",
+        "whatsappVerified": "WhatsApp number confirmed",
+        "consents": "Consents",
+        "whatsappConsentAt": "WhatsApp consent, on",
+        "whatsappConsentText": "Text accepted for WhatsApp",
+        "marketingConsentAt": "Marketing consent, on",
+        "marketingConsentText": "Text accepted for marketing",
+        "adultConfirmedAt": "Adulthood confirmed, on"
       },
       "descriptions": {
         "role": "Only the owner can change a role. An account created on the website is always “Student or parent”.",
         "timezone": "Example: Europe/Paris. Times are shown in this time zone.",
         "whatsapp": "In international format, with the country code: +33612345678.",
-        "status": "A suspended account can no longer log in."
+        "status": "A suspended account can no longer log in.",
+        "whatsappVerified": "Tick it once the first message from this number has reached WhatsApp. No SMS code is sent.",
+        "consents": "Filled at sign-up, never edited by hand."
       },
       "roles": {
         "owner": "Owner",
@@ -294,7 +303,10 @@
       "statusTransition": "This status change is not allowed.",
       "verifyNeedsProof": "Attach the proof before ticking “Verified”.",
       "couponPercent": "A percentage goes from 1 to 100.",
-      "couponDates": "The end must be after the start."
+      "couponDates": "The end must be after the start.",
+      "passwordShort": "The password must have at least 10 characters.",
+      "passwordCommon": "This password is too common. Choose another.",
+      "passwordEmail": "The password cannot be the e-mail address."
     },
     "subjects": {
       "singular": "Subject",
@@ -810,7 +822,8 @@
     },
     "students": {
       "singular": "Student",
-      "plural": "Students"
+      "plural": "Students",
+      "guardianConfirmedAt": "Responsibility confirmed, on"
     },
     "studentLetters": {
       "singular": "Student letter",
@@ -1931,5 +1944,198 @@
       "link": "Back to the blog"
     },
     "error": "The operation did not go through. Please try again in a moment."
+  },
+  "Account": {
+    "login": {
+      "metaTitle": "Log in",
+      "title": "Log in",
+      "lead": "Find your students, bookings and balance.",
+      "email": "E-mail address",
+      "password": "Password",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "register": "Create an account",
+      "errors": {
+        "credentials": "Wrong e-mail address or password. Check them, or reset your password.",
+        "locked": "Too many tries. Try again in 15 minutes, or reset your password.",
+        "suspended": "This account is suspended. Write to us on WhatsApp.",
+        "unverified": "Your address is not confirmed yet. Open the link we e-mailed you.",
+        "rate": "Too many tries from this device. Try again in a few minutes.",
+        "generic": "Something went wrong. Try again in a moment."
+      }
+    },
+    "register": {
+      "metaTitle": "Create an account",
+      "title": "Create an account",
+      "lead": "An account for yourself, or to manage your children’s lessons. It takes a minute.",
+      "name": "Your name",
+      "email": "E-mail address",
+      "password": "Password",
+      "passwordHint": "At least 10 characters.",
+      "whatsapp": "Your WhatsApp number",
+      "whatsappHint": "With the country code, for example +33 6 12 34 56 78. Lessons are WhatsApp calls.",
+      "adult": "I confirm that I am 18 or older.",
+      "consent": "I agree to be contacted on WhatsApp about my lessons (bookings, reminders, changes).",
+      "marketing": "I would also like news and tips from the institute (optional).",
+      "submit": "Create my account",
+      "haveAccount": "Already have an account?",
+      "login": "Log in",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a valid e-mail address, like name@example.com.",
+        "whatsapp": "Enter the number in international form, with the +, for example +33612345678.",
+        "adult": "Tick this box to continue: accounts are for adults.",
+        "consent": "Tick this box to continue: we cannot confirm your lessons any other way.",
+        "short": "At least 10 characters.",
+        "common": "This password is too common. Choose another.",
+        "same": "The password cannot be your e-mail address.",
+        "rate": "Too many tries from this device. Try again in a few minutes.",
+        "generic": "Something went wrong. Your answers are kept: try again."
+      },
+      "done": {
+        "title": "Check your e-mail",
+        "text": "If this address can open an account, you will receive a link to confirm it. Look in your spam folder too."
+      },
+      "countryLabel": "Country code",
+      "honeypot": "Leave this field empty"
+    },
+    "forgot": {
+      "metaTitle": "Forgot your password",
+      "title": "Forgot your password",
+      "lead": "Enter your e-mail address: if an account exists, we send you a link to choose a new password.",
+      "email": "E-mail address",
+      "submit": "Send the link",
+      "back": "Back to log in",
+      "done": {
+        "title": "Check your e-mail",
+        "text": "If an account exists with this address, a link has been sent. It is valid for 1 hour."
+      },
+      "errors": {
+        "email": "Enter a valid e-mail address.",
+        "rate": "Too many tries from this device. Try again in a few minutes.",
+        "generic": "Something went wrong. Try again in a moment."
+      }
+    },
+    "reset": {
+      "metaTitle": "New password",
+      "title": "Choose a new password",
+      "lead": "At least 10 characters.",
+      "password": "New password",
+      "submit": "Save the password",
+      "bad": {
+        "title": "This link no longer works",
+        "text": "It has expired or was already used. Ask for a new one.",
+        "action": "Ask for a new link"
+      },
+      "done": {
+        "title": "Password changed",
+        "text": "You can now log in with your new password."
+      },
+      "errors": {
+        "short": "At least 10 characters.",
+        "common": "This password is too common. Choose another.",
+        "same": "The password cannot be your e-mail address.",
+        "generic": "Something went wrong. Try again in a moment."
+      }
+    },
+    "verify": {
+      "metaTitle": "E-mail confirmation",
+      "ok": {
+        "title": "Address confirmed",
+        "text": "Your account is ready. Log in to continue."
+      },
+      "bad": {
+        "title": "This link no longer works",
+        "text": "It has expired or was already used. If you can log in, your address is already confirmed.",
+        "action": "Try to log in"
+      },
+      "login": "Log in",
+      "lead": "One last step: confirm that this address is yours.",
+      "button": "Confirm my address"
+    },
+    "home": {
+      "metaTitle": "My space",
+      "title": "My space",
+      "hello": "Hello {name}",
+      "first": {
+        "title": "Who are the lessons for?",
+        "text": "Add your first profile: yours, or a child’s. You can add more later."
+      },
+      "students": "Student profiles",
+      "empty": "No profile yet. Add one to book.",
+      "child": "Child, born in {year}",
+      "self": "For me",
+      "level": "Level: {level}",
+      "archived": "Archived",
+      "book": "Book a lesson",
+      "settings": "Account settings",
+      "logout": "Log out",
+      "teacher": "Teacher: {preference}"
+    },
+    "student": {
+      "add": "Add a profile",
+      "edit": "Edit",
+      "save": "Save",
+      "archive": "Archive this profile",
+      "restore": "Reactivate this profile",
+      "who": "This profile is for",
+      "whoSelf": "Myself",
+      "whoChild": "A child",
+      "displayName": "First name or nickname",
+      "birthYear": "Child’s birth year",
+      "level": "Level (optional)",
+      "levelNone": "I don’t know",
+      "levels": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "teacher": "Teacher preference",
+      "teacherNone": "No preference",
+      "teacherMale": "A male teacher",
+      "teacherFemale": "A female teacher",
+      "guardian": "I am an adult responsible for this child and I register them on their behalf.",
+      "childHint": "We only keep their first name or nickname and their birth year.",
+      "errors": {
+        "displayName": "Enter a first name or nickname (60 characters at most).",
+        "birthYear": "Enter a valid birth year: the child is under 18.",
+        "guardian": "Tick this box to register a child.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "settings": {
+      "metaTitle": "Account settings",
+      "title": "Account settings",
+      "language": "Language of e-mails and messages",
+      "timezone": "Time zone for the times shown",
+      "whatsapp": "WhatsApp number",
+      "whatsappHint": "To change your number, write to us on WhatsApp.",
+      "email": "E-mail address",
+      "save": "Save",
+      "saved": "Settings saved.",
+      "logoutAll": "Log out of all devices",
+      "errors": {
+        "timezone": "Unknown time zone. Example: Europe/Paris.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "back": "Back to my space",
+    "mail": {
+      "verify": {
+        "subject": "Confirm your e-mail address",
+        "title": "Welcome to Moubine Institut",
+        "intro": "Confirm your e-mail address to activate your account.",
+        "button": "Confirm my address",
+        "ignore": "If you did not sign up, ignore this message: nothing will happen."
+      },
+      "reset": {
+        "subject": "Choose a new password",
+        "title": "New password",
+        "intro": "You asked to change your password. The link below is valid for 1 hour.",
+        "button": "Choose a password",
+        "ignore": "If you asked for nothing, ignore this message: your password stays the same."
+      }
+    }
   }
 }
