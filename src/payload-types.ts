@@ -173,6 +173,7 @@ export interface Config {
   jobs: {
     tasks: {
       'expire-credit-lots': TaskExpireCreditLots;
+      'expire-stale-orders': TaskExpireStaleOrders;
       inline: {
         input: unknown;
         output: unknown;
@@ -883,13 +884,31 @@ export interface Order {
   currency: 'EUR';
   status: 'awaiting_payment' | 'under_review' | 'paid' | 'cancelled' | 'refunded';
   provider: 'manual';
+  packageName?: string | null;
+  minutes?: number | null;
+  validityDays?: number | null;
+  listPriceCents?: number | null;
+  discountCents?: number | null;
   proofReceivedAt?: string | null;
   /**
    * Optional: the receipt usually comes by WhatsApp.
    */
   proof?: (string | null) | PrivateFile;
+  proofReceivedBy?: (string | null) | User;
   paidAt?: string | null;
   confirmedBy?: (string | null) | User;
+  /**
+   * Typed at confirmation, as it appears on the bank statement.
+   */
+  transactionRef?: string | null;
+  /**
+   * Given automatically at payment. A receipt is not an invoice.
+   */
+  receiptNumber?: string | null;
+  cancelledAt?: string | null;
+  refundedAt?: string | null;
+  refundedCents?: number | null;
+  refundReason?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1417,7 +1436,7 @@ export interface Redirect {
  */
 export interface AuditLog {
   id: string;
-  action: 'user.role_changed' | 'credit.adjusted';
+  action: 'user.role_changed' | 'credit.adjusted' | 'settings.transfer_changed' | 'order.paid' | 'order.refunded';
   entity: string;
   entityId: string;
   actor?: (string | null) | User;
@@ -1503,7 +1522,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'expire-credit-lots';
+        taskSlug: 'inline' | 'expire-credit-lots' | 'expire-stale-orders';
         taskID: string;
         input?:
           | {
@@ -1536,7 +1555,7 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'expire-credit-lots') | null;
+  taskSlug?: ('inline' | 'expire-credit-lots' | 'expire-stale-orders') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -2245,10 +2264,22 @@ export interface OrdersSelect<T extends boolean = true> {
   currency?: T;
   status?: T;
   provider?: T;
+  packageName?: T;
+  minutes?: T;
+  validityDays?: T;
+  listPriceCents?: T;
+  discountCents?: T;
   proofReceivedAt?: T;
   proof?: T;
+  proofReceivedBy?: T;
   paidAt?: T;
   confirmedBy?: T;
+  transactionRef?: T;
+  receiptNumber?: T;
+  cancelledAt?: T;
+  refundedAt?: T;
+  refundedCents?: T;
+  refundReason?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3447,6 +3478,14 @@ export interface CollectionsWidget {
  * via the `definition` "TaskExpire-credit-lots".
  */
 export interface TaskExpireCreditLots {
+  input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskExpire-stale-orders".
+ */
+export interface TaskExpireStaleOrders {
   input?: unknown;
   output?: unknown;
 }

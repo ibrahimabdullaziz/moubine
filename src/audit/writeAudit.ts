@@ -1,10 +1,10 @@
-import type { CollectionSlug, PayloadRequest } from 'payload'
+import type { CollectionSlug, GlobalSlug, PayloadRequest } from 'payload'
 
 import type { AuditAction } from '@/collections/AuditLog'
 
 export interface AuditEntry {
   action: AuditAction
-  entity: CollectionSlug
+  entity: CollectionSlug | GlobalSlug
   entityId: string
   changes?: Record<string, unknown>
 }

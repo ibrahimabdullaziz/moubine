@@ -17,6 +17,7 @@ import { StudentLetters, Students } from './collections/booking/People'
 import { MessageLog, SessionNotes } from './collections/booking/Records'
 import { Cohorts, Sessions } from './collections/booking/Sessions'
 import { expireCreditTask } from './jobs/expireCredit'
+import { expireOrdersTask } from './jobs/expireOrders'
 import { Courses } from './collections/Courses'
 import { Documents } from './collections/Documents'
 import { Faqs } from './collections/Faqs'
@@ -124,7 +125,7 @@ export default buildConfig({
   ],
   globals: [Home, About, Pricing, Legal, Settings, WhatsAppTemplates],
   // Scheduled work, run by `pnpm worker` (plan 20: credit expiry; plan 24 adds the reminders).
-  jobs: { tasks: [expireCreditTask] },
+  jobs: { tasks: [expireCreditTask, expireOrdersTask] },
   editor: contentEditor,
   email: emailAdapter(),
   graphQL: { disable: true },

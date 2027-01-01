@@ -207,7 +207,10 @@
       },
       "actions": {
         "userRoleChanged": "Role changed",
-        "creditAdjusted": "Balance adjusted by hand"
+        "creditAdjusted": "Balance adjusted by hand",
+        "transferChanged": "Transfer details changed",
+        "orderPaid": "Payment confirmed",
+        "orderRefunded": "Order refunded"
       }
     },
     "settings": {
@@ -459,7 +462,7 @@
       "booking": "Booking",
       "bookingSource": "Source",
       "cancelReason": "Cancellation reason",
-      "cancelledAt": "Cancelled at",
+      "cancelledAt": "Cancelled on",
       "capacity": "Seats",
       "channel": "Channel",
       "cohort": "Group",
@@ -523,7 +526,16 @@
       "credentialTitle": "Degree or ijaza",
       "institution": "Institution",
       "year": "Year",
-      "verified": "Verified"
+      "verified": "Verified",
+      "packageName": "Package name",
+      "listPriceCents": "Price before discount (cents)",
+      "discountCents": "Discount (cents)",
+      "proofReceivedBy": "Receipt received by",
+      "transactionRef": "Transfer reference",
+      "receiptNumber": "Receipt number",
+      "refundedAt": "Refunded on",
+      "refundedCents": "Amount refunded (cents)",
+      "refundReason": "Reason for the refund"
     },
     "descriptions": {
       "slug": "The end of the page address, in Latin letters. Leave empty to make it from the title.",
@@ -585,7 +597,9 @@
       "stageGlyph": "Shown large next to the stage, for example ب. Optional.",
       "subjectBody": "The text of this subject, under its course list: who it is for, how you progress, what makes it different.",
       "verified": "Tick it after seeing the proof. Without it the line stays hidden on the site.",
-      "credentialProof": "A scan of the degree or ijaza. Kept private, never shown on the site."
+      "credentialProof": "A scan of the degree or ijaza. Kept private, never shown on the site.",
+      "transactionRef": "Typed at confirmation, as it appears on the bank statement.",
+      "receiptNumber": "Given automatically at payment. A receipt is not an invoice."
     },
     "seo": {
       "label": "Search engines",
@@ -1054,6 +1068,10 @@
         "confirmed": "Confirmed",
         "unsubscribed": "Unsubscribed"
       }
+    },
+    "transferAlert": {
+      "subject": "Moubine Institut: the transfer details changed",
+      "text": "The bank details shown on orders have just been changed. If this was not you, change your password and check the audit log."
     }
   },
   "Locale": {
@@ -2230,6 +2248,86 @@
       "adjustment_plus": "Adjustment: +{minutes} minutes ({note})",
       "adjustment_minus": "Adjustment: −{minutes} minutes ({note})",
       "order_refund": "Package refunded: −{minutes} minutes"
+    }
+  },
+  "Orders": {
+    "new": {
+      "metaTitle": "Order a package",
+      "title": "Order a package",
+      "lead": "You pay by bank transfer. Once the order is placed you see the bank details and the number to write on the transfer.",
+      "choose": "Choose a package",
+      "none": "No package is on sale right now. Write to us on WhatsApp.",
+      "pick": "Choose this package",
+      "summary": "{minutes} minutes, to use within {days} days of payment.",
+      "listPrice": "Price",
+      "discount": "Family discount",
+      "total": "Total to pay",
+      "student": "For which student?",
+      "noStudent": "Add a student profile first: the package belongs to a student.",
+      "addStudent": "Add a student",
+      "submit": "Order",
+      "unavailable": "This package is not on sale right now.",
+      "errors": {
+        "package": "This package is not on sale right now.",
+        "student": "Choose a student from your account.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "order": {
+      "metaTitle": "My order",
+      "title": "Order {number}",
+      "back": "My space",
+      "status": {
+        "awaiting_payment": "Waiting for your transfer",
+        "under_review": "Transfer being checked",
+        "paid": "Paid",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "package": "Package",
+      "minutes": "Length",
+      "minutesValue": "{minutes} minutes",
+      "validity": "Validity",
+      "validityValue": "{days} days from payment",
+      "listPrice": "Price",
+      "discount": "Family discount",
+      "total": "Total",
+      "transfer": {
+        "title": "Your transfer",
+        "intro": "Transfer the exact amount with the reference shown, then send us the receipt on WhatsApp.",
+        "holder": "Account holder",
+        "bank": "Bank",
+        "iban": "IBAN",
+        "bic": "BIC",
+        "amount": "Amount",
+        "reference": "Transfer reference",
+        "copy": "Copy",
+        "copied": "Copied",
+        "notSet": "The bank details are not filled in yet. Write to us on WhatsApp.",
+        "warning": "Trust only the details shown on this page. We never send them on WhatsApp.",
+        "whatsapp": "Send on WhatsApp",
+        "whatsappMessage": "Hello, I made the transfer for order {number} ({amount}). Here is the receipt.",
+        "attach": "WhatsApp cannot attach an image from a link: add the receipt to the conversation yourself.",
+        "expires": "Without a transfer the order is cancelled after {days} days (on {date})."
+      },
+      "notes": {
+        "under_review": "We received your receipt and are checking the transfer on our account. It can take a few hours.",
+        "paid": "Payment confirmed. Your minutes are available until {date}.",
+        "cancelled": "This order was cancelled. You can place a new one.",
+        "refunded": "This order was refunded."
+      },
+      "receipt": "View the receipt",
+      "newOrder": "Order a package"
+    },
+    "receipt": {
+      "metaTitle": "Payment receipt",
+      "title": "Payment receipt",
+      "number": "Receipt no. {number}",
+      "date": "Payment date",
+      "order": "Order",
+      "reference": "Transfer reference",
+      "notInvoice": "This document is a payment receipt, not an invoice.",
+      "print": "Print or save as PDF"
     }
   }
 }

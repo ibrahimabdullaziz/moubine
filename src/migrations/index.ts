@@ -15,6 +15,8 @@ import * as migration_20270101_214425_accounts from './20270101_214425_accounts'
 import * as migration_20270101_220121_booking_settings from './20270101_220121_booking_settings';
 import * as migration_20270101_220825_trial_booking from './20270101_220825_trial_booking';
 import * as migration_20270101_223204_credit_jobs from './20270101_223204_credit_jobs';
+import * as migration_20270101_225447_orders_payment from './20270101_225447_orders_payment';
+import * as migration_20270101_225757_order_jobs from './20270101_225757_order_jobs';
 
 export const migrations = [
   {
@@ -100,6 +102,16 @@ export const migrations = [
   {
     up: migration_20270101_223204_credit_jobs.up,
     down: migration_20270101_223204_credit_jobs.down,
-    name: '20270101_223204_credit_jobs'
+    name: '20270101_223204_credit_jobs',
+  },
+  {
+    up: migration_20270101_225447_orders_payment.up,
+    down: migration_20270101_225447_orders_payment.down,
+    name: '20270101_225447_orders_payment',
+  },
+  {
+    up: migration_20270101_225757_order_jobs.up,
+    down: migration_20270101_225757_order_jobs.down,
+    name: '20270101_225757_order_jobs'
   },
 ];

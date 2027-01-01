@@ -379,3 +379,49 @@ export async function balanceOf(
     lots,
   }
 }
+
+export type ReverseResult =
+  { ok: true; minutes: number; repeated: boolean } | { ok: false; reason: 'no_lot' }
+
+/**
+ * Takes back what is left of a lot whose order was refunded in money: an `order_refund` line for
+ * the minutes still unspent, and the lot marked `refunded`. Minutes already used for lessons stay
+ * used. Called again it does nothing.
+ */
+export async function reverseLot(
+  req: PayloadRequest,
+  input: { studentId: string; orderId: string; actorId?: string },
+): Promise<ReverseResult> {
+  await lockStudent(req, input.studentId)
+  const found = await req.payload.find({
+    collection: 'credit-lots',
+    where: { order: { equals: input.orderId } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+    req,
+  })
+  const lot = found.docs[0]
+  if (!lot) return { ok: false, reason: 'no_lot' }
+  if (lot.status === 'refunded') return { ok: true, minutes: 0, repeated: true }
+
+  const state = (await loadLots(req, input.studentId)).find((candidate) => candidate.id === lot.id)
+  const left = Math.max(0, state?.remaining ?? 0)
+  if (left > 0) {
+    await line(req, {
+      student: input.studentId,
+      lot: lot.id,
+      deltaMinutes: -left,
+      reason: 'order_refund',
+      createdBy: input.actorId,
+    })
+  }
+  await req.payload.update({
+    collection: 'credit-lots',
+    id: lot.id,
+    data: { status: 'refunded' },
+    overrideAccess: true,
+    req,
+  })
+  return { ok: true, minutes: left, repeated: false }
+}

@@ -6,6 +6,9 @@ import { t } from '@/i18n/admin'
 export const AUDIT_ACTIONS = {
   'user.role_changed': 'auditLog.actions.userRoleChanged',
   'credit.adjusted': 'auditLog.actions.creditAdjusted',
+  'settings.transfer_changed': 'auditLog.actions.transferChanged',
+  'order.paid': 'auditLog.actions.orderPaid',
+  'order.refunded': 'auditLog.actions.orderRefunded',
 } as const
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS
