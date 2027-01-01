@@ -14,6 +14,7 @@ import * as migration_20261229_220659_blog_newsletter from './20261229_220659_bl
 import * as migration_20270101_214425_accounts from './20270101_214425_accounts';
 import * as migration_20270101_220121_booking_settings from './20270101_220121_booking_settings';
 import * as migration_20270101_220825_trial_booking from './20270101_220825_trial_booking';
+import * as migration_20270101_223204_credit_jobs from './20270101_223204_credit_jobs';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20270101_220825_trial_booking.up,
     down: migration_20270101_220825_trial_booking.down,
-    name: '20270101_220825_trial_booking'
+    name: '20270101_220825_trial_booking',
+  },
+  {
+    up: migration_20270101_223204_credit_jobs.up,
+    down: migration_20270101_223204_credit_jobs.down,
+    name: '20270101_223204_credit_jobs'
   },
 ];

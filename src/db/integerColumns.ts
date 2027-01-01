@@ -34,6 +34,7 @@ export const INTEGER_COLUMNS = [
   'booking_buffer_minutes',
   'booking_min_notice_hours',
   'booking_horizon_days',
+  'booking_refund_grace_days',
 ] as const
 
 export const integerColumns: SchemaHook = ({ adapter, schema }) => {
