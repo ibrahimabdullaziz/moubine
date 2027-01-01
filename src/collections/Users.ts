@@ -1,5 +1,6 @@
 import {
   APIError,
+  AuthenticationError,
   type Access,
   type CollectionBeforeChangeHook,
   type CollectionBeforeOperationHook,
@@ -183,6 +184,10 @@ export const Users: CollectionConfig = {
     ],
     beforeLogin: [
       ({ req, user }) => {
+        // A guest account (a trial request) has no password anyone knows.
+        if (user.guest) {
+          throw new AuthenticationError(req.t)
+        }
         if (user.status === 'suspended') {
           throw new APIError(
             tIn(req.i18n?.language, 'errors.accountSuspended'),
@@ -233,6 +238,14 @@ export const Users: CollectionConfig = {
         ],
       },
       admin: { description: t('users.descriptions.whatsapp') },
+    },
+    {
+      name: 'guest',
+      type: 'checkbox',
+      defaultValue: false,
+      label: t('users.fields.guest'),
+      access: { create: isStaffField, update: isStaffField },
+      admin: { position: 'sidebar', description: t('users.descriptions.guest') },
     },
     {
       name: 'whatsappVerified',

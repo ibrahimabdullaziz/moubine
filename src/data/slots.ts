@@ -14,6 +14,8 @@ export async function getSlotSettings() {
   const { booking } = await payload.findGlobal({ slug: 'settings', depth: 0 })
   return {
     lessonMinutes: booking?.sessionMinutes ?? 60,
+    trialMinutes: booking?.trialMinutes ?? 30,
+    trialEnabled: booking?.trialEnabled ?? true,
     stepMinutes: booking?.stepMinutes ?? 30,
     bufferMinutes: booking?.bufferMinutes ?? 10,
     minNoticeHours: booking?.minNoticeHours ?? 12,
@@ -27,12 +29,19 @@ export async function getSlotSettings() {
  * who booked. Read straight from the database (never cached): the final check when someone
  * books is the database's own, this list is only what the screen offers.
  */
-export async function findSlots(range: SlotRange, now: Date): Promise<PublicSlot[] | null> {
+export async function findSlots(
+  range: SlotRange,
+  now: Date,
+  options: { trial?: boolean } = {},
+): Promise<PublicSlot[] | null> {
   const course = await getCourse(range.locale, range.course)
   const subjectId = course && typeof course.subject === 'object' ? course.subject?.id : null
   if (!course || !subjectId) return null
 
-  const settings = await getSlotSettings()
+  const { trialMinutes, trialEnabled, ...settings } = await getSlotSettings()
+  if (options.trial && !trialEnabled) return []
+  // A trial lesson is shorter than a lesson: its times are cut to its own length.
+  if (options.trial) settings.lessonMinutes = trialMinutes
   const teachers = (await getTeachers(range.locale)).filter(
     (teacher) =>
       teacher.slug &&

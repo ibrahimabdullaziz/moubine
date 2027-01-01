@@ -44,6 +44,7 @@ export const routing = defineRouting({
     '/pricing': { fr: '/tarifs', ar: '/pricing', en: '/pricing' },
     '/about': { fr: '/a-propos', ar: '/about', en: '/about' },
     '/book': { fr: '/reserver', ar: '/book', en: '/book' },
+    '/book/confirm': { fr: '/reserver/confirmation', ar: '/book/confirm', en: '/book/confirm' },
     '/blog': '/blog',
     // Pages opened from the links in the newsletter e-mails: never indexed.
     '/newsletter/confirm': '/newsletter/confirm',

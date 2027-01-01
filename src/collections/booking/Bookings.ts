@@ -124,6 +124,25 @@ export const Bookings: CollectionConfig = {
       type: 'row',
       fields: [
         {
+          name: 'isTrial',
+          type: 'checkbox',
+          defaultValue: false,
+          label: t('bookings.isTrial'),
+          admin: { readOnly: true },
+        },
+        {
+          name: 'requestKey',
+          type: 'text',
+          unique: true,
+          label: t('bookings.requestKey'),
+          admin: { readOnly: true },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
           name: 'cancelledAt',
           type: 'date',
           label: t('fields.cancelledAt'),

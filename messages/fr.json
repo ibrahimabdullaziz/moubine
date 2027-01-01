@@ -140,7 +140,8 @@
         "whatsappConsentText": "Texte accepté pour WhatsApp",
         "marketingConsentAt": "Accord marketing, le",
         "marketingConsentText": "Texte accepté pour le marketing",
-        "adultConfirmedAt": "Majorité confirmée, le"
+        "adultConfirmedAt": "Majorité confirmée, le",
+        "guest": "Compte invité"
       },
       "descriptions": {
         "role": "Seul le propriétaire peut changer un rôle. Un compte créé depuis le site est toujours « Élève ou parent ».",
@@ -148,7 +149,8 @@
         "whatsapp": "Au format international, avec l’indicatif du pays : +33612345678.",
         "status": "Un compte suspendu ne peut plus se connecter.",
         "whatsappVerified": "Cochez-le quand le premier message de ce numéro est arrivé sur WhatsApp. Aucun code SMS n’est envoyé.",
-        "consents": "Remplis à l’inscription, jamais modifiés à la main."
+        "consents": "Remplis à l’inscription, jamais modifiés à la main.",
+        "guest": "Créé par une demande de séance d’essai, sans adresse e-mail réelle ni mot de passe. Ne peut pas se connecter."
       },
       "roles": {
         "owner": "Propriétaire",
@@ -856,7 +858,9 @@
     },
     "bookings": {
       "singular": "Réservation",
-      "plural": "Réservations"
+      "plural": "Réservations",
+      "isTrial": "Séance d’essai",
+      "requestKey": "Clé anti-doublon"
     },
     "orders": {
       "singular": "Commande",
@@ -1317,7 +1321,75 @@
     "morning": "Matin",
     "afternoon": "Après-midi et soir",
     "noSlots": "Aucun horaire libre ce jour-là. Choisissez un autre jour.",
-    "full": "complet"
+    "full": "complet",
+    "metaTitle": "Réserver un cours d’essai",
+    "title": "Réservez votre cours d’essai",
+    "lead": "Choisissez un horaire, laissez votre nom et votre numéro WhatsApp. Nous confirmons sur WhatsApp, et le cours a lieu par appel WhatsApp.",
+    "chooseCourse": {
+      "title": "Pour quel cours ?",
+      "lead": "Choisissez le cours que vous souhaitez essayer.",
+      "empty": "Aucun cours n’est ouvert à la réservation pour le moment. Écrivez-nous sur WhatsApp.",
+      "pick": "Choisir ce cours"
+    },
+    "closed": "Les cours d’essai ne sont pas ouverts pour le moment. Écrivez-nous sur WhatsApp : nous vous répondrons.",
+    "courseLine": "Cours choisi : {course}",
+    "changeCourse": "Changer de cours",
+    "slotsTitle": "Choisissez un horaire",
+    "trialLength": "Cours d’essai de {minutes} minutes, par appel WhatsApp.",
+    "slotsError": "Les horaires ne se sont pas chargés. Réessayez, ou demandez un horaire sur WhatsApp.",
+    "retry": "Réessayer",
+    "none": "Aucun horaire libre pour le moment.",
+    "requestTime": "Demander un horaire sur WhatsApp",
+    "requestMessage": "Bonjour, je souhaite un cours d’essai ({course}). Quels horaires sont possibles ?",
+    "form": {
+      "title": "Vos coordonnées",
+      "name": "Votre nom",
+      "whatsapp": "Votre numéro WhatsApp",
+      "whatsappHint": "Avec l’indicatif du pays, par exemple +33 6 12 34 56 78. C’est là que nous confirmons le cours.",
+      "countryLabel": "Indicatif du pays",
+      "consent": "J’accepte d’être contacté sur WhatsApp au sujet de ce cours d’essai (confirmation, rappel, changement).",
+      "chosen": "Cours d’essai, par appel WhatsApp",
+      "pickFirst": "Choisissez d’abord un horaire.",
+      "submit": "Réserver mon cours d’essai",
+      "honeypot": "Ne pas remplir ce champ"
+    },
+    "errors": {
+      "name": "Indiquez votre nom.",
+      "whatsapp": "Numéro au format international, avec le +, par exemple +33612345678.",
+      "slot": "Choisissez un horaire.",
+      "consent": "Cochez cette case pour continuer : nous ne pouvons pas confirmer le cours autrement.",
+      "course": "Le formulaire a expiré. Rechargez la page.",
+      "slot_taken": "Cet horaire vient d’être pris. Choisissez-en un autre.",
+      "slot_gone": "Cet horaire n’est plus proposé. Choisissez-en un autre.",
+      "already_booked": "Un cours d’essai est déjà réservé avec ce numéro. Écrivez-nous sur WhatsApp pour le modifier.",
+      "has_account": "Ce numéro a déjà un compte. Connectez-vous pour réserver.",
+      "captcha": "La vérification a échoué. Réessayez.",
+      "rate": "Trop d’essais depuis cet appareil. Réessayez dans quelques minutes.",
+      "generic": "Une erreur est survenue. Vos réponses sont conservées : réessayez."
+    },
+    "confirm": {
+      "metaTitle": "Votre cours d’essai",
+      "title": "Votre demande est enregistrée",
+      "lead": "Dernière étape : confirmez sur WhatsApp. Le cours n’est confirmé que lorsque nous vous répondons.",
+      "number": "Numéro de réservation",
+      "course": "Cours",
+      "teacher": "Professeur",
+      "when": "Horaire",
+      "length": "Durée",
+      "minutes": "{minutes} minutes",
+      "zone": "Heure affichée pour {zone}.",
+      "whatsapp": "Confirmer sur WhatsApp",
+      "whatsappMessage": "Bonjour, je confirme ma réservation {number} : {course}, le {time}. Mon nom : {name}.",
+      "calendar": "Ajouter à mon agenda",
+      "noWhatsapp": "Pas de WhatsApp ? Écrivez-nous depuis la page de contact.",
+      "contact": "Page de contact",
+      "ics": {
+        "summary": "Cours d’essai – Moubine Institut",
+        "description": "Réservation {number}. Le cours a lieu par appel WhatsApp."
+      },
+      "messageLabel": "Le message que vous enverrez",
+      "messageNote": "WhatsApp s’ouvre avec le message prêt, il ne reste qu’à l’envoyer."
+    }
   },
   "TimeZones": {
     "paris": "Paris",
