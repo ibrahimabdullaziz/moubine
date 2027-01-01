@@ -14,6 +14,7 @@ import { PricingSection } from '@/components/site/home/PricingSection'
 import { TeacherSection } from '@/components/site/home/TeacherSection'
 import { filled } from '@/components/site/home/text'
 import { PriceTag } from '@/components/site/PriceTag'
+import { JsonLd } from '@/components/site/seo/JsonLd'
 import { SiteShell } from '@/components/site/shell/SiteShell'
 import { track } from '@/components/site/track'
 import { WhatsAppLink } from '@/components/site/WhatsAppLink'
@@ -30,6 +31,7 @@ import {
   getTeachers,
 } from '@/data/content'
 import { lowestLessonPrice, packagesForSubject, relatedCourses } from '@/domain/content/coursePage'
+import { courseNode } from '@/domain/content/schema'
 import { env } from '@/env'
 import { hreflangLinks, localizedPath, type LocalizedPage } from '@/i18n/alternates'
 import { isLocale, type Locale } from '@/i18n/locales'
@@ -147,6 +149,20 @@ export default async function CoursePage({ params }: { params: Params }) {
         ),
       }}
     >
+      <JsonLd
+        data={courseNode({
+          siteUrl: env.NEXT_PUBLIC_SITE_URL,
+          url:
+            env.NEXT_PUBLIC_SITE_URL +
+            localizedPath('/courses/[subject]/[slug]', locale, {
+              subject: subject.slug!,
+              slug: course.slug!,
+            }),
+          locale,
+          name: course.title,
+          description: course.summary,
+        })}
+      />
       <PageHero
         crumbs={[
           { label: nav('courses'), href: '/courses' },

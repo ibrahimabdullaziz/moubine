@@ -3,6 +3,7 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { filled } from '@/components/site/home/text'
+import { JsonLd } from '@/components/site/seo/JsonLd'
 import { SiteShell } from '@/components/site/shell/SiteShell'
 import { TeacherBody } from '@/components/site/teachers/TeacherBody'
 import { TeacherHero } from '@/components/site/teachers/TeacherHero'
@@ -10,6 +11,7 @@ import { track } from '@/components/site/track'
 import { WhatsAppLink } from '@/components/site/WhatsAppLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { getRedirect, getSubjects, getTeacher, getTeachers } from '@/data/content'
+import { profilePage } from '@/domain/content/schema'
 import { shownQualifications } from '@/domain/content/teacherPage'
 import { env } from '@/env'
 import { hreflangLinks, localizedPath, type LocalizedPage } from '@/i18n/alternates'
@@ -87,6 +89,15 @@ export default async function TeacherPage({ params }: { params: Params }) {
 
   return (
     <SiteShell page={localizedPage(teacher)} tone="light">
+      <JsonLd
+        data={profilePage({
+          siteUrl: env.NEXT_PUBLIC_SITE_URL,
+          url: env.NEXT_PUBLIC_SITE_URL + localizedPath('/teachers/[slug]', locale, slug),
+          locale,
+          name: teacher.name,
+          jobTitle: teacher.headline,
+        })}
+      />
       <TeacherHero
         teacher={teacher}
         subjects={subjects}
