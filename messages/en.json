@@ -140,7 +140,8 @@
         "whatsappConsentText": "Text accepted for WhatsApp",
         "marketingConsentAt": "Marketing consent, on",
         "marketingConsentText": "Text accepted for marketing",
-        "adultConfirmedAt": "Adulthood confirmed, on"
+        "adultConfirmedAt": "Adulthood confirmed, on",
+        "guest": "Guest account"
       },
       "descriptions": {
         "role": "Only the owner can change a role. An account created on the website is always “Student or parent”.",
@@ -148,7 +149,8 @@
         "whatsapp": "In international format, with the country code: +33612345678.",
         "status": "A suspended account can no longer log in.",
         "whatsappVerified": "Tick it once the first message from this number has reached WhatsApp. No SMS code is sent.",
-        "consents": "Filled at sign-up, never edited by hand."
+        "consents": "Filled at sign-up, never edited by hand.",
+        "guest": "Made by a trial lesson request, with no real e-mail address or password. It cannot log in."
       },
       "roles": {
         "owner": "Owner",
@@ -856,7 +858,9 @@
     },
     "bookings": {
       "singular": "Booking",
-      "plural": "Bookings"
+      "plural": "Bookings",
+      "isTrial": "Trial lesson",
+      "requestKey": "Duplicate-protection key"
     },
     "orders": {
       "singular": "Order",
@@ -1317,7 +1321,75 @@
     "morning": "Morning",
     "afternoon": "Afternoon and evening",
     "noSlots": "No free time on this day. Choose another day.",
-    "full": "full"
+    "full": "full",
+    "metaTitle": "Book a trial lesson",
+    "title": "Book your trial lesson",
+    "lead": "Pick a time and leave your name and WhatsApp number. We confirm on WhatsApp, and the lesson takes place as a WhatsApp call.",
+    "chooseCourse": {
+      "title": "Which course?",
+      "lead": "Choose the course you would like to try.",
+      "empty": "No course is open for booking right now. Write to us on WhatsApp.",
+      "pick": "Choose this course"
+    },
+    "closed": "Trial lessons are not open right now. Write to us on WhatsApp and we will reply.",
+    "courseLine": "Chosen course: {course}",
+    "changeCourse": "Change course",
+    "slotsTitle": "Choose a time",
+    "trialLength": "A {minutes}-minute trial lesson, as a WhatsApp call.",
+    "slotsError": "The times did not load. Try again, or ask for a time on WhatsApp.",
+    "retry": "Try again",
+    "none": "No free time at the moment.",
+    "requestTime": "Ask for a time on WhatsApp",
+    "requestMessage": "Hello, I would like a trial lesson ({course}). Which times are possible?",
+    "form": {
+      "title": "Your details",
+      "name": "Your name",
+      "whatsapp": "Your WhatsApp number",
+      "whatsappHint": "With the country code, for example +33 6 12 34 56 78. This is where we confirm the lesson.",
+      "countryLabel": "Country code",
+      "consent": "I agree to be contacted on WhatsApp about this trial lesson (confirmation, reminder, changes).",
+      "chosen": "Trial lesson, as a WhatsApp call",
+      "pickFirst": "Choose a time first.",
+      "submit": "Book my trial lesson",
+      "honeypot": "Do not fill in this field"
+    },
+    "errors": {
+      "name": "Enter your name.",
+      "whatsapp": "Number in international format, with the +, for example +33612345678.",
+      "slot": "Choose a time.",
+      "consent": "Tick this box to continue: we cannot confirm the lesson otherwise.",
+      "course": "The form has expired. Reload the page.",
+      "slot_taken": "That time was just taken. Choose another one.",
+      "slot_gone": "That time is no longer offered. Choose another one.",
+      "already_booked": "A trial lesson is already booked with this number. Write to us on WhatsApp to change it.",
+      "has_account": "This number already has an account. Log in to book.",
+      "captcha": "The check failed. Try again.",
+      "rate": "Too many attempts from this device. Try again in a few minutes.",
+      "generic": "Something went wrong. Your answers are kept: try again."
+    },
+    "confirm": {
+      "metaTitle": "Your trial lesson",
+      "title": "Your request is saved",
+      "lead": "Last step: confirm on WhatsApp. The lesson is only confirmed once we reply to you.",
+      "number": "Booking number",
+      "course": "Course",
+      "teacher": "Teacher",
+      "when": "Time",
+      "length": "Length",
+      "minutes": "{minutes} minutes",
+      "zone": "Time shown for {zone}.",
+      "whatsapp": "Confirm on WhatsApp",
+      "whatsappMessage": "Hello, I confirm my booking {number}: {course}, on {time}. My name: {name}.",
+      "calendar": "Add to my calendar",
+      "noWhatsapp": "No WhatsApp? Write to us from the contact page.",
+      "contact": "Contact page",
+      "ics": {
+        "summary": "Trial lesson – Moubine Institut",
+        "description": "Booking {number}. The lesson takes place as a WhatsApp call."
+      },
+      "messageLabel": "The message you will send",
+      "messageNote": "WhatsApp opens with the message ready: you only have to send it."
+    }
   },
   "TimeZones": {
     "paris": "Paris",

@@ -211,6 +211,8 @@ export interface Booking {
    */
   whatsapp: string;
   creditLot?: (string | null) | CreditLot;
+  isTrial?: boolean | null;
+  requestKey?: string | null;
   cancelledAt?: string | null;
   cancelReason?: string | null;
   updatedAt: string;
@@ -389,6 +391,10 @@ export interface User {
    * In international format, with the country code: +33612345678.
    */
   whatsapp?: string | null;
+  /**
+   * Made by a trial lesson request, with no real e-mail address or password. It cannot log in.
+   */
+  guest?: boolean | null;
   /**
    * Tick it once the first message from this number has reached WhatsApp. No SMS code is sent.
    */
@@ -1621,6 +1627,8 @@ export interface BookingsSelect<T extends boolean = true> {
   attendance?: T;
   whatsapp?: T;
   creditLot?: T;
+  isTrial?: T;
+  requestKey?: T;
   cancelledAt?: T;
   cancelReason?: T;
   updatedAt?: T;
@@ -2258,6 +2266,7 @@ export interface UsersSelect<T extends boolean = true> {
   role?: T;
   status?: T;
   whatsapp?: T;
+  guest?: T;
   whatsappVerified?: T;
   consents?:
     | T
