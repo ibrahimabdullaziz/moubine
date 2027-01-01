@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
     // With R2 on, images come from the public bucket's domain.
     remotePatterns: env.NEXT_PUBLIC_MEDIA_URL ? [new URL(`${env.NEXT_PUBLIC_MEDIA_URL}/**`)] : [],
   },
+  // French is the default language and lives without a prefix: `/fr/…` is the same page twice,
+  // so it moves for good to the address without it (next-intl alone would answer a temporary 307).
+  async redirects() {
+    return [
+      { source: '/fr', destination: '/', permanent: true },
+      { source: '/fr/:path*', destination: '/:path*', permanent: true },
+    ]
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

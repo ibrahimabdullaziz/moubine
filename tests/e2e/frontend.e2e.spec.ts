@@ -706,3 +706,80 @@ test.describe('resources and newsletter', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(fr.Newsletter.invalid.title)
   })
 })
+
+test.describe('one address per page', () => {
+  test('the French prefix and a trailing slash move for good to the clean address', async ({
+    request,
+  }) => {
+    for (const [from, to] of [
+      ['/fr/cours', '/cours'],
+      ['/fr', '/'],
+      ['/cours/', '/cours'],
+      ['/ar/courses/', '/ar/courses'],
+    ] as const) {
+      const response = await request.get(from, { maxRedirects: 0 })
+      expect([301, 308], from).toContain(response.status())
+      expect(new URL(response.headers().location!, 'http://x').pathname).toBe(to)
+    }
+  })
+})
+
+test.describe('search engine files', () => {
+  test('robots.txt blocks the panel and the API, names the search bots and points to the sitemap', async ({
+    request,
+  }) => {
+    const text = await (await request.get('/robots.txt')).text()
+    expect(text).toContain('Disallow: /admin')
+    expect(text).toContain('Disallow: /api/')
+    for (const bot of [
+      'Googlebot',
+      'Bingbot',
+      'OAI-SearchBot',
+      'PerplexityBot',
+      'Claude-SearchBot',
+    ]) {
+      expect(text).toContain(`User-Agent: ${bot}`)
+    }
+    expect(text).toMatch(/Sitemap: .*\/sitemap\.xml/)
+    // A page blocked here could never show its `noindex`.
+    expect(text).not.toMatch(/Disallow: \/(compte|account|reserver|book)/)
+  })
+
+  // While starter content is published the whole site is `noindex`, and the sitemap is empty:
+  // it lists only pages meant to be indexed. With the client's own content it lists them all.
+  test('the sitemap lists only pages meant to be indexed, each once, each answering 200', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/')
+    const noindex = (await page.locator('meta[name=robots][content*=noindex]').count()) > 0
+    const xml = await (await request.get('/sitemap.xml')).text()
+    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!)
+    if (noindex) {
+      expect(urls).toEqual([])
+      return
+    }
+    expect(urls.length).toBeGreaterThan(30)
+    expect(new Set(urls).size).toBe(urls.length)
+    for (const url of urls) {
+      const { pathname, search } = new URL(url)
+      expect(search).toBe('')
+      expect(pathname).not.toMatch(/\/(compte|account|reserver|book|newsletter|design)(\/|$)/)
+      expect(pathname === '/' || !pathname.endsWith('/')).toBe(true)
+      const response = await request.get(pathname, { maxRedirects: 0 })
+      expect(response.status(), pathname).toBe(200)
+    }
+    expect(xml).toContain('hreflang="x-default"')
+  })
+
+  test('every language of a page lists the others, and itself', async ({ page, request }) => {
+    await page.goto('/')
+    if ((await page.locator('meta[name=robots][content*=noindex]').count()) > 0) return
+    const xml = await (await request.get('/sitemap.xml')).text()
+    const block = xml.split('<url>').find((part) => part.includes('/tarifs</loc>'))!
+    for (const lang of ['fr', 'ar', 'en', 'x-default'])
+      expect(block).toContain(`hreflang="${lang}"`)
+    expect(block).toMatch(/href="[^"]*\/tarifs"/)
+    expect(block).toMatch(/href="[^"]*\/ar\/pricing"/)
+  })
+})

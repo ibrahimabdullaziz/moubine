@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // Default share image. A page that sets its own `openGraph` must list the image again:
     // Next replaces the whole `openGraph` object instead of merging it.
     openGraph: {
-      siteName: t('name'),
+      siteName: t('fullName'),
       images: [{ url: '/og.png', width: 1200, height: 630, alt: t('ogImageAlt') }],
     },
     // Starter content (plan 09) published somewhere: keep the whole site out of search engines.
